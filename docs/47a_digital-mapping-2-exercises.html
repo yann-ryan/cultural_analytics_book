@@ -1112,7 +1112,7 @@ Hint
 </section>
 <section id="option-3-an-open-problem" class="level2">
 <h2 class="anchored" data-anchor-id="option-3-an-open-problem">Option 3: an open problem</h2>
-<p>For students who’d like to work something out entirely on their own. You get a question and the data, and that’s all: no starter code and no hints. Deciding how to answer the question is the problem. Pick one.</p>
+<p>For students who’d like to work something out entirely on their own. You get a question and the data, and that’s all: no starter code, and only one tip, for a step you haven’t seen before. Deciding how to answer the question is the problem. Pick one.</p>
 <p>For either one, make a knitted .Rmd with one or more finished maps, and a paragraph saying what they show, and what choices you made along the way (and why). It’s good practice for Report 2.</p>
 <section id="problem-a-whats-typical-where" class="level3">
 <h3 class="anchored" data-anchor-id="problem-a-whats-typical-where">Problem A: what’s typical where?</h3>
@@ -1133,6 +1133,89 @@ Hint
 <div class="cell">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>base <span class="ot">&lt;-</span> <span class="st">"https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/"</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="fu">paste0</span>(base, <span class="st">"whc_sites.csv"</span>), <span class="st">"whc_sites.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip: a map for each period, with zeros where there were no sites
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If you make one map per period (with <code>facet_wrap()</code>), you’ll run into a problem. After counting, there’s only a row for a country <em>in a period when it had sites</em>. Here’s a small, made-up example, counting sites per country and period:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>iso_codes</th>
+<th>period</th>
+<th>sites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NL</td>
+<td>1990-2004</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>NL</td>
+<td>2005-2026</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>BE</td>
+<td>1978-1989</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>BE</td>
+<td>1990-2004</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>The Netherlands has no row for 1978-1989, so on that period’s map it would have no value (<code>NA</code>, drawn grey, meaning ‘no data’), when really it had <strong>0</strong> new sites. And a country with no sites at all would match no period, so after the join it would have <code>NA</code> as its period, and <code>facet_wrap()</code> would draw an extra map called <code>NA</code>.</p>
+<p>The fix is to make the missing rows exist, with a 0. You can do that by changing the shape of the table twice: with <code>pivot_longer()</code>, from <a href="./19_tidying-data.html">Tidying data</a>, and its opposite, <code>pivot_wider()</code>, which turns the values of one column into column names.</p>
+<ol type="1">
+<li><p><strong><code>pivot_wider()</code>, before the join:</strong> one row per country, with a column for each period. <code>names_from</code> is the column whose values become the new column names (the periods), and <code>values_from</code> the column whose values fill them (the counts). Where a country has no row for a period, <code>pivot_wider()</code> would leave an empty cell (<code>NA</code>). The argument <strong><code>values_fill = 0</code></strong> fills those cells with 0 instead:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pivot_wider</span>(<span class="at">names_from =</span> period, <span class="at">values_from =</span> sites, <span class="at">values_fill =</span> <span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>iso_codes</th>
+<th>1978-1989</th>
+<th>1990-2004</th>
+<th>2005-2026</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NL</td>
+<td>0</td>
+<td>7</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>BE</td>
+<td>1</td>
+<td>9</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>This also gives you one row per country, which is what you need to join it to the map.</p></li>
+<li><p><strong>Join</strong> it to the map, as usual. Countries with no sites at all don’t match, so all three of their period columns are <code>NA</code>.</p></li>
+<li><p><strong><code>pivot_longer()</code>, after the join:</strong> back to one row per country per period, because <code>facet_wrap()</code> needs a column that says which map each row belongs to:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pivot_longer</span>(<span class="fu">c</span>(<span class="st">'1978-1989'</span>, <span class="st">'1990-2004'</span>, <span class="st">'2005-2026'</span>), <span class="at">names_to =</span> <span class="st">'period'</span>, <span class="at">values_to =</span> <span class="st">'sites'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>This works on a map too: each country’s shape is simply repeated, once for each period. Then use <code>replace_na()</code> to make the countries with no sites at all 0 as well.</p></li>
+</ol>
+<p>The column names start with a number, so you need the quotation marks when you name them in <code>pivot_longer()</code>.</p>
+</div>
+</div>
 </div>
 
 
