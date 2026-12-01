@@ -555,6 +555,63 @@ All three are read with one function, and the result is a map table, like Natura
 The shapefile is the one that trips people up: they copy only the .shp into their project, or leave the other files out of the Report 2 zip. If they have a choice, GeoPackage or GeoJSON. Natural Earth is just a map file that a package downloads for you.
 :::
 
+## EU regions: NUTS
+
+![](../images/week6-tue/nuts-levels.png){height="330px" fig-alt="Three maps of Europe side by side, showing the NUTS 1, NUTS 2 and NUTS 3 regions, from a few large regions per country to many small ones. The Netherlands is highlighted in orange in each."}
+
+::: columns
+::: {.column width="55%"}
+::: {style="font-size: 0.75em;"}
+-   Eurostat's statistical regions, at **three levels**: from large regions to small
+-   The codes **nest**: each level adds a character
+-   In the Netherlands, NUTS 2 = the **provinces**
+:::
+:::
+
+::: {.column width="45%"}
+::: datatable
+| level  | code             | region           |
+|--------|------------------|------------------|
+| country| [NL]{.key}       | Netherlands      |
+| NUTS 1 | [NL3]{.key}      | West-Nederland   |
+| NUTS 2 | [NL32]{.key}     | Noord-Holland    |
+| NUTS 3 | [NL32B]{.key}    | Groot-Amsterdam  |
+:::
+:::
+:::
+
+::: notes
+NUTS: Nomenclature of Territorial Units for Statistics. Each level is designed to have regions of a similar population size (NUTS 2 roughly 0.8 to 3 million people), so they're good units for comparing. Eurostat publishes a huge amount of data by NUTS region: population, tourism, employment, culture, education. The map files are from Eurostat's GISCO service (GeoJSON, shapefile or GeoPackage, at several levels of detail). Like Dutch municipalities, NUTS regions are revised every few years (2016, 2021, 2024): match the NUTS version of the map to the data.
+:::
+
+## A NUTS choropleth
+
+::: columns
+::: {.column width="58%"}
+![](../images/week6-tue/nuts-tourism.png){height="560px" fig-alt="A choropleth map of Europe's NUTS 2 regions, coloured by nights spent in tourist accommodation per 1,000 inhabitants in 2023. The Alps, the Adriatic coast of Croatia, the Greek islands, the Balearics and Iceland are darkest; much of Poland, Romania, Hungary and Turkey is lightest."}
+:::
+
+::: {.column width="42%"}
+The same recipe: Eurostat data, summarised by region, joined on the **NUTS code**
+
+::: datatable
+| geo (data)     | NUTS_ID (map)  | nights per 1,000 |
+|----------------|----------------|------------------|
+| [NL32]{.key}   | [NL32]{.key}   | 12,971           |
+| [NL34]{.key}   | [NL34]{.key}   | 34,233           |
+| [NL35]{.key}   | [NL35]{.key}   | 3,145            |
+:::
+
+::: predict
+**Zeeland** (NL34) has almost three times as many tourist nights per person as **Noord-Holland** (NL32), which includes Amsterdam. Why?
+:::
+:::
+:::
+
+::: notes
+Data: Eurostat table tour_occ_nin2, nights spent at tourist accommodation (hotels, holiday homes, campsites) per 1,000 inhabitants, 2023: already normalised by Eurostat. Zeeland: beaches, campsites and holiday parks, and only about 390,000 inhabitants; Noord-Holland has far more nights in total (Amsterdam), but nearly 3 million people. Darkest in Europe: the South Aegean islands (about 117 nights per inhabitant), the Ionian Islands, South Tyrol, Adriatic Croatia, the Balearics. The join on NUTS_ID matched all but 5 of the 299 NUTS 2 regions (Bosnia and Herzegovina, Kosovo, and Svalbard, which have no data). Names wouldn't have worked as well: the map calls Friesland 'Friesland (NL)', and many names are in their own language and script (Νότιο Αιγαίο). Images made by _scripts/make-week6-tue-nuts.R.
+:::
+
 ## The same recipe: Dutch provinces {.try-it}
 
 ::: columns

@@ -609,7 +609,7 @@
   };
 
   // Store cell data
-  globalThis.qwebrCellDetails = [{"id":1,"code":"library(dplyr)\nlibrary(tidyr)\nlibrary(readr)\nlibrary(ggplot2)\nlibrary(sf)\nlibrary(rnaturalearth)\noptions(width = 80, pillar.print_min = 5, pillar.print_max = 5)\ntheme_set(theme_grey(base_size = 16))\n\ndownload.file(\"https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/whc_sites.csv\", \"whc_sites.csv\")\nwhc_sites <- read_csv(\"whc_sites.csv\", na = \"\", show_col_types = FALSE)\nworldmap <- ne_countries(scale = 'medium', returnclass = 'sf') |>\n  filter(continent != 'Antarctica')","options":{"out-width":"700px","dpi":72,"label":"unnamed-chunk-1","message":"true","comment":"","editor-max-height":"","warning":"true","read-only":"false","fig-width":"11","fig-height":"4.5","editor-quick-suggestions":"false","autorun":"true","output":"true","editor-font-scale":"0.8","out-height":"","context":"setup","classes":"","fig-cap":"","results":"markup","editor-word-wrap":"true"}},{"id":2,"code":"whc_sites |>\n  filter(transboundary == TRUE) |>\n  select(name, iso_codes)","options":{"out-width":"700px","dpi":72,"label":"unnamed-chunk-2","message":"true","comment":"","editor-max-height":"","warning":"true","read-only":"false","fig-width":"11","fig-height":"4.5","editor-quick-suggestions":"false","autorun":"false","output":"true","editor-font-scale":"0.8","out-height":"","context":"interactive","classes":"","fig-cap":"","results":"markup","editor-word-wrap":"true"}},{"id":3,"code":"whc_sites |>\n  filter(transboundary == TRUE) |>\n  select(name, iso_codes) |>\n  separate_rows(iso_codes, sep = ', ')","options":{"out-width":"700px","dpi":72,"label":"unnamed-chunk-3","message":"true","comment":"","editor-max-height":"","warning":"true","read-only":"false","fig-width":"11","fig-height":"4.5","editor-quick-suggestions":"false","autorun":"false","output":"true","editor-font-scale":"0.8","out-height":"","context":"interactive","classes":"","fig-cap":"","results":"markup","editor-word-wrap":"true"}},{"id":4,"code":"site_counts <- whc_sites |>\n  separate_rows(iso_codes, sep = ', ') |>\n  count(iso_codes, name = 'sites')\n\nsite_counts |>\n  arrange(desc(sites))","options":{"out-width":"700px","dpi":72,"label":"unnamed-chunk-4","message":"true","comment":"","editor-max-height":"","warning":"true","read-only":"false","fig-width":"11","fig-height":"4.5","editor-quick-suggestions":"false","autorun":"false","output":"true","editor-font-scale":"0.8","out-height":"","context":"interactive","classes":"","fig-cap":"","results":"markup","editor-word-wrap":"true"}},{"id":5,"code":"worldmap |>\n  filter(name %in% c('Netherlands', 'France', 'Norway')) |>\n  select(name, iso_a2, iso_a2_eh)","options":{"out-width":"700px","dpi":72,"label":"unnamed-chunk-5","message":"true","comment":"","editor-max-height":"","warning":"true","read-only":"false","fig-width":"11","fig-height":"4.5","editor-quick-suggestions":"false","autorun":"false","output":"true","editor-font-scale":"0.8","out-height":"","context":"interactive","classes":"","fig-cap":"","results":"markup","editor-word-wrap":"true"}},{"id":6,"code":"whc_map <- worldmap |>\n  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes'))\n\nwhc_map |>\n  filter(is.na(sites)) |>\n  select(name, type)","options":{"out-width":"700px","dpi":72,"label":"unnamed-chunk-6","message":"true","comment":"","editor-max-height":"","warning":"true","read-only":"false","fig-width":"11","fig-height":"4.5","editor-quick-suggestions":"false","autorun":"false","output":"true","editor-font-scale":"0.8","out-height":"","context":"interactive","classes":"","fig-cap":"","results":"markup","editor-word-wrap":"true"}},{"id":7,"code":"whc_map |>\n  group_by(iso_a2_eh) |>\n  filter(n() > 1) |>\n  select(name, iso_a2_eh, type, sites)","options":{"out-width":"700px","dpi":72,"label":"unnamed-chunk-7","message":"true","comment":"","editor-max-height":"","warning":"true","read-only":"false","fig-width":"11","fig-height":"4.5","editor-quick-suggestions":"false","autorun":"false","output":"true","editor-font-scale":"0.8","out-height":"","context":"interactive","classes":"","fig-cap":"","results":"markup","editor-word-wrap":"true"}},{"id":8,"code":"whc_map <- worldmap |>\n  filter(type != 'Dependency') |>\n  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes')) |>\n  mutate(sites = replace_na(sites, 0))","options":{"out-width":"700px","dpi":72,"label":"unnamed-chunk-8","message":"true","comment":"","editor-max-height":"","warning":"true","read-only":"false","fig-width":"11","fig-height":"4.5","editor-quick-suggestions":"false","autorun":"false","output":"true","editor-font-scale":"0.8","out-height":"","context":"interactive","classes":"","fig-cap":"","results":"markup","editor-word-wrap":"true"}},{"id":9,"code":"ggplot() +\n  geom_sf(data = whc_map, aes(fill = sites), colour = 'white', linewidth = 0.1) +\n  coord_sf(crs = '+proj=eqearth') +\n  scale_fill_viridis_c() +\n  theme_void()","options":{"out-width":"700px","dpi":72,"label":"unnamed-chunk-9","message":"true","comment":"","editor-max-height":"","warning":"true","read-only":"false","fig-width":"11","fig-height":"4.5","editor-quick-suggestions":"false","autorun":"false","output":"true","editor-font-scale":"0.8","out-height":"","context":"interactive","classes":"","fig-cap":"","results":"markup","editor-word-wrap":"true"}},{"id":10,"code":"ggplot() +\n  geom_sf(data = whc_map, aes(fill = sites), colour = 'white', linewidth = 0.1) +\n  coord_sf(crs = '+proj=eqearth') +\n  scale_fill_viridis_b(breaks = c(1, 5, 10, 20, 40), direction = -1) +\n  labs(fill = 'Sites') +\n  theme_void()","options":{"out-width":"700px","dpi":72,"label":"unnamed-chunk-10","message":"true","comment":"","editor-max-height":"","warning":"true","read-only":"false","fig-width":"11","fig-height":"4.5","editor-quick-suggestions":"false","autorun":"false","output":"true","editor-font-scale":"0.8","out-height":"","context":"interactive","classes":"","fig-cap":"","results":"markup","editor-word-wrap":"true"}},{"id":11,"code":"whc_map <- whc_map |>\n  mutate(per_million = sites / pop_est * 1000000,\n         per_million = if_else(pop_est >= 1000000, per_million, NA))\n\nggplot() +\n  geom_sf(data = whc_map, aes(fill = per_million), colour = 'white', linewidth = 0.1) +\n  coord_sf(crs = '+proj=eqearth') +\n  scale_fill_viridis_b(breaks = c(0.1, 0.25, 0.5, 1, 2), direction = -1, na.value = 'grey80') +\n  theme_void()","options":{"out-width":"700px","dpi":72,"label":"unnamed-chunk-11","message":"true","comment":"","editor-max-height":"","warning":"true","read-only":"false","fig-width":"11","fig-height":"4.5","editor-quick-suggestions":"false","autorun":"false","output":"true","editor-font-scale":"0.8","out-height":"","context":"interactive","classes":"","fig-cap":"","results":"markup","editor-word-wrap":"true"}}];
+  globalThis.qwebrCellDetails = [{"code":"library(dplyr)\nlibrary(tidyr)\nlibrary(readr)\nlibrary(ggplot2)\nlibrary(sf)\nlibrary(rnaturalearth)\noptions(width = 80, pillar.print_min = 5, pillar.print_max = 5)\ntheme_set(theme_grey(base_size = 16))\n\ndownload.file(\"https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/whc_sites.csv\", \"whc_sites.csv\")\nwhc_sites <- read_csv(\"whc_sites.csv\", na = \"\", show_col_types = FALSE)\nworldmap <- ne_countries(scale = 'medium', returnclass = 'sf') |>\n  filter(continent != 'Antarctica')","options":{"out-width":"700px","warning":"true","dpi":72,"out-height":"","read-only":"false","classes":"","results":"markup","context":"setup","comment":"","editor-quick-suggestions":"false","fig-width":"11","editor-max-height":"","message":"true","label":"unnamed-chunk-1","editor-word-wrap":"true","fig-cap":"","editor-font-scale":"0.8","autorun":"true","fig-height":"4.5","output":"true"},"id":1},{"code":"whc_sites |>\n  filter(transboundary == TRUE) |>\n  select(name, iso_codes)","options":{"out-width":"700px","warning":"true","dpi":72,"out-height":"","read-only":"false","classes":"","results":"markup","context":"interactive","comment":"","editor-quick-suggestions":"false","fig-width":"11","editor-max-height":"","message":"true","label":"unnamed-chunk-2","editor-word-wrap":"true","fig-cap":"","editor-font-scale":"0.8","autorun":"false","fig-height":"4.5","output":"true"},"id":2},{"code":"whc_sites |>\n  filter(transboundary == TRUE) |>\n  select(name, iso_codes) |>\n  separate_rows(iso_codes, sep = ', ')","options":{"out-width":"700px","warning":"true","dpi":72,"out-height":"","read-only":"false","classes":"","results":"markup","context":"interactive","comment":"","editor-quick-suggestions":"false","fig-width":"11","editor-max-height":"","message":"true","label":"unnamed-chunk-3","editor-word-wrap":"true","fig-cap":"","editor-font-scale":"0.8","autorun":"false","fig-height":"4.5","output":"true"},"id":3},{"code":"site_counts <- whc_sites |>\n  separate_rows(iso_codes, sep = ', ') |>\n  count(iso_codes, name = 'sites')\n\nsite_counts |>\n  arrange(desc(sites))","options":{"out-width":"700px","warning":"true","dpi":72,"out-height":"","read-only":"false","classes":"","results":"markup","context":"interactive","comment":"","editor-quick-suggestions":"false","fig-width":"11","editor-max-height":"","message":"true","label":"unnamed-chunk-4","editor-word-wrap":"true","fig-cap":"","editor-font-scale":"0.8","autorun":"false","fig-height":"4.5","output":"true"},"id":4},{"code":"worldmap |>\n  filter(name %in% c('Netherlands', 'France', 'Norway')) |>\n  select(name, iso_a2, iso_a2_eh)","options":{"out-width":"700px","warning":"true","dpi":72,"out-height":"","read-only":"false","classes":"","results":"markup","context":"interactive","comment":"","editor-quick-suggestions":"false","fig-width":"11","editor-max-height":"","message":"true","label":"unnamed-chunk-5","editor-word-wrap":"true","fig-cap":"","editor-font-scale":"0.8","autorun":"false","fig-height":"4.5","output":"true"},"id":5},{"code":"whc_map <- worldmap |>\n  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes'))\n\nwhc_map |>\n  filter(is.na(sites)) |>\n  select(name, type)","options":{"out-width":"700px","warning":"true","dpi":72,"out-height":"","read-only":"false","classes":"","results":"markup","context":"interactive","comment":"","editor-quick-suggestions":"false","fig-width":"11","editor-max-height":"","message":"true","label":"unnamed-chunk-6","editor-word-wrap":"true","fig-cap":"","editor-font-scale":"0.8","autorun":"false","fig-height":"4.5","output":"true"},"id":6},{"code":"whc_map |>\n  group_by(iso_a2_eh) |>\n  filter(n() > 1) |>\n  select(name, iso_a2_eh, type, sites)","options":{"out-width":"700px","warning":"true","dpi":72,"out-height":"","read-only":"false","classes":"","results":"markup","context":"interactive","comment":"","editor-quick-suggestions":"false","fig-width":"11","editor-max-height":"","message":"true","label":"unnamed-chunk-7","editor-word-wrap":"true","fig-cap":"","editor-font-scale":"0.8","autorun":"false","fig-height":"4.5","output":"true"},"id":7},{"code":"whc_map <- worldmap |>\n  filter(type != 'Dependency') |>\n  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes')) |>\n  mutate(sites = replace_na(sites, 0))","options":{"out-width":"700px","warning":"true","dpi":72,"out-height":"","read-only":"false","classes":"","results":"markup","context":"interactive","comment":"","editor-quick-suggestions":"false","fig-width":"11","editor-max-height":"","message":"true","label":"unnamed-chunk-8","editor-word-wrap":"true","fig-cap":"","editor-font-scale":"0.8","autorun":"false","fig-height":"4.5","output":"true"},"id":8},{"code":"ggplot() +\n  geom_sf(data = whc_map, aes(fill = sites), colour = 'white', linewidth = 0.1) +\n  coord_sf(crs = '+proj=eqearth') +\n  scale_fill_viridis_c() +\n  theme_void()","options":{"out-width":"700px","warning":"true","dpi":72,"out-height":"","read-only":"false","classes":"","results":"markup","context":"interactive","comment":"","editor-quick-suggestions":"false","fig-width":"11","editor-max-height":"","message":"true","label":"unnamed-chunk-9","editor-word-wrap":"true","fig-cap":"","editor-font-scale":"0.8","autorun":"false","fig-height":"4.5","output":"true"},"id":9},{"code":"ggplot() +\n  geom_sf(data = whc_map, aes(fill = sites), colour = 'white', linewidth = 0.1) +\n  coord_sf(crs = '+proj=eqearth') +\n  scale_fill_viridis_b(breaks = c(1, 5, 10, 20, 40), direction = -1) +\n  labs(fill = 'Sites') +\n  theme_void()","options":{"out-width":"700px","warning":"true","dpi":72,"out-height":"","read-only":"false","classes":"","results":"markup","context":"interactive","comment":"","editor-quick-suggestions":"false","fig-width":"11","editor-max-height":"","message":"true","label":"unnamed-chunk-10","editor-word-wrap":"true","fig-cap":"","editor-font-scale":"0.8","autorun":"false","fig-height":"4.5","output":"true"},"id":10},{"code":"whc_map <- whc_map |>\n  mutate(per_million = sites / pop_est * 1000000,\n         per_million = if_else(pop_est >= 1000000, per_million, NA))\n\nggplot() +\n  geom_sf(data = whc_map, aes(fill = per_million), colour = 'white', linewidth = 0.1) +\n  coord_sf(crs = '+proj=eqearth') +\n  scale_fill_viridis_b(breaks = c(0.1, 0.25, 0.5, 1, 2), direction = -1, na.value = 'grey80') +\n  theme_void()","options":{"out-width":"700px","warning":"true","dpi":72,"out-height":"","read-only":"false","classes":"","results":"markup","context":"interactive","comment":"","editor-quick-suggestions":"false","fig-width":"11","editor-max-height":"","message":"true","label":"unnamed-chunk-11","editor-word-wrap":"true","fig-cap":"","editor-font-scale":"0.8","autorun":"false","fig-height":"4.5","output":"true"},"id":11}];
 
   </script>
   <script type="module">
@@ -2902,6 +2902,120 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <aside class="notes">
 <p>The shapefile is the one that trips people up: they copy only the .shp into their project, or leave the other files out of the Report 2 zip. If they have a choice, GeoPackage or GeoJSON. Natural Earth is just a map file that a package downloads for you.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="eu-regions-nuts" class="slide level2">
+<h2>EU regions: NUTS</h2>
+<p><img data-src="../images/week6-tue/nuts-levels.png" alt="Three maps of Europe side by side, showing the NUTS 1, NUTS 2 and NUTS 3 regions, from a few large regions per country to many small ones. The Netherlands is highlighted in orange in each." height="330"></p>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div style="font-size: 0.75em;">
+<ul>
+<li>Eurostat’s statistical regions, at <strong>three levels</strong>: from large regions to small</li>
+<li>The codes <strong>nest</strong>: each level adds a character</li>
+<li>In the Netherlands, NUTS 2 = the <strong>provinces</strong></li>
+</ul>
+</div>
+</div><div class="column" style="width:45%;">
+<div class="datatable">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>level</th>
+<th>code</th>
+<th>region</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>country</td>
+<td><span class="key">NL</span></td>
+<td>Netherlands</td>
+</tr>
+<tr class="even">
+<td>NUTS 1</td>
+<td><span class="key">NL3</span></td>
+<td>West-Nederland</td>
+</tr>
+<tr class="odd">
+<td>NUTS 2</td>
+<td><span class="key">NL32</span></td>
+<td>Noord-Holland</td>
+</tr>
+<tr class="even">
+<td>NUTS 3</td>
+<td><span class="key">NL32B</span></td>
+<td>Groot-Amsterdam</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
+<aside class="notes">
+<p>NUTS: Nomenclature of Territorial Units for Statistics. Each level is designed to have regions of a similar population size (NUTS 2 roughly 0.8 to 3 million people), so they’re good units for comparing. Eurostat publishes a huge amount of data by NUTS region: population, tourism, employment, culture, education. The map files are from Eurostat’s GISCO service (GeoJSON, shapefile or GeoPackage, at several levels of detail). Like Dutch municipalities, NUTS regions are revised every few years (2016, 2021, 2024): match the NUTS version of the map to the data.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-nuts-choropleth" class="slide level2">
+<h2>A NUTS choropleth</h2>
+<div class="columns">
+<div class="column" style="width:58%;">
+<p><img data-src="../images/week6-tue/nuts-tourism.png" alt="A choropleth map of Europe's NUTS 2 regions, coloured by nights spent in tourist accommodation per 1,000 inhabitants in 2023. The Alps, the Adriatic coast of Croatia, the Greek islands, the Balearics and Iceland are darkest; much of Poland, Romania, Hungary and Turkey is lightest." height="560"></p>
+</div><div class="column" style="width:42%;">
+<p>The same recipe: Eurostat data, summarised by region, joined on the <strong>NUTS code</strong></p>
+<div class="datatable">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>geo (data)</th>
+<th>NUTS_ID (map)</th>
+<th>nights per 1,000</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="key">NL32</span></td>
+<td><span class="key">NL32</span></td>
+<td>12,971</td>
+</tr>
+<tr class="even">
+<td><span class="key">NL34</span></td>
+<td><span class="key">NL34</span></td>
+<td>34,233</td>
+</tr>
+<tr class="odd">
+<td><span class="key">NL35</span></td>
+<td><span class="key">NL35</span></td>
+<td>3,145</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="predict">
+<p><strong>Zeeland</strong> (NL34) has almost three times as many tourist nights per person as <strong>Noord-Holland</strong> (NL32), which includes Amsterdam. Why?</p>
+</div>
+</div></div>
+<aside class="notes">
+<p>Data: Eurostat table tour_occ_nin2, nights spent at tourist accommodation (hotels, holiday homes, campsites) per 1,000 inhabitants, 2023: already normalised by Eurostat. Zeeland: beaches, campsites and holiday parks, and only about 390,000 inhabitants; Noord-Holland has far more nights in total (Amsterdam), but nearly 3 million people. Darkest in Europe: the South Aegean islands (about 117 nights per inhabitant), the Ionian Islands, South Tyrol, Adriatic Croatia, the Balearics. The join on NUTS_ID matched all but 5 of the 299 NUTS 2 regions (Bosnia and Herzegovina, Kosovo, and Svalbard, which have no data). Names wouldn’t have worked as well: the map calls Friesland ‘Friesland (NL)’, and many names are in their own language and script (Νότιο Αιγαίο). Images made by _scripts/make-week6-tue-nuts.R.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
