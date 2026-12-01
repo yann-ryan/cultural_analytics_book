@@ -359,7 +359,7 @@ globalThis.qwebrCustomizedWebROptions = {
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"code":"library(dplyr)\nlibrary(readr)\nlibrary(ggplot2)\n\nurl <- \"https://raw.githubusercontent.com/yann-ryan/infovis-course/master/titanic_df_full.csv\"\ndownload.file(url, \"titanic_df.csv\")\n\ntitanic_df = read_csv('titanic_df.csv')","options":{"fig-height":5,"results":"markup","dpi":72,"message":"true","label":"unnamed-chunk-1","warning":"true","out-height":"","fig-cap":"","editor-font-scale":"1","editor-max-height":"","fig-width":7,"output":"true","comment":"","context":"setup","editor-quick-suggestions":"false","read-only":"false","autorun":"true","out-width":"700px","classes":"","editor-word-wrap":"true"},"id":1},{"code":"titanic_df |>\n  group_by(pclass) |>\n  summarise(average_age = mean(age, na.rm = TRUE))","options":{"fig-height":5,"results":"markup","dpi":72,"message":"true","label":"unnamed-chunk-2","warning":"true","out-height":"","fig-cap":"","editor-font-scale":"1","editor-max-height":"","fig-width":7,"output":"true","comment":"","context":"interactive","editor-quick-suggestions":"false","read-only":"false","autorun":"false","out-width":"700px","classes":"","editor-word-wrap":"true"},"id":2},{"code":"titanic_df |>\n  mutate(age = if_else(is.na(age), 0, age)) |>\n  group_by(pclass) |>\n  summarise(average_age = mean(age))","options":{"fig-height":5,"results":"markup","dpi":72,"message":"true","label":"unnamed-chunk-3","warning":"true","out-height":"","fig-cap":"","editor-font-scale":"1","editor-max-height":"","fig-width":7,"output":"true","comment":"","context":"interactive","editor-quick-suggestions":"false","read-only":"false","autorun":"false","out-width":"700px","classes":"","editor-word-wrap":"true"},"id":3},{"code":"titanic_df |>\n  group_by(pclass) |>\n  summarise(total = n(), missing_age = sum(is.na(age))) |>\n  mutate(percent_missing = round(missing_age / total * 100))","options":{"fig-height":5,"results":"markup","dpi":72,"message":"true","label":"unnamed-chunk-4","warning":"true","out-height":"","fig-cap":"","editor-font-scale":"1","editor-max-height":"","fig-width":7,"output":"true","comment":"","context":"interactive","editor-quick-suggestions":"false","read-only":"false","autorun":"false","out-width":"700px","classes":"","editor-word-wrap":"true"},"id":4},{"code":"titanic_df |>\n  mutate(age = if_else(is.na(age), 0, age)) |>\n  ggplot() +\n  geom_histogram(aes(x = age), binwidth = 2)","options":{"fig-height":5,"results":"markup","dpi":72,"message":"true","label":"unnamed-chunk-5","warning":"true","out-height":"","fig-cap":"","editor-font-scale":"1","editor-max-height":"","fig-width":7,"output":"true","comment":"","context":"interactive","editor-quick-suggestions":"false","read-only":"false","autorun":"false","out-width":"700px","classes":"","editor-word-wrap":"true"},"id":5}];
+globalThis.qwebrCellDetails = [{"options":{"warning":"true","editor-max-height":"","classes":"","comment":"","dpi":72,"message":"true","results":"markup","read-only":"false","editor-quick-suggestions":"false","output":"true","fig-height":5,"fig-width":7,"autorun":"true","out-width":"700px","label":"unnamed-chunk-1","context":"setup","editor-font-scale":"1","fig-cap":"","out-height":"","editor-word-wrap":"true"},"code":"library(dplyr)\nlibrary(readr)\nlibrary(ggplot2)\n\nurl <- \"https://raw.githubusercontent.com/yann-ryan/infovis-course/master/titanic_df_full.csv\"\ndownload.file(url, \"titanic_df.csv\")\n\ntitanic_df = read_csv('titanic_df.csv')","id":1},{"options":{"warning":"true","editor-max-height":"","classes":"","comment":"","dpi":72,"message":"true","results":"markup","read-only":"false","editor-quick-suggestions":"false","output":"true","fig-height":5,"fig-width":7,"autorun":"false","out-width":"700px","label":"unnamed-chunk-2","context":"interactive","editor-font-scale":"1","fig-cap":"","out-height":"","editor-word-wrap":"true"},"code":"titanic_df |>\n  group_by(pclass) |>\n  summarise(average_age = mean(age, na.rm = TRUE))","id":2},{"options":{"warning":"true","editor-max-height":"","classes":"","comment":"","dpi":72,"message":"true","results":"markup","read-only":"false","editor-quick-suggestions":"false","output":"true","fig-height":5,"fig-width":7,"autorun":"false","out-width":"700px","label":"unnamed-chunk-3","context":"interactive","editor-font-scale":"1","fig-cap":"","out-height":"","editor-word-wrap":"true"},"code":"titanic_df |>\n  mutate(age = if_else(is.na(age), 0, age)) |>\n  group_by(pclass) |>\n  summarise(average_age = mean(age))","id":3},{"options":{"warning":"true","editor-max-height":"","classes":"","comment":"","dpi":72,"message":"true","results":"markup","read-only":"false","editor-quick-suggestions":"false","output":"true","fig-height":5,"fig-width":7,"autorun":"false","out-width":"700px","label":"unnamed-chunk-4","context":"interactive","editor-font-scale":"1","fig-cap":"","out-height":"","editor-word-wrap":"true"},"code":"titanic_df |>\n  group_by(pclass) |>\n  summarise(total = n(), missing_age = sum(is.na(age))) |>\n  mutate(percent_missing = round(missing_age / total * 100))","id":4},{"options":{"warning":"true","editor-max-height":"","classes":"","comment":"","dpi":72,"message":"true","results":"markup","read-only":"false","editor-quick-suggestions":"false","output":"true","fig-height":5,"fig-width":7,"autorun":"false","out-width":"700px","label":"unnamed-chunk-5","context":"interactive","editor-font-scale":"1","fig-cap":"","out-height":"","editor-word-wrap":"true"},"code":"titanic_df |>\n  mutate(age = if_else(is.na(age), 0, age)) |>\n  ggplot() +\n  geom_histogram(aes(x = age), binwidth = 2)","id":5}];
 
 </script>
 <script type="module">
@@ -2112,6 +2112,12 @@ globalThis.qwebrExecuteCode = async function (
  <span class="menu-text"><span class="chapter-number">63</span>&nbsp; <span class="chapter-title">Finding and reading map files</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./47a_digital-mapping-2-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">64</span>&nbsp; <span class="chapter-title">Practice exercises: choropleths and map files</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -2126,13 +2132,13 @@ globalThis.qwebrExecuteCode = async function (
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./48_points-map.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">64</span>&nbsp; <span class="chapter-title">Points maps</span></span></a>
+ <span class="menu-text"><span class="chapter-number">65</span>&nbsp; <span class="chapter-title">Points maps</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./49_coordinates.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">65</span>&nbsp; <span class="chapter-title">Finding coordinates</span></span></a>
+ <span class="menu-text"><span class="chapter-number">66</span>&nbsp; <span class="chapter-title">Finding coordinates</span></span></a>
   </div>
 </li>
       </ul>
@@ -2150,6 +2156,12 @@ globalThis.qwebrExecuteCode = async function (
   <div class="sidebar-item-container"> 
   <a href="./41_data-sources.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Data sources for assignments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./report-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Report 2: map</span></a>
   </div>
 </li>
           <li class="sidebar-item">

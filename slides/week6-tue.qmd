@@ -1,0 +1,413 @@
+---
+title: "Digital Mapping 2"
+subtitle: "Week 6 · Tue 1 Dec · choropleths and map files"
+webr:
+  packages: ['dplyr', 'tidyr', 'readr', 'stringr', 'ggplot2', 'sf', 'rnaturalearth', 'rnaturalearthdata']
+  cell-options:
+    editor-font-scale: 0.8
+    fig-width: 11
+    fig-height: 4.5
+---
+
+
+## Today
+
+```{webr-r}
+#| context: setup
+
+library(dplyr)
+library(tidyr)
+library(readr)
+library(stringr)
+library(ggplot2)
+library(sf)
+library(rnaturalearth)
+options(width = 80, pillar.print_min = 5, pillar.print_max = 5)
+theme_set(theme_grey(base_size = 16))
+
+base <- "https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/"
+download.file(paste0(base, "whc_sites.csv"), "whc_sites.csv")
+download.file(paste0(base, "nl_provinces_2023.geojson"), "nl_provinces_2023.geojson")
+download.file(paste0(base, "nl_municipalities_2025.geojson"), "nl_municipalities_2025.geojson")
+download.file(paste0(base, "nl_monuments_2024.csv"), "nl_monuments_2024.csv")
+
+whc_sites <- read_csv("whc_sites.csv", na = "", show_col_types = FALSE)
+monuments <- read_csv("nl_monuments_2024.csv", show_col_types = FALSE)
+worldmap <- ne_countries(scale = 'medium', returnclass = 'sf') |>
+  filter(continent != 'Antarctica')
+```
+
+1.  Your data on a map: six steps
+2.  Count, so there's one row per place
+3.  Join, and check the join
+4.  Binned scales and normalising
+5.  Practice: World Heritage
+6.  Map files: reading your own map
+7.  Practice: the Netherlands
+8.  Your data, on a map
+
+::: notes
+Open the deck a few minutes before class: the setup downloads four files and the Natural Earth map. Answers to each Try it yourself are in these notes. Rough timing for two hours: six steps 5 min, counting 10, joining 20, scales and normalising 15, practice 1-4 15, map files 15, practice 8-12 20, your data 10-15. The practice exercises (chapter 64) are harder than before and mostly start with an empty box: that's deliberate, it's what Report 2 is like. Nobody will finish all twelve in class; 5-7 are the end-of-chapter exercises from chapter 62, moved there so they're checked.
+:::
+
+# Your data on a map {.section-break}
+
+Chapters 62-64
+
+## The six steps
+
+::: {style="font-size: 0.9em;"}
+1.  **Get to know your data**: what's the *geographic unit*? Countries? Provinces? Municipalities?
+2.  **Find a map** with shapes for that unit
+3.  **Find a common field**: a column in both that identifies places the same way
+4.  **Summarise**: one row per place
+5.  **Join** with `left_join()`, map on the left, and **check the join**
+6.  **Draw the map**, and think about what it shows
+:::
+
+::: predict
+Most of the work is steps 3-5. The map itself is the code you already know from Thursday
+:::
+
+::: notes
+The running example: the UNESCO World Heritage List, 1,273 sites. The question: where in the world are the World Heritage sites? Keep coming back to the steps: when a map looks wrong, it's almost always step 3, 4 or 5.
+:::
+
+## The World Heritage List
+
+```{webr-r}
+whc_sites |>
+  select(name, category, date_inscribed, danger, iso_codes)
+```
+
+::: predict
+**Predict:** what's the geographic unit? Is there one row per country?
+:::
+
+::: notes
+The unit is the country (UNESCO's 'State Party'), but one row per site. So we can't join yet: step 4. Point out na = "" in read_csv in the setup: Namibia's code is NA, which read_csv would read as missing. Always look at your data after reading it in.
+:::
+
+# Count: one row per place {.section-break}
+
+## Sites that cross borders
+
+```{webr-r}
+whc_sites |>
+  filter(transboundary == TRUE) |>
+  select(name, iso_codes)
+```
+
+`separate_rows()` splits a column with several values into several rows
+
+```{webr-r}
+whc_sites |>
+  filter(transboundary == TRUE) |>
+  select(name, iso_codes) |>
+  separate_rows(iso_codes, sep = ', ')
+```
+
+::: notes
+51 sites cross borders. The record is the Beech Forests of the Carpathians, in 18 countries; the Struve Geodetic Arc is in 10. After separate_rows() a cross-border site counts once for each country: a choice, which you'd say in a caption. The alternative (count it for nobody, or split it 1/18 each) is defensible too.
+:::
+
+## Count per country {.try-it}
+
+```{webr-r}
+site_counts <- whc_sites |>
+  separate_rows(iso_codes, sep = ', ') |>
+  count(iso_codes, name = 'sites')
+
+site_counts |>
+  arrange(desc(sites))
+```
+
+::: predict
+**Try:** count only the sites that are **in danger**. Where do you add the line?
+:::
+
+::: notes
+Add filter(danger == TRUE) before count() (before or after separate_rows(), it doesn't matter). Top overall: Italy 62, China 61, France 56, Germany 55, Spain 50, India 45. 1,273 sites become 1,379 rows after separate_rows(), and 174 country codes.
+:::
+
+# Join, and check the join {.section-break}
+
+## The common field
+
+```{webr-r}
+worldmap |>
+  filter(name %in% c('Netherlands', 'France', 'Norway')) |>
+  select(name, iso_a2, iso_a2_eh)
+```
+
+::: {style="font-size: 0.85em;"}
+-   **Codes, not names**: 'United Kingdom of Great Britain and Northern Ireland', 'Viet Nam', 'Türkiye'
+-   Which code? `-99` means **missing**. `iso_a2_eh` fixes France and Norway
+:::
+
+::: notes
+If you join on names, 27 countries and 200 sites (one in six) don't match, silently: practice exercise 2 has them find out. iso_a2 is -99 for France and Norway because of their overseas territories.
+:::
+
+## Join: map on the left {.try-it}
+
+```{webr-r}
+whc_map <- worldmap |>
+  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes'))
+
+whc_map |>
+  filter(is.na(sites)) |>
+  select(name, type)
+```
+
+::: predict
+**Predict:** join on `iso_a2` instead of `iso_a2_eh`. What happens to France? Would you notice on the map?
+:::
+
+::: notes
+With iso_a2_eh, 66 places are NA: mostly countries with no sites, dependencies like Jersey and Aruba, Taiwan (not a UNESCO member: 'can't have any', not 'has none'), and Greenland (its sites are listed under Denmark). With iso_a2, 70: France and Norway go grey, losing 63 sites, and no error. On a world map you might not notice Norway. This is why you check, rather than look.
+:::
+
+## Check for duplicates
+
+```{webr-r}
+whc_map |>
+  group_by(iso_a2_eh) |>
+  filter(n() > 1) |>
+  select(name, iso_a2_eh, type, sites)
+```
+
+::: {style="font-size: 0.85em;"}
+Ashmore and Cartier Islands, uninhabited, now has Australia's sites. Fix: remove the dependencies, and make `NA` zero
+:::
+
+```{webr-r}
+whc_map <- worldmap |>
+  filter(type != 'Dependency') |>
+  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes')) |>
+  mutate(sites = replace_na(sites, 0))
+```
+
+::: notes
+Two checks after every join: what didn't match (is.na), and what matched too much (n() > 1). Replacing NA with 0 is a decision: right here, because 'not on the list' does mean zero sites; wrong for missing data (Report 2 checklist). Why must the map be on the left? left_join keeps every row of the left side and its class: with the data on the left, countries without sites disappear and the result isn't an sf object any more, so geom_sf() fails.
+:::
+
+# Binned scales and normalising {.section-break}
+
+## A continuous scale
+
+```{webr-r}
+ggplot() +
+  geom_sf(data = whc_map, aes(fill = sites), colour = 'white', linewidth = 0.1) +
+  coord_sf(crs = '+proj=eqearth') +
+  scale_fill_viridis_c() +
+  theme_void()
+```
+
+::: predict
+**Predict:** how many sites does Brazil have? Can you tell from the colour?
+:::
+
+::: notes
+Brazil has 26. With a continuous scale nobody can read that off to better than 'about a third of the way'. Hence bins.
+:::
+
+## A binned scale {.try-it}
+
+```{webr-r}
+ggplot() +
+  geom_sf(data = whc_map, aes(fill = sites), colour = 'white', linewidth = 0.1) +
+  coord_sf(crs = '+proj=eqearth') +
+  scale_fill_viridis_b(breaks = c(1, 5, 10, 20, 40), direction = -1) +
+  labs(fill = 'Sites') +
+  theme_void()
+```
+
+::: predict
+**Try:** change the breaks to `c(10, 20, 30, 40, 50)`. Same data: what story does it tell now?
+:::
+
+::: notes
+With bins starting at 10, most of Africa, Central Asia and South America fall in the same lowest bin as countries with none: the map now says 'only a handful of countries have heritage'. Choosing breaks is choosing the story; look at the distribution (summary(), a histogram) first, and say what you chose. direction = -1: more is darker, as readers expect.
+:::
+
+## Normalising: per million people {.try-it}
+
+```{webr-r}
+whc_map <- whc_map |>
+  mutate(per_million = sites / pop_est * 1000000,
+         per_million = if_else(pop_est >= 1000000, per_million, NA))
+
+ggplot() +
+  geom_sf(data = whc_map, aes(fill = per_million), colour = 'white', linewidth = 0.1) +
+  coord_sf(crs = '+proj=eqearth') +
+  scale_fill_viridis_b(breaks = c(0.1, 0.25, 0.5, 1, 2), direction = -1, na.value = 'grey80') +
+  theme_void()
+```
+
+::: predict
+**Which map is right**: sites, or sites per million? What else could you divide by?
+:::
+
+::: notes
+The Vatican has 2 sites and about 800 people, which would stretch the scale, so under 1 million is NA, drawn grey with na.value. Europe stands out even more, and so do small-population countries such as Mongolia; China and India fall to the bottom. Neither map is 'right': per person, per km², or as a share of the world's sites are different questions. And the list doesn't measure heritage: it records nominations made by governments and accepted by a committee. Nominations cost money and expertise, and the criteria long favoured European kinds of heritage (UNESCO's own 1994 Global Strategy). Who made this data, and for what?
+:::
+
+## Practice: World Heritage {.your-turn}
+
+**Chapter 64, Practice exercises: exercises 1-4**
+
+::: {style="font-size: 0.85em;"}
+1.  Count the **natural** sites per country
+2.  Why not join on names? Find the names that wouldn't match
+3.  Join, and fix the join
+4.  A finished map, with a binned scale
+:::
+
+::: small
+Harder than before: most start with an **empty box**. They're checked by your **result** (the table, or what the map draws), so any correct code passes. 5-7 are for later: Europe, sites in danger, Nobel laureates
+:::
+
+::: notes
+About 15 minutes. Exercise 2 answer: 27 names, 200 sites, including 'Netherlands (Kingdom of the)'. Exercise 3 fails with a specific message if the map isn't on the left, the dependencies are still there, or NAs remain. Exercise 4 is checked for: fill by natural_sites, a binned scale, Equal Earth, title, legend title, caption, theme_void().
+:::
+
+# Map files {.section-break}
+
+Data about provinces, municipalities, regions, the past
+
+## Where to find map files
+
+::: columns
+::: {.column width="50%"}
+**Where**
+
+-   **NL:** CBS and PDOK; simplified for data maps by [cartomap](https://cartomap.github.io/nl/)
+-   **EU:** Eurostat **NUTS** regions
+-   **World:** geoBoundaries
+-   **The past:** historical GIS projects
+:::
+
+::: {.column width="50%"}
+**Formats**
+
+-   **GeoJSON** `.geojson`: one text file
+-   **Shapefile** `.shp`: a *set* of files. Keep them all together
+-   **GeoPackage** `.gpkg`: one file, several **layers**
+:::
+:::
+
+::: predict
+All three are read with the same function: `st_read()`
+:::
+
+::: notes
+The shapefile is the one that trips people up: they copy only the .shp into their project and get an error, or forget the other files in the Report 2 zip. If they have a choice, GeoPackage or GeoJSON. For a GeoPackage: st_layers() lists the layers, st_read(file, layer = '...') picks one.
+:::
+
+## `st_read()`
+
+```{webr-r}
+provinces <- st_read("nl_provinces_2023.geojson")
+
+ggplot() +
+  geom_sf(data = provinces) +
+  theme_void()
+```
+
+::: notes
+The summary: 12 features, multipolygons, WGS 84 (longitude and latitude). In R Studio the file just has to be in the project folder: st_read("nl_provinces_2023.geojson"), a relative path, as in the Report 2 reproducibility requirement. Look at the columns: statnaam (the name) and statcode (the CBS code, PV20 to PV31).
+:::
+
+## Monuments by province {.try-it}
+
+```{webr-r}
+monuments_provinces <- monuments |>
+  filter(str_detect(region_code, 'PV'), type_of_monument == 'Listed monuments total')
+
+provinces |>
+  left_join(monuments_provinces, by = c('statnaam' = 'region')) |>
+  select(statnaam, monuments)
+```
+
+::: predict
+**Every value is `NA`.** Why? Fix it two ways: with the codes, and with the names
+:::
+
+::: notes
+The CBS names are 'Groningen (PV)', etc. Fix 1: by = c('statcode' = 'region_code'). Fix 2: mutate(region = str_remove(region, ' \\(PV\\)')) before the join. The brackets are special in a regular expression, so ' (PV)' doesn't work: you need the backslashes, or fixed(' (PV)'). Fix 1 is better. Practice exercise 9 is exactly this.
+:::
+
+## Municipalities, and the year
+
+```{webr-r}
+#| fig-height: 3.6
+municipalities <- st_read("nl_municipalities_2025.geojson", quiet = TRUE)
+monuments_municipalities <- monuments |>
+  filter(str_detect(region_code, 'GM'), type_of_monument == 'Listed monuments total')
+
+municipalities |>
+  left_join(monuments_municipalities, by = c('statcode' = 'region_code')) |>
+  ggplot() +
+  geom_sf(aes(fill = monuments), colour = 'white', linewidth = 0.1) +
+  scale_fill_viridis_b(breaks = c(50, 100, 250, 500, 1000, 2500), direction = -1) +
+  theme_void()
+```
+
+::: small
+Municipalities merge almost every year: use a map from the **same year** as the data (here *indeling 2025*)
+:::
+
+::: notes
+342 municipalities in 2025. Joining 2015 data to a 2025 map: dozens wouldn't match. Ask: what do you notice in the north? Friesland and Groningen have many monuments in small villages (churches, farms), which per-area or per-person maps show even more. Wide bins that get wider as numbers grow, because Amsterdam has thousands.
+:::
+
+## Practice: the Netherlands {.your-turn}
+
+**Chapter 64, Practice exercises: exercises 8-12**
+
+::: {style="font-size: 0.85em;"}
+8.  Read a map file with `st_read()`, and join on codes
+9.  Make the name join work with `str_remove()`
+10. Farms and mills per km²
+11. Map them, with breaks you choose
+12. Find the three bugs
+:::
+
+::: small
+Finished? Go back to 5-7: cultural sites in Europe (EPSG 3035), sites in danger, Nobel laureates per million people
+:::
+
+::: notes
+About 20 minutes. Exercise 12's bugs: the data is on the left of the join (not a map any more), the join is on names (The Hague, Groningen and Utrecht are '... (municipality)' in the CBS data, so three grey cities), and scale_colour_ instead of scale_fill_. Exercise 10's area: st_area(st_transform(geometry, 28992)), measured in the Dutch national projection. Top of the list: small old municipalities like Blaricum and Vaals; Flevoland has 19 in the whole province.
+:::
+
+# Your data, on a map {.section-break}
+
+## Your data, on a map {.your-turn}
+
+Take the dataset for your Report 2, and go through steps 1-3:
+
+::: {style="font-size: 0.85em;"}
+1.  What's the **geographic unit**? Is there one row per place, or do you need to count?
+2.  Which **map**? Natural Earth for countries; a map file for anything else. Which **year**?
+3.  What's the **common field**? Is there a code, or only names? Run the join and **check it**: how many don't match?
+:::
+
+::: predict
+No place column? A points map from coordinates is Thursday's topic. Bring your question
+:::
+
+::: notes
+10-15 minutes, walking round. Common problems: historical place names (Prussia, Bombay), cities in a country-level dataset, several countries in one cell (separate_rows), names in another language. Anyone without data: the Data sources page.
+:::
+
+## Before Thursday
+
+**Practice exercises** (chapter 64): finish the ones you didn't do in class, including 5-7
+
+**Read** chapter 65, Points maps, and chapter 66, Finding coordinates
+
+**Report 2**: due Monday 14 December. Get your data joined to a map this week
+
+**Thursday**: points maps, and the exam briefing

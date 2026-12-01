@@ -108,6 +108,7 @@ book:
       chapters:
         - 46_choropleth.qmd
         - 47_map-files.qmd
+        - 47a_digital-mapping-2-exercises.qmd
     - part: "Week 6 · Thu 3 Dec: Digital Mapping 3"
       chapters:
         - 48_points-map.qmd
@@ -115,6 +116,7 @@ book:
     - part: "Useful information"
       chapters:
         - 41_data-sources.qmd
+        - report-2.qmd
         - critique-gallery.qmd
     - part: "Exam"
       chapters:

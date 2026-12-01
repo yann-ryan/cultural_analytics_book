@@ -238,7 +238,7 @@ Total course load 5 EC x 28 hours = 140 hours:
 The main assignments on this course are two **reports**: short visual essays, written in R Markdown, which use a dataset to explore a question you're interested in. Each report combines explanatory text, code, and visualisations - like the [examples on the data page](41_data-sources.qmd#inspiration-for-your-reports), on a smaller scale.
 
 -   **Report 1: data visualisation** (due Monday 23 November). Around 1,200-1,500 words, with three or four visualisations made with ggplot2.
--   **Report 2: map** (due Monday 14 December). Around 1,200-1,500 words, with at least two maps, plus other visualisations if you wish. You can use the same dataset as Report 1, or a new one.
+-   **Report 2: map** (due Monday 14 December). Around 1,200-1,500 words, with at least two maps, plus other visualisations if you wish. You can use the same dataset as Report 1, or a new one. See the [full description of Report 2](report-2.qmd).
 
 In both reports, you should explain your question, where your data comes from and how it was made, what you did to it, and what your visualisations show - and reflect on the limitations of the data and your choices. See the [data page](41_data-sources.qmd) for suggested datasets. Submit both the .Rmd file and the knitted html as a .zip file on Brightspace.
 

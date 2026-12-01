@@ -676,6 +676,10 @@ Due Monday 14 December
 -   Submit the .Rmd **and** the knitted html, plus the data, as a **.zip** on Brightspace. It must knit from start to finish
 :::
 
+::: small
+The full description and checklist: **Report 2: map**, under Useful information in the course book. It also asks for what you've learned since Report 1: scales, colour, titles, themes, annotations, alt text
+:::
+
 ::: notes
 From the Assessment section on the book's front page. Tuesday (choropleths) needs data with country or region names that can be joined to a map; Thursday (points maps) needs coordinates, or places that can be geocoded. Their Report 1 data might already have one: Nobel (birth country and city), Shakespeare and Company (member addresses, with coordinates), the Spotify data (no: a good example of a dataset for which a map makes no sense). The Data sources page has more, including Mapping Inequality. The reproducibility point from Tuesday: Report 2 is marked on whether it knits.
 :::

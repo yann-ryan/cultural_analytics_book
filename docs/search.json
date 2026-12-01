@@ -74,7 +74,7 @@
     "href": "index.html#assessment",
     "title": "Cultural Analytics: Course Book",
     "section": "Assessment",
-    "text": "Assessment\n\nReports\nThe main assignments on this course are two reports: short visual essays, written in R Markdown, which use a dataset to explore a question you’re interested in. Each report combines explanatory text, code, and visualisations - like the examples on the data page, on a smaller scale.\n\nReport 1: data visualisation (due Monday 23 November). Around 1,200-1,500 words, with three or four visualisations made with ggplot2.\nReport 2: map (due Monday 14 December). Around 1,200-1,500 words, with at least two maps, plus other visualisations if you wish. You can use the same dataset as Report 1, or a new one.\n\nIn both reports, you should explain your question, where your data comes from and how it was made, what you did to it, and what your visualisations show - and reflect on the limitations of the data and your choices. See the data page for suggested datasets. Submit both the .Rmd file and the knitted html as a .zip file on Brightspace.\n\n\nHome exercises and checkpoints\nEach week has home exercises. Most are ungraded practice, but they’re the best way to prepare for the reports and the exam, so do them all. Two of them are checkpoints, which are submitted on Brightspace and graded pass/fail, to make sure everyone is comfortable with the basics of data analysis before starting Report 1:\n\nHome exercise 2 (due Tuesday 3 November)\nHome exercise 4 (due Tuesday 10 November)\n\nYou pass a checkpoint by making a genuine attempt at all of the exercises - they don’t have to be perfect.\n\n\nExam\nThe exam (Tuesday 5 January 2027, two hours) tests your understanding of the ideas behind the course: reading and reasoning about code, critiquing visualisations, and planning an analysis. You won’t need to use R. See Preparing for the Exam for full details and a practice exam.",
+    "text": "Assessment\n\nReports\nThe main assignments on this course are two reports: short visual essays, written in R Markdown, which use a dataset to explore a question you’re interested in. Each report combines explanatory text, code, and visualisations - like the examples on the data page, on a smaller scale.\n\nReport 1: data visualisation (due Monday 23 November). Around 1,200-1,500 words, with three or four visualisations made with ggplot2.\nReport 2: map (due Monday 14 December). Around 1,200-1,500 words, with at least two maps, plus other visualisations if you wish. You can use the same dataset as Report 1, or a new one. See the full description of Report 2.\n\nIn both reports, you should explain your question, where your data comes from and how it was made, what you did to it, and what your visualisations show - and reflect on the limitations of the data and your choices. See the data page for suggested datasets. Submit both the .Rmd file and the knitted html as a .zip file on Brightspace.\n\n\nHome exercises and checkpoints\nEach week has home exercises. Most are ungraded practice, but they’re the best way to prepare for the reports and the exam, so do them all. Two of them are checkpoints, which are submitted on Brightspace and graded pass/fail, to make sure everyone is comfortable with the basics of data analysis before starting Report 1:\n\nHome exercise 2 (due Tuesday 3 November)\nHome exercise 4 (due Tuesday 10 November)\n\nYou pass a checkpoint by making a genuine attempt at all of the exercises - they don’t have to be perfect.\n\n\nExam\nThe exam (Tuesday 5 January 2027, two hours) tests your understanding of the ideas behind the course: reading and reasoning about code, critiquing visualisations, and planning an analysis. You won’t need to use R. See Preparing for the Exam for full details and a practice exam.",
     "crumbs": [
       "Course Overview"
     ]
@@ -3140,7 +3140,7 @@
     "href": "46_choropleth.html#exercises",
     "title": "62  Choropleth maps: joining your data to a map",
     "section": "Exercises",
-    "text": "Exercises\n\nMake a map of the number of cultural sites (only category == 'Cultural') in each country of Europe. Use the projection with the EPSG code 3035 and zoom in on Europe, as in the projections chapter.\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nMake a world map of the number of sites in danger (danger == TRUE) in each country. Do you need to normalise this data? Why, or why not?\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nThe Nobel Prize dataset we used earlier in the course contains the country of birth of each laureate, as a three-letter ISO code, in the column iso_birth_country_now. Make a map of the number of Nobel laureates born in each country. The matching column in the world map is iso_a3_eh. Would it make sense to normalise this data? What would you divide by?\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "text": "Exercises\nThe exercises for this chapter are in Practice exercises: choropleths and map files, where they’re checked automatically: a map of cultural sites in Europe, the sites in danger, and Nobel laureates per million people, as well as more practice with joins.",
     "crumbs": [
       "Week 6 · Tue 1 Dec: Digital Mapping 2",
       "<span class='chapter-number'>62</span>  <span class='chapter-title'>Choropleth maps: joining your data to a map</span>"
@@ -3268,201 +3268,212 @@
     ]
   },
   {
+    "objectID": "47a_digital-mapping-2-exercises.html",
+    "href": "47a_digital-mapping-2-exercises.html",
+    "title": "64  Practice exercises: choropleths and map files",
+    "section": "",
+    "text": "The exercises below run in your browser and check your answers automatically. They practise everything from Choropleth maps and Finding and reading map files: counting and summarising your data, joining it to a map, checking and fixing the join, binned colour scales, normalising, and reading a map file with st_read().\nThey’re harder than the earlier practice exercises, and most start with an empty box: you write the code yourself, as you will for Report 2. Because there’s more than one way to write each answer, they’re checked by looking at your result (the table you make, or what your map draws), not by comparing your code to a model answer. The data takes a few seconds to load the first time.",
+    "crumbs": [
+      "Week 6 · Tue 1 Dec: Digital Mapping 2",
+      "<span class='chapter-number'>64</span>  <span class='chapter-title'>Practice exercises: choropleths and map files</span>"
+    ]
+  },
+  {
     "objectID": "48_points-map.html",
     "href": "48_points-map.html",
-    "title": "64  Points maps",
+    "title": "65  Points maps",
     "section": "",
     "text": "Latitude and longitude\nTo draw a point, we need its coordinates: two numbers which give its position on the earth.\nCoordinates can be written in decimal form (Leiden is at latitude 52.16, longitude 4.49) or in degrees, minutes and seconds (52° 9' 36\" N, 4° 29' 49\" E). In decimal form, places south of the equator and west of Greenwich have negative numbers: Buenos Aires is at -34.60, -58.38. We’ll always use decimal coordinates.",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>64</span>  <span class='chapter-title'>Points maps</span>"
+      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Points maps</span>"
     ]
   },
   {
     "objectID": "48_points-map.html#latitude-and-longitude",
     "href": "48_points-map.html#latitude-and-longitude",
-    "title": "64  Points maps",
+    "title": "65  Points maps",
     "section": "",
     "text": "Latitude measures the north-south position, from +90° at the North Pole to -90° at the South Pole, with the equator at 0°.\nLongitude measures the east-west position, from -180° to +180°. 0° is a line running through Greenwich, in London, known as the prime meridian.\n\n\n\n\nLatitude (left) and longitude (right). Source: Wikipedia\n\n\n\n\n\n\n\n\n\nNote\n\n\n\nLatitude is like the y axis of a chart, and longitude like the x axis. But people usually write coordinates with latitude first - so it’s easy to mix them up. If your points end up in the sea, or the map looks mirrored, check that you haven’t swapped them!",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>64</span>  <span class='chapter-title'>Points maps</span>"
+      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Points maps</span>"
     ]
   },
   {
     "objectID": "48_points-map.html#turning-coordinates-into-an-sf-object",
     "href": "48_points-map.html#turning-coordinates-into-an-sf-object",
-    "title": "64  Points maps",
+    "title": "65  Points maps",
     "section": "Turning coordinates into an sf object",
     "text": "Turning coordinates into an sf object\nLet’s load the packages and the data:\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nThe latitude and longitude columns are just numbers in a regular dataframe. To draw them with geom_sf(), we need to turn the dataframe into an sf object, with a geometry column. The function st_as_sf() does this. It needs:\n\nThe dataframe.\ncoords =: the names of the columns with the coordinates, as a vector, with the longitude (x) first, then the latitude (y).\ncrs =: the coordinate reference system the coordinates use. Ordinary longitude and latitude, as used by GPS and most datasets, is EPSG code 4326 (see the chapter on projections).\n\nA few sites are missing coordinates (mostly sites only added to the list in 2026), and st_as_sf() will give an error if there are missing values, so we filter them out first:\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nThe latitude and longitude columns have gone, and there’s now a geometry column, where each feature is a POINT.\n\n\n\n\n\n\nNote\n\n\n\nSites which cross borders only have a single point. The Wadden Sea, for instance, is shared by the Netherlands, Germany and Denmark, but its point is in Germany. When you put data on a map, you’ll often have to simplify like this - and you should say so in your report.",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>64</span>  <span class='chapter-title'>Points maps</span>"
+      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Points maps</span>"
     ]
   },
   {
     "objectID": "48_points-map.html#drawing-points-with-geom_sf",
     "href": "48_points-map.html#drawing-points-with-geom_sf",
-    "title": "64  Points maps",
+    "title": "65  Points maps",
     "section": "Drawing points with geom_sf()",
     "text": "Drawing points with geom_sf()\nWe draw points in exactly the same way as polygons, with geom_sf():\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nYou can almost see the shape of the continents. But to read a points map, people need to know where the points are, so we usually need a basemap underneath: a map of countries or coastlines which gives the reader context.",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>64</span>  <span class='chapter-title'>Points maps</span>"
+      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Points maps</span>"
     ]
   },
   {
     "objectID": "48_points-map.html#adding-a-basemap",
     "href": "48_points-map.html#adding-a-basemap",
-    "title": "64  Points maps",
+    "title": "65  Points maps",
     "section": "Adding a basemap",
     "text": "Adding a basemap\nA basemap is just another geom_sf() layer, drawn before the points so that it sits underneath them. Let’s use the Natural Earth world map, in a light grey with white borders, so that it doesn’t distract from the data:\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>64</span>  <span class='chapter-title'>Points maps</span>"
+      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Points maps</span>"
     ]
   },
   {
     "objectID": "48_points-map.html#mapping-data-to-points",
     "href": "48_points-map.html#mapping-data-to-points",
-    "title": "64  Points maps",
+    "title": "65  Points maps",
     "section": "Mapping data to points",
     "text": "Mapping data to points\nWith points, we can use the aesthetics colour, size, shape and alpha (transparency). Let’s colour the points by the category of the site. With over a thousand points, many will overlap, so we’ll also make them small, and partly transparent with alpha, so that we can see where they’re stacked on top of each other. We’ll also use an equal-area projection:\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nNotice that we only needed to set the projection once, in coord_sf(): ggplot projects every layer, so the points and the basemap still line up.\n\n\n\n\n\n\nTip\n\n\n\nColour is set outside aes() for the basemap (fill = 'grey90'), because it’s a fixed value, and inside aes() for the points (colour = category), because it depends on the data. Points use colour, not fill.\n\n\nTry it yourself: make a map of only the Natural sites, with the size of each point mapped to the area of the site (area_hectares). Does this work well? Why, or why not?\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>64</span>  <span class='chapter-title'>Points maps</span>"
+      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Points maps</span>"
     ]
   },
   {
     "objectID": "48_points-map.html#zooming-in-and-overlapping-points",
     "href": "48_points-map.html#zooming-in-and-overlapping-points",
-    "title": "64  Points maps",
+    "title": "65  Points maps",
     "section": "Zooming in, and overlapping points",
     "text": "Zooming in, and overlapping points\nThe world map makes it look like Europe is one big blob of points. Let’s zoom in, using coord_sf() with the European projection (EPSG 3035) we used in the projections chapter:\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nEven zoomed in, some areas, such as Italy, are crowded. Overplotting - points hiding other points - is the most common problem with points maps. Some ways to deal with it:\n\nMake the points smaller, or more transparent (alpha).\nZoom in on a smaller area.\nSplit the map into several small maps with facets (see below).\nSummarise the points by region, and make a choropleth instead. If what matters is how many sites there are in each country, the choropleth in the last class is the better map. A points map is better for showing exactly where things are.",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>64</span>  <span class='chapter-title'>Points maps</span>"
+      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Points maps</span>"
     ]
   },
   {
     "objectID": "48_points-map.html#highlighting-some-points",
     "href": "48_points-map.html#highlighting-some-points",
-    "title": "64  Points maps",
+    "title": "65  Points maps",
     "section": "Highlighting some points",
     "text": "Highlighting some points\nSometimes, we want to draw attention to a subset of the data. Here, let’s highlight the 58 sites which are on UNESCO’s list of World Heritage in danger: sites threatened by war, natural disasters, uncontrolled development, or other dangers. We draw all the sites in grey first, and then the sites in danger on top, in red:\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nThe pattern is very different to the list as a whole: many of the sites in danger are in the Middle East and Africa, including areas affected by war.",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>64</span>  <span class='chapter-title'>Points maps</span>"
+      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Points maps</span>"
     ]
   },
   {
     "objectID": "48_points-map.html#small-multiples-with-facets",
     "href": "48_points-map.html#small-multiples-with-facets",
-    "title": "64  Points maps",
+    "title": "65  Points maps",
     "section": "Small multiples with facets",
     "text": "Small multiples with facets\nHas the geography of the list changed over time? We can use facet_wrap() to make a separate small map for each period, just as with any other ggplot chart. First, we make a new column with case_when(), putting each site into a period depending on the year it was added to the list:\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nIt’s hard to see a big change by eye. This is where it helps to combine a map with a simple summary of the data. Let’s count the share of sites from each period in the region ‘Europe and North America’:\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n(st_drop_geometry() turns an sf object back into a regular dataframe, which makes summaries quicker and tidier.)\nEurope and North America’s share of new sites peaked at 55% in the 1990s, and has since fallen to around 40% - still far more than its share of the world’s population. A map can show where, but it’s often the combination of a map, a chart, and a few numbers that tells the full story.",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>64</span>  <span class='chapter-title'>Points maps</span>"
+      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Points maps</span>"
     ]
   },
   {
     "objectID": "48_points-map.html#exercises",
     "href": "48_points-map.html#exercises",
-    "title": "64  Points maps",
+    "title": "65  Points maps",
     "section": "Exercises",
     "text": "Exercises\n\nMake a map of the World Heritage sites in the Netherlands (hint: use str_detect() on the iso_codes column), drawn on top of a map of the Dutch provinces. You can load the provinces with the code below. What happens to the map, and why? Fix it with coord_sf().\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nThe World Atlas of Language Structures contains information on over 2,500 of the world’s languages, including where each one is spoken. Make a points map of the languages, coloured by Macroarea (a large world region). Use a basemap and a suitable projection. Then choose a single language family (Family), and make a map of just its languages, zoomed in.\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>64</span>  <span class='chapter-title'>Points maps</span>"
+      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Points maps</span>"
     ]
   },
   {
     "objectID": "48_points-map.html#checklist-finishing-a-map",
     "href": "48_points-map.html#checklist-finishing-a-map",
-    "title": "64  Points maps",
+    "title": "65  Points maps",
     "section": "Checklist: finishing a map",
     "text": "Checklist: finishing a map\nWhen you make a map for your report, go through this checklist:\n\nIs a map the best way to show this data? Does location actually matter?\nIs the data normalised, if it’s a choropleth? Or have you explained why not?\nHave you chosen a suitable projection (equal-area for choropleths of large areas)?\nHave you zoomed in on the area that matters, and filtered out data you don’t need?\nIs the colour scale suitable for the data (categorical, sequential, binned?), and readable by colour-blind readers?\nDoes the basemap help the reader, without distracting from the data?\nHave you removed unnecessary elements (e.g. with theme_void())?\nDoes it have a clear title, a legend title, and a caption with the source of the data and the map?\nHave you explained the choices and simplifications you made, and their limitations?",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>64</span>  <span class='chapter-title'>Points maps</span>"
+      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Points maps</span>"
     ]
   },
   {
     "objectID": "48_points-map.html#check-your-understanding",
     "href": "48_points-map.html#check-your-understanding",
-    "title": "64  Points maps",
+    "title": "65  Points maps",
     "section": "Check your understanding",
     "text": "Check your understanding\n1. A student makes an sf object with st_as_sf(df, coords = c('latitude', 'longitude'), crs = 4326). What will go wrong?\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nThe coordinates are in the wrong order: coords needs the longitude (x) first, then the latitude (y). With them swapped, every point will be drawn in the wrong place (Leiden, at latitude 52 and longitude 4, would end up at longitude 52 and latitude 4 - in the Indian Ocean).\n\n\n\n2. A points map shows the basemap, but no points, although the code gives no error. The code is below. What’s wrong?\nggplot() +\n  geom_sf(data = whc_points, colour = 'red') +\n  geom_sf(data = worldmap, fill = 'grey90')\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nThe layers are in the wrong order. ggplot draws layers in the order they’re added, so the basemap is drawn on top of the points, hiding them. The basemap should come first.\n\n\n\n3. You have a dataset of 5,000 historical letters, each with the town it was sent from. Would you make a points map or a choropleth? What problems might you run into?\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nA points map, because the data is about specific towns, not regions. But you’d need to find coordinates for each town (see the next chapter), and many letters will come from the same towns, so the points would be drawn on top of each other. It would be better to first count the letters from each town with group_by() and summarise(), and then map the counts to the size of the points.",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>64</span>  <span class='chapter-title'>Points maps</span>"
+      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Points maps</span>"
     ]
   },
   {
     "objectID": "48_points-map.html#learning-objectives",
     "href": "48_points-map.html#learning-objectives",
-    "title": "64  Points maps",
+    "title": "65  Points maps",
     "section": "Learning Objectives",
     "text": "Learning Objectives\nBefore moving on, take a look and see if you are confident with all of the following learning objectives. If anything is unclear, try to go back over the material, or make a note and ask in our next class!\n(the checkboxes are just for your own use, they won’t save if you leave or refresh the page)\n\nRead latitude and longitude, and know which is x and which is y\nTurn a dataframe with coordinates into an sf object with st_as_sf()\nDraw points on top of a basemap, with the layers in the right order\nMap data to the colour, size and transparency of points\nRecognise overplotting, and know some ways to deal with it\nHighlight a subset of points, and use facets to make small multiple maps",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>64</span>  <span class='chapter-title'>Points maps</span>"
+      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Points maps</span>"
     ]
   },
   {
     "objectID": "49_coordinates.html",
     "href": "49_coordinates.html",
-    "title": "65  Finding coordinates",
+    "title": "66  Finding coordinates",
     "section": "",
     "text": "Looking them up by hand\nIf you have a small number of well-known, modern places (say, a list of capital cities), the simplest method is to look them up. Each place on Wikipedia has its coordinates at the top right of the page: click on them to find the decimal version. Google Maps also shows the coordinates of any point if you right-click on it (latitude first, then longitude). Add them to two new columns in your spreadsheet, called latitude and longitude.\nThis is slow, but it’s accurate, and you can be sure you have the right place.",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Finding coordinates</span>"
+      "<span class='chapter-number'>66</span>  <span class='chapter-title'>Finding coordinates</span>"
     ]
   },
   {
     "objectID": "49_coordinates.html#gazetteers",
     "href": "49_coordinates.html#gazetteers",
-    "title": "65  Finding coordinates",
+    "title": "66  Finding coordinates",
     "section": "Gazetteers",
     "text": "Gazetteers\nIf you have many places, or historical places, or places in several languages, you could use a gazetteer. A gazetteer is a geographical dictionary: a list of place names, with information about each one, including coordinates.\n\nGeoNames is the best-known general gazetteer, with around 12 million place names.\nPleiades is a gazetteer of places in the ancient world.\nThe World Historical Gazetteer collects historical place names from many sources and periods.\n\nMost gazetteers let you download their whole dataset. You can then match your place names to the gazetteer with a left_join(), exactly as we joined data to maps - the place name (or, better, an identifier) is the common field.\nBe careful, though. Place names are messy, especially historical ones. The same place can have many names, in different languages and periods (Leiden, Lugdunum Batavorum, Leyde), and many different places share the same name (there are dozens of places called Springfield). If you match place names automatically, always check the results by hand, and plot them on a map to spot points in obviously wrong places.",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Finding coordinates</span>"
+      "<span class='chapter-number'>66</span>  <span class='chapter-title'>Finding coordinates</span>"
     ]
   },
   {
     "objectID": "49_coordinates.html#geocoding-services",
     "href": "49_coordinates.html#geocoding-services",
-    "title": "65  Finding coordinates",
+    "title": "66  Finding coordinates",
     "section": "Geocoding services",
     "text": "Geocoding services\nA geocoding service takes a list of place names or addresses, looks each one up in a large database, and returns the coordinates. This is the quickest way to geocode a large number of modern places or addresses. Because they use the full address, they can usually tell the difference between Dublin in Ireland and Dublin in Ohio, if you include the country.\nMost are commercial services with a free allowance, such as Geoapify, where you can upload a spreadsheet of addresses and download it again with coordinates added. In R, the package tidygeocoder can geocode a column of addresses using several services, including the free OpenStreetMap service, Nominatim.\nGeocoding services are built for modern addresses, and often give poor results for historical places. As with gazetteers, check the results.",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Finding coordinates</span>"
+      "<span class='chapter-number'>66</span>  <span class='chapter-title'>Finding coordinates</span>"
     ]
   },
   {
     "objectID": "49_coordinates.html#which-method-should-i-use",
     "href": "49_coordinates.html#which-method-should-i-use",
-    "title": "65  Finding coordinates",
+    "title": "66  Finding coordinates",
     "section": "Which method should I use?",
     "text": "Which method should I use?\n\nChoosing a method\n\n\n\n\n\n\nYour data\nBest method\n\n\n\n\nA few well-known, modern places\nLook them up by hand\n\n\nMany historical or ancient places\nA specialist gazetteer (e.g. Pleiades, World Historical Gazetteer)\n\n\nMany modern places or addresses\nA geocoding service\n\n\n\nWhatever method you use, record what you did in your report, so that others can reproduce it - and be honest about places you couldn’t find, or weren’t sure about. Every point on a map is a claim that something happened there.",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Finding coordinates</span>"
+      "<span class='chapter-number'>66</span>  <span class='chapter-title'>Finding coordinates</span>"
     ]
   },
   {
     "objectID": "49_coordinates.html#learning-objectives",
     "href": "49_coordinates.html#learning-objectives",
-    "title": "65  Finding coordinates",
+    "title": "66  Finding coordinates",
     "section": "Learning Objectives",
     "text": "Learning Objectives\nBefore moving on, take a look and see if you are confident with all of the following learning objectives. If anything is unclear, try to go back over the material, or make a note and ask in our next class!\n(the checkboxes are just for your own use, they won’t save if you leave or refresh the page)\n\nKnow the three main ways to find coordinates for a set of places: by hand, gazetteers, and geocoding services\nKnow which method suits which kind of data\nExplain the problems of matching historical place names, and why results must be checked",
     "crumbs": [
       "Week 6 · Thu 3 Dec: Digital Mapping 3",
-      "<span class='chapter-number'>65</span>  <span class='chapter-title'>Finding coordinates</span>"
+      "<span class='chapter-number'>66</span>  <span class='chapter-title'>Finding coordinates</span>"
     ]
   },
   {
@@ -3551,6 +3562,61 @@
     "crumbs": [
       "Useful information",
       "Data sources for assignments"
+    ]
+  },
+  {
+    "objectID": "report-2.html",
+    "href": "report-2.html",
+    "title": "Report 2: map",
+    "section": "",
+    "text": "What you’re making\nLike Report 1, Report 2 is a short visual essay, written in R Markdown: a piece of writing that uses a dataset to explore a question you’re interested in, with your code and visualisations as part of the argument. This time, the question should be one where location matters, and your main visualisations should be maps.\nYou can use the same dataset as Report 1, or a new one. Either way, it needs a geographic element: the names of places that can be joined to a map (countries, provinces, municipalities), or coordinates (or places you can find coordinates for). The data sources page has suggestions.\nReport 2 is also where you show everything you’ve learned since Report 1. As well as the maps, it is marked on your use of scales, colour, titles, themes and annotations, and on what we covered about accessibility, ethics and FAIR data. The requirements below list what we’re looking for.",
+    "crumbs": [
+      "Useful information",
+      "Report 2: map"
+    ]
+  },
+  {
+    "objectID": "report-2.html#requirements",
+    "href": "report-2.html#requirements",
+    "title": "Report 2: map",
+    "section": "Requirements",
+    "text": "Requirements\n\n1. A question where location matters\n\nState your question clearly near the start. It should be specific enough to answer in 1,500 words: not “where are museums?”, but, for example, “are Dutch national monuments from before 1700 concentrated in the west of the country, and has that changed what gets protected?”\nExplain why a map is the right way to answer it. If some part of your question is better answered with a bar chart or a line chart, use one: a good report often combines a map, a chart and a few numbers.\n\n\n\n2. The data, and what you did to it\n\nSay where the data comes from, who made it, when, and why, and what one row stands for.\nSay where your map comes from too (Natural Earth, a map file from CBS or Eurostat, a historical boundary file), and which year its borders are from. Does it match the period of your data?\nShow and explain the steps you took to get from the raw data to your maps. This will usually include some of:\n\ncleaning and preparing the data: filter(), mutate(), group_by() and summarise(), count()\njoining your data to a map with left_join(), and checking the join: which places didn’t match, and why?\nturning coordinates into an sf object with st_as_sf(), with the right crs\nnormalising your data with mutate(): per person, per km², or as a share of a total. If you map raw counts on a choropleth, explain why.\n\nCheck for missing values and say how many there were and what you did about them. Don’t replace NA with zero unless “no data” really means “none”.\n\n\n\n3. At least two maps\nAt least two maps, each answering a different part of your question. They can be two choropleths, two points maps, or one of each (which often works well). For each map:\n\nProjection: choose one with coord_sf(crs = ...), and say why. Use an equal-area projection for choropleths of large areas, and a national projection (such as EPSG 28992 for the Netherlands) where it suits.\nExtent: show the area that matters, by filtering the data and zooming with coord_sf(xlim = ..., ylim = ...).\nColour scale: choose a scale that suits the data: categorical, sequential, diverging, or binned. Set it yourself with a scale_fill_...() or scale_colour_...() function rather than relying on the default.\nLabels: a title (ideally one that says what the map shows), a clear legend title, and a caption giving the source of the data and of the map, all with labs().\nTheme: remove what the reader doesn’t need, with theme_void() or your own theme() settings, and make sure all text is readable.\nText: one or two sentences saying what the reader should see in it.\n\n\n\n4. Using what you’ve learned since Report 1\nAcross the report as a whole, show that you can use:\n\nScales: position, date and colour scales, with sensible limits, breaks and labels where the defaults aren’t good enough (for example, populations in millions rather than 1e+06).\nAnnotations and highlights: at least once, direct the reader’s attention, with annotate(), labels on a few selected places (a text layer using a filtered dataset), or a highlight layer that draws some places in colour and the rest in grey.\nSmall multiples, where they help: facet_wrap() to compare periods or categories side by side.\nA consistent look: the same theme and colour choices across all your figures, so that the report reads as one piece.\n\n\n\n5. Accessibility\n\nUse colour-blind safe palettes (viridis, or ColorBrewer palettes such as Dark2 or YlGnBu), with enough contrast against the background. Don’t let meaning depend on colour alone, where you can avoid it.\nGive every figure alt text with fig.alt: the chart type, the data, and what it shows.\nKeep text large enough to read, including legends and captions.\n\n\n\n6. Ethics and limitations\nReflect on the limitations of your data and of your own choices. Not everything below will apply to your topic, but a good report deals with the questions that do:\n\nWhose data is missing? Who or what was counted, who was left out, and what does that do to your map?\nIs it a population map in disguise? Would the pattern appear for almost anything counted by person?\nBorders and places: whose borders does your map show, and from when? Are any of them contested? Did place names change, or fail to match?\nYour choices: what did your projection, your normalisation, your colour bins and your zoom make visible, and what did they hide? Could the same data be made to tell a different story?\nPeople in the data: if your data is about people, especially vulnerable ones, how have you shown them? Could a map identify anyone?\n\n\n\n7. Reproducibility\n\nThe .Rmd must knit from start to finish on another computer, using the files in your .zip. Load your data with relative file paths (read_csv(\"my_data.csv\"), not read_csv(\"C:/Users/...\")), and include every file you read in, including map files. (A shapefile is several files: include all of them, or use a GeoPackage.)\nLoad all packages at the top of the document.\nAdd comments explaining anything in your code that isn’t obvious.\nIf you prepared or cleaned the data in a separate file, include that too.",
+    "crumbs": [
+      "Useful information",
+      "Report 2: map"
+    ]
+  },
+  {
+    "objectID": "report-2.html#a-suggested-structure",
+    "href": "report-2.html#a-suggested-structure",
+    "title": "Report 2: map",
+    "section": "A suggested structure",
+    "text": "A suggested structure\nYou don’t have to follow this, but it works:\n\nIntroduction: your question, and why it matters (around 150-200 words).\nData: where the data and the map come from, how they were made, what one row is (around 200-300 words).\nAnalysis: your maps and charts, each with the code that makes it, and a paragraph on what it shows. This is the main part of the report.\nDiscussion: what the maps tell you about your question, and the limitations of the data and your choices (around 300 words).\nReferences: cite the data, the map files, and any reading you used.\n\nIf long data-preparation code gets in the way of reading the essay, you can hide it: start the chunk with ```{r, echo = FALSE} and the code runs, but isn’t shown in the knitted file. Keep the code for your figures visible.",
+    "crumbs": [
+      "Useful information",
+      "Report 2: map"
+    ]
+  },
+  {
+    "objectID": "report-2.html#marking-rubric",
+    "href": "report-2.html#marking-rubric",
+    "title": "Report 2: map",
+    "section": "Marking rubric",
+    "text": "Marking rubric\n\n\n\n\n\n\n\n\nCriterion\nWeight\nA strong report…\n\n\n\n\nQuestion and argument\n10%\nasks a specific question where location matters, and answers it with the maps and text\n\n\nData and method\n20%\nexplains where the data and map come from, and every step: joins checked, missing values reported, data normalised (or a reason given)\n\n\nMaps and design\n40%\nhas at least two maps with a suitable type, projection and extent; deliberate scales and colours; full labels and captions; a clear theme; at least one annotation or highlight; colour-blind safe palettes and alt text\n\n\nCritical reflection\n20%\ndiscusses specifically what’s missing from the data, the borders, and how its own choices shape what the reader sees\n\n\nCode and writing\n10%\nknits from the .zip; readable, commented code; clear writing within the word count; sources cited\n\n\n\nEach criterion is marked out of 10, and the grade is the weighted average. You need 5.5 overall to pass.\nAs with every assignment on this course, the use of chatbots is not allowed (see the front page), and you may be asked to explain your code line by line.",
+    "crumbs": [
+      "Useful information",
+      "Report 2: map"
+    ]
+  },
+  {
+    "objectID": "report-2.html#before-you-submit",
+    "href": "report-2.html#before-you-submit",
+    "title": "Report 2: map",
+    "section": "Before you submit",
+    "text": "Before you submit\nGo through the checklist for finishing a map for each of your maps, and then:\n\nThe question is stated near the start, and location matters to it\nThe sources of the data and the map are described, with the year of the borders\nEvery join has been checked, and missing values are reported\nChoropleth data is normalised, or you’ve explained why not\nEach map has a chosen projection, a chosen colour scale, a title, a legend title, a caption and a theme\nThere is at least one annotation or highlight\nEvery figure has fig.alt, and its palette is colour-blind safe\nThere’s a discussion of limitations and ethics\nThe .Rmd knits from the files in your .zip, on its own\nWord count: around 1,200-1,500 (not counting code)\nThe .zip contains the .Rmd, the .html, and all data and map files",
+    "crumbs": [
+      "Useful information",
+      "Report 2: map"
     ]
   },
   {

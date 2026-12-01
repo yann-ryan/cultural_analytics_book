@@ -1,0 +1,11 @@
+---
+title: "Practice exercises: choropleths and map files"
+---
+
+The exercises below run in your browser and check your answers automatically. They practise everything from [Choropleth maps](46_choropleth.qmd) and [Finding and reading map files](47_map-files.qmd): counting and summarising your data, joining it to a map, checking and fixing the join, binned colour scales, normalising, and reading a map file with `st_read()`.
+
+They're **harder** than the earlier practice exercises, and most start with an empty box: you write the code yourself, as you will for Report 2. Because there's more than one way to write each answer, they're checked by looking at your **result** (the table you make, or what your map draws), not by comparing your code to a model answer. The data takes a few seconds to load the first time.
+
+```{=html}
+<iframe class="exercise-frame" src="https://yann-ryan.github.io/cultural-analytics-exercises/digital-mapping-2.html" width="100%" height="800" style="border: 1px solid #ddd; border-radius: 6px;" loading="lazy"></iframe>
+```

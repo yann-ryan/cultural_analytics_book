@@ -255,25 +255,7 @@ It's always worth asking: who made this data, for what purpose, and whose idea o
 
 ## Exercises
 
-1.  Make a map of the number of **cultural** sites (only `category == 'Cultural'`) in each country of Europe. Use the projection with the EPSG code 3035 and zoom in on Europe, as in the [projections chapter](44_projections.qmd#projections-for-smaller-areas).
-
-```{webr-r}
-
-```
-
-2.  Make a world map of the number of sites **in danger** (`danger == TRUE`) in each country. Do you need to normalise this data? Why, or why not?
-
-```{webr-r}
-
-```
-
-3.  The Nobel Prize dataset we used earlier in the course contains the country of birth of each laureate, as a *three-letter* ISO code, in the column `iso_birth_country_now`. Make a map of the number of Nobel laureates born in each country. The matching column in the world map is `iso_a3_eh`. Would it make sense to normalise this data? What would you divide by?
-
-```{webr-r}
-url <- "https://raw.githubusercontent.com/yann-ryan/infovis_data/main/nobel/laureates_df.csv"
-download.file(url, "laureates_df.csv")
-laureates <- read_csv("laureates_df.csv")
-```
+The exercises for this chapter are in [Practice exercises: choropleths and map files](47a_digital-mapping-2-exercises.qmd), where they're checked automatically: a map of cultural sites in Europe, the sites in danger, and Nobel laureates per million people, as well as more practice with joins.
 
 ## Check your understanding
 

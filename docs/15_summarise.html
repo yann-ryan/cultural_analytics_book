@@ -359,7 +359,7 @@ globalThis.qwebrCustomizedWebROptions = {
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"id":1,"options":{"context":"setup","comment":"","out-height":"","fig-width":7,"editor-word-wrap":"true","results":"markup","editor-max-height":"","warning":"true","editor-quick-suggestions":"false","fig-cap":"","message":"true","classes":"","dpi":72,"read-only":"false","out-width":"700px","autorun":"true","label":"unnamed-chunk-1","editor-font-scale":"1","output":"true","fig-height":5},"code":"library(dplyr)\nlibrary(readr)\n\nurl <- \"https://raw.githubusercontent.com/yann-ryan/infovis-course/master/titanic_df_full.csv\"\ndownload.file(url, \"titanic_df.csv\")\n\ntitanic_df =  read_csv('titanic_df.csv')"},{"id":2,"options":{"context":"interactive","comment":"","out-height":"","fig-width":7,"editor-word-wrap":"true","results":"markup","editor-max-height":"","warning":"true","editor-quick-suggestions":"false","fig-cap":"","message":"true","classes":"","dpi":72,"read-only":"false","out-width":"700px","autorun":"false","label":"unnamed-chunk-2","editor-font-scale":"1","output":"true","fig-height":5},"code":"titanic_df |>\n  summarise(count = n())"},{"id":3,"options":{"context":"interactive","comment":"","out-height":"","fig-width":7,"editor-word-wrap":"true","results":"markup","editor-max-height":"","warning":"true","editor-quick-suggestions":"false","fig-cap":"","message":"true","classes":"","dpi":72,"read-only":"false","out-width":"700px","autorun":"false","label":"unnamed-chunk-3","editor-font-scale":"1","output":"true","fig-height":5},"code":"titanic_df |> \n  summarise(n = sum(fare, na.rm = TRUE))"},{"id":4,"options":{"context":"interactive","comment":"","out-height":"","fig-width":7,"editor-word-wrap":"true","results":"markup","editor-max-height":"","warning":"true","editor-quick-suggestions":"false","fig-cap":"","message":"true","classes":"","dpi":72,"read-only":"false","out-width":"700px","autorun":"false","label":"unnamed-chunk-4","editor-font-scale":"1","output":"true","fig-height":5},"code":""},{"id":5,"options":{"context":"interactive","comment":"","out-height":"","fig-width":7,"editor-word-wrap":"true","results":"markup","editor-max-height":"","warning":"true","editor-quick-suggestions":"false","fig-cap":"","message":"true","classes":"","dpi":72,"read-only":"false","out-width":"700px","autorun":"false","label":"unnamed-chunk-5","editor-font-scale":"1","output":"true","fig-height":5},"code":""}];
+globalThis.qwebrCellDetails = [{"id":1,"code":"library(dplyr)\nlibrary(readr)\n\nurl <- \"https://raw.githubusercontent.com/yann-ryan/infovis-course/master/titanic_df_full.csv\"\ndownload.file(url, \"titanic_df.csv\")\n\ntitanic_df =  read_csv('titanic_df.csv')","options":{"dpi":72,"comment":"","fig-height":5,"out-height":"","output":"true","context":"setup","message":"true","classes":"","autorun":"true","editor-word-wrap":"true","editor-quick-suggestions":"false","editor-max-height":"","out-width":"700px","editor-font-scale":"1","label":"unnamed-chunk-1","fig-cap":"","results":"markup","warning":"true","read-only":"false","fig-width":7}},{"id":2,"code":"titanic_df |>\n  summarise(count = n())","options":{"dpi":72,"comment":"","fig-height":5,"out-height":"","output":"true","context":"interactive","message":"true","classes":"","autorun":"false","editor-word-wrap":"true","editor-quick-suggestions":"false","editor-max-height":"","out-width":"700px","editor-font-scale":"1","label":"unnamed-chunk-2","fig-cap":"","results":"markup","warning":"true","read-only":"false","fig-width":7}},{"id":3,"code":"titanic_df |> \n  summarise(n = sum(fare, na.rm = TRUE))","options":{"dpi":72,"comment":"","fig-height":5,"out-height":"","output":"true","context":"interactive","message":"true","classes":"","autorun":"false","editor-word-wrap":"true","editor-quick-suggestions":"false","editor-max-height":"","out-width":"700px","editor-font-scale":"1","label":"unnamed-chunk-3","fig-cap":"","results":"markup","warning":"true","read-only":"false","fig-width":7}},{"id":4,"code":"","options":{"dpi":72,"comment":"","fig-height":5,"out-height":"","output":"true","context":"interactive","message":"true","classes":"","autorun":"false","editor-word-wrap":"true","editor-quick-suggestions":"false","editor-max-height":"","out-width":"700px","editor-font-scale":"1","label":"unnamed-chunk-4","fig-cap":"","results":"markup","warning":"true","read-only":"false","fig-width":7}},{"id":5,"code":"","options":{"dpi":72,"comment":"","fig-height":5,"out-height":"","output":"true","context":"interactive","message":"true","classes":"","autorun":"false","editor-word-wrap":"true","editor-quick-suggestions":"false","editor-max-height":"","out-width":"700px","editor-font-scale":"1","label":"unnamed-chunk-5","fig-cap":"","results":"markup","warning":"true","read-only":"false","fig-width":7}}];
 
 </script>
 <script type="module">
@@ -2112,6 +2112,12 @@ globalThis.qwebrExecuteCode = async function (
  <span class="menu-text"><span class="chapter-number">63</span>&nbsp; <span class="chapter-title">Finding and reading map files</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./47a_digital-mapping-2-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">64</span>&nbsp; <span class="chapter-title">Practice exercises: choropleths and map files</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -2126,13 +2132,13 @@ globalThis.qwebrExecuteCode = async function (
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./48_points-map.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">64</span>&nbsp; <span class="chapter-title">Points maps</span></span></a>
+ <span class="menu-text"><span class="chapter-number">65</span>&nbsp; <span class="chapter-title">Points maps</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./49_coordinates.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">65</span>&nbsp; <span class="chapter-title">Finding coordinates</span></span></a>
+ <span class="menu-text"><span class="chapter-number">66</span>&nbsp; <span class="chapter-title">Finding coordinates</span></span></a>
   </div>
 </li>
       </ul>
@@ -2150,6 +2156,12 @@ globalThis.qwebrExecuteCode = async function (
   <div class="sidebar-item-container"> 
   <a href="./41_data-sources.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Data sources for assignments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./report-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Report 2: map</span></a>
   </div>
 </li>
           <li class="sidebar-item">

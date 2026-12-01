@@ -359,7 +359,7 @@ globalThis.qwebrCustomizedWebROptions = {
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"options":{"out-width":"700px","dpi":72,"editor-word-wrap":"true","editor-font-scale":"1","output":"true","results":"markup","message":"true","autorun":"true","out-height":"","warning":"true","fig-width":7,"comment":"","editor-quick-suggestions":"false","classes":"","label":"unnamed-chunk-1","context":"setup","fig-cap":"","read-only":"false","fig-height":5,"editor-max-height":""},"code":"library(readr)\nlibrary(dplyr)\nlibrary(ggplot2)\n\nurl <- \"https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/bellevue_almshouse_modified.csv\"\ndownload.file(url, \"bellevue_almshouse_modified.csv\")\nbellevue_dataset = read_csv('bellevue_almshouse_modified.csv')\n\ndf <- bellevue_dataset |>\n  group_by(date_in) |>\n  summarise(n = n())","id":1},{"options":{"out-width":"700px","dpi":72,"editor-word-wrap":"true","editor-font-scale":"1","output":"true","results":"markup","message":"true","autorun":"false","out-height":"","warning":"true","fig-width":7,"comment":"","editor-quick-suggestions":"false","classes":"","label":"unnamed-chunk-2","context":"interactive","fig-cap":"","read-only":"false","fig-height":5,"editor-max-height":""},"code":"df |>\n  ggplot() +\n  geom_line(aes(x = date_in, y = n))","id":2},{"options":{"out-width":"700px","dpi":72,"editor-word-wrap":"true","editor-font-scale":"1","output":"true","results":"markup","message":"true","autorun":"false","out-height":"","warning":"true","fig-width":7,"comment":"","editor-quick-suggestions":"false","classes":"","label":"unnamed-chunk-3","context":"interactive","fig-cap":"","read-only":"false","fig-height":5,"editor-max-height":""},"code":"df |> ggplot() +\n  geom_line(aes(x = date_in, y = n)) +\n  scale_x_date(date_breaks = \"2 months\")","id":3},{"options":{"out-width":"700px","dpi":72,"editor-word-wrap":"true","editor-font-scale":"1","output":"true","results":"markup","message":"true","autorun":"false","out-height":"","warning":"true","fig-width":7,"comment":"","editor-quick-suggestions":"false","classes":"","label":"unnamed-chunk-4","context":"interactive","fig-cap":"","read-only":"false","fig-height":5,"editor-max-height":""},"code":"df |> ggplot() +\n  geom_line(aes(x = date_in, y = n)) +\n  scale_x_date(date_breaks = \"2 months\",\n               date_minor_breaks = '1 week')","id":4},{"options":{"out-width":"700px","dpi":72,"editor-word-wrap":"true","editor-font-scale":"1","output":"true","results":"markup","message":"true","autorun":"false","out-height":"","warning":"true","fig-width":7,"comment":"","editor-quick-suggestions":"false","classes":"","label":"unnamed-chunk-5","context":"interactive","fig-cap":"","read-only":"false","fig-height":5,"editor-max-height":""},"code":"","id":5},{"options":{"out-width":"700px","dpi":72,"editor-word-wrap":"true","editor-font-scale":"1","output":"true","results":"markup","message":"true","autorun":"false","out-height":"","warning":"true","fig-width":7,"comment":"","editor-quick-suggestions":"false","classes":"","label":"unnamed-chunk-6","context":"interactive","fig-cap":"","read-only":"false","fig-height":5,"editor-max-height":""},"code":"df |> ggplot() +\n  geom_line(aes(x = date_in, y = n)) +\n  scale_x_date(date_breaks = \"2 months\",\n               date_labels = \"%b %y\")","id":6},{"options":{"out-width":"700px","dpi":72,"editor-word-wrap":"true","editor-font-scale":"1","output":"true","results":"markup","message":"true","autorun":"false","out-height":"","warning":"true","fig-width":7,"comment":"","editor-quick-suggestions":"false","classes":"","label":"unnamed-chunk-7","context":"interactive","fig-cap":"","read-only":"false","fig-height":5,"editor-max-height":""},"code":"","id":7}];
+globalThis.qwebrCellDetails = [{"options":{"autorun":"true","read-only":"false","output":"true","classes":"","context":"setup","label":"unnamed-chunk-1","warning":"true","editor-max-height":"","message":"true","out-height":"","comment":"","fig-cap":"","fig-width":7,"editor-font-scale":"1","results":"markup","editor-word-wrap":"true","fig-height":5,"editor-quick-suggestions":"false","out-width":"700px","dpi":72},"id":1,"code":"library(readr)\nlibrary(dplyr)\nlibrary(ggplot2)\n\nurl <- \"https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/bellevue_almshouse_modified.csv\"\ndownload.file(url, \"bellevue_almshouse_modified.csv\")\nbellevue_dataset = read_csv('bellevue_almshouse_modified.csv')\n\ndf <- bellevue_dataset |>\n  group_by(date_in) |>\n  summarise(n = n())"},{"options":{"autorun":"false","read-only":"false","output":"true","classes":"","context":"interactive","label":"unnamed-chunk-2","warning":"true","editor-max-height":"","message":"true","out-height":"","comment":"","fig-cap":"","fig-width":7,"editor-font-scale":"1","results":"markup","editor-word-wrap":"true","fig-height":5,"editor-quick-suggestions":"false","out-width":"700px","dpi":72},"id":2,"code":"df |>\n  ggplot() +\n  geom_line(aes(x = date_in, y = n))"},{"options":{"autorun":"false","read-only":"false","output":"true","classes":"","context":"interactive","label":"unnamed-chunk-3","warning":"true","editor-max-height":"","message":"true","out-height":"","comment":"","fig-cap":"","fig-width":7,"editor-font-scale":"1","results":"markup","editor-word-wrap":"true","fig-height":5,"editor-quick-suggestions":"false","out-width":"700px","dpi":72},"id":3,"code":"df |> ggplot() +\n  geom_line(aes(x = date_in, y = n)) +\n  scale_x_date(date_breaks = \"2 months\")"},{"options":{"autorun":"false","read-only":"false","output":"true","classes":"","context":"interactive","label":"unnamed-chunk-4","warning":"true","editor-max-height":"","message":"true","out-height":"","comment":"","fig-cap":"","fig-width":7,"editor-font-scale":"1","results":"markup","editor-word-wrap":"true","fig-height":5,"editor-quick-suggestions":"false","out-width":"700px","dpi":72},"id":4,"code":"df |> ggplot() +\n  geom_line(aes(x = date_in, y = n)) +\n  scale_x_date(date_breaks = \"2 months\",\n               date_minor_breaks = '1 week')"},{"options":{"autorun":"false","read-only":"false","output":"true","classes":"","context":"interactive","label":"unnamed-chunk-5","warning":"true","editor-max-height":"","message":"true","out-height":"","comment":"","fig-cap":"","fig-width":7,"editor-font-scale":"1","results":"markup","editor-word-wrap":"true","fig-height":5,"editor-quick-suggestions":"false","out-width":"700px","dpi":72},"id":5,"code":""},{"options":{"autorun":"false","read-only":"false","output":"true","classes":"","context":"interactive","label":"unnamed-chunk-6","warning":"true","editor-max-height":"","message":"true","out-height":"","comment":"","fig-cap":"","fig-width":7,"editor-font-scale":"1","results":"markup","editor-word-wrap":"true","fig-height":5,"editor-quick-suggestions":"false","out-width":"700px","dpi":72},"id":6,"code":"df |> ggplot() +\n  geom_line(aes(x = date_in, y = n)) +\n  scale_x_date(date_breaks = \"2 months\",\n               date_labels = \"%b %y\")"},{"options":{"autorun":"false","read-only":"false","output":"true","classes":"","context":"interactive","label":"unnamed-chunk-7","warning":"true","editor-max-height":"","message":"true","out-height":"","comment":"","fig-cap":"","fig-width":7,"editor-font-scale":"1","results":"markup","editor-word-wrap":"true","fig-height":5,"editor-quick-suggestions":"false","out-width":"700px","dpi":72},"id":7,"code":""}];
 
 </script>
 <script type="module">
@@ -2112,6 +2112,12 @@ globalThis.qwebrExecuteCode = async function (
  <span class="menu-text"><span class="chapter-number">63</span>&nbsp; <span class="chapter-title">Finding and reading map files</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./47a_digital-mapping-2-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">64</span>&nbsp; <span class="chapter-title">Practice exercises: choropleths and map files</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -2126,13 +2132,13 @@ globalThis.qwebrExecuteCode = async function (
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./48_points-map.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">64</span>&nbsp; <span class="chapter-title">Points maps</span></span></a>
+ <span class="menu-text"><span class="chapter-number">65</span>&nbsp; <span class="chapter-title">Points maps</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./49_coordinates.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">65</span>&nbsp; <span class="chapter-title">Finding coordinates</span></span></a>
+ <span class="menu-text"><span class="chapter-number">66</span>&nbsp; <span class="chapter-title">Finding coordinates</span></span></a>
   </div>
 </li>
       </ul>
@@ -2150,6 +2156,12 @@ globalThis.qwebrExecuteCode = async function (
   <div class="sidebar-item-container"> 
   <a href="./41_data-sources.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Data sources for assignments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./report-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Report 2: map</span></a>
   </div>
 </li>
           <li class="sidebar-item">

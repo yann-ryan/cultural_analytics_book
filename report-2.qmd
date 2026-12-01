@@ -1,0 +1,121 @@
+# Report 2: map {.unnumbered}
+
+::: callout-note
+## At a glance
+
+-   **Due:** Monday 14 December, on Brightspace
+-   **Weight:** 25% of your final grade
+-   **Length:** around 1,200-1,500 words, with **at least two maps** made with ggplot2, plus other charts if they help
+-   **Submit:** one .zip file containing your .Rmd, the knitted .html, and every data and map file the .Rmd needs
+:::
+
+## What you're making
+
+Like Report 1, Report 2 is a short **visual essay**, written in R Markdown: a piece of writing that uses a dataset to explore a question you're interested in, with your code and visualisations as part of the argument. This time, the question should be one where **location matters**, and your main visualisations should be **maps**.
+
+You can use the **same dataset as Report 1**, or a new one. Either way, it needs a geographic element: the **names of places** that can be joined to a map (countries, provinces, municipalities), or **coordinates** (or places you can find coordinates for). The [data sources page](41_data-sources.qmd#good-for-a-map-assignment-2) has suggestions.
+
+Report 2 is also where you show everything you've learned since Report 1. As well as the maps, it is marked on your use of **scales, colour, titles, themes and annotations**, and on what we covered about **accessibility, ethics and FAIR data**. The requirements below list what we're looking for.
+
+## Requirements
+
+### 1. A question where location matters
+
+-   State your question clearly near the start. It should be specific enough to answer in 1,500 words: not "where are museums?", but, for example, "are Dutch national monuments from before 1700 concentrated in the west of the country, and has that changed what gets protected?"
+-   Explain **why a map** is the right way to answer it. If some part of your question is better answered with a bar chart or a line chart, use one: a good report often combines a map, a chart and a few numbers.
+
+### 2. The data, and what you did to it
+
+-   Say **where the data comes from**, who made it, when, and why, and what **one row** stands for.
+-   Say where your **map** comes from too (Natural Earth, a map file from CBS or Eurostat, a historical boundary file), and **which year** its borders are from. Does it match the period of your data?
+-   Show and explain the steps you took to get from the raw data to your maps. This will usually include some of:
+    -   cleaning and preparing the data: `filter()`, `mutate()`, `group_by()` and `summarise()`, `count()`
+    -   **joining** your data to a map with `left_join()`, and **checking the join**: which places didn't match, and why?
+    -   turning coordinates into an sf object with `st_as_sf()`, with the right `crs`
+    -   **normalising** your data with `mutate()`: per person, per km², or as a share of a total. If you map raw counts on a choropleth, explain why.
+-   Check for **missing values** and say how many there were and what you did about them. Don't replace `NA` with zero unless "no data" really means "none".
+
+### 3. At least two maps
+
+At least two maps, each answering a different part of your question. They can be two choropleths, two points maps, or one of each (which often works well). For each map:
+
+-   **Projection:** choose one with `coord_sf(crs = ...)`, and say why. Use an equal-area projection for choropleths of large areas, and a national projection (such as EPSG 28992 for the Netherlands) where it suits.
+-   **Extent:** show the area that matters, by filtering the data and zooming with `coord_sf(xlim = ..., ylim = ...)`.
+-   **Colour scale:** choose a scale that suits the data: categorical, sequential, diverging, or binned. Set it yourself with a `scale_fill_...()` or `scale_colour_...()` function rather than relying on the default.
+-   **Labels:** a title (ideally one that says what the map shows), a clear legend title, and a caption giving the source of the **data** and of the **map**, all with `labs()`.
+-   **Theme:** remove what the reader doesn't need, with `theme_void()` or your own `theme()` settings, and make sure all text is readable.
+-   **Text:** one or two sentences saying what the reader should see in it.
+
+### 4. Using what you've learned since Report 1
+
+Across the report as a whole, show that you can use:
+
+-   **Scales:** position, date and colour scales, with sensible `limits`, `breaks` and `labels` where the defaults aren't good enough (for example, populations in millions rather than `1e+06`).
+-   **Annotations and highlights:** at least once, direct the reader's attention, with `annotate()`, labels on a few selected places (a text layer using a filtered dataset), or a highlight layer that draws some places in colour and the rest in grey.
+-   **Small multiples**, where they help: `facet_wrap()` to compare periods or categories side by side.
+-   **A consistent look:** the same theme and colour choices across all your figures, so that the report reads as one piece.
+
+### 5. Accessibility
+
+-   Use **colour-blind safe** palettes (viridis, or ColorBrewer palettes such as `Dark2` or `YlGnBu`), with enough **contrast** against the background. Don't let meaning depend on colour alone, where you can avoid it.
+-   Give **every** figure **alt text** with `fig.alt`: the chart type, the data, and what it shows.
+-   Keep text large enough to read, including legends and captions.
+
+### 6. Ethics and limitations
+
+Reflect on the limitations of your data and of your own choices. Not everything below will apply to your topic, but a good report deals with the questions that do:
+
+-   **Whose data is missing?** Who or what was counted, who was left out, and what does that do to your map?
+-   **Is it a population map in disguise?** Would the pattern appear for almost anything counted by person?
+-   **Borders and places:** whose borders does your map show, and from when? Are any of them contested? Did place names change, or fail to match?
+-   **Your choices:** what did your projection, your normalisation, your colour bins and your zoom make visible, and what did they hide? Could the same data be made to tell a different story?
+-   **People in the data:** if your data is about people, especially vulnerable ones, how have you shown them? Could a map identify anyone?
+
+### 7. Reproducibility
+
+-   The .Rmd must **knit from start to finish** on another computer, using the files in your .zip. Load your data with **relative** file paths (`read_csv("my_data.csv")`, not `read_csv("C:/Users/...")`), and include every file you read in, including map files. (A shapefile is several files: include all of them, or use a GeoPackage.)
+-   Load all packages at the top of the document.
+-   Add comments explaining anything in your code that isn't obvious.
+-   If you prepared or cleaned the data in a separate file, include that too.
+
+## A suggested structure
+
+You don't have to follow this, but it works:
+
+1.  **Introduction:** your question, and why it matters (around 150-200 words).
+2.  **Data:** where the data and the map come from, how they were made, what one row is (around 200-300 words).
+3.  **Analysis:** your maps and charts, each with the code that makes it, and a paragraph on what it shows. This is the main part of the report.
+4.  **Discussion:** what the maps tell you about your question, and the limitations of the data and your choices (around 300 words).
+5.  **References:** cite the data, the map files, and any reading you used.
+
+If long data-preparation code gets in the way of reading the essay, you can hide it: start the chunk with ```` ```{r, echo = FALSE} ```` and the code runs, but isn't shown in the knitted file. Keep the code for your figures visible.
+
+## Marking rubric
+
+| Criterion | Weight | A strong report... |
+|-------------------|--------|---------------------------------------------------------------|
+| **Question and argument** | 10% | asks a specific question where location matters, and answers it with the maps and text |
+| **Data and method** | 20% | explains where the data and map come from, and every step: joins checked, missing values reported, data normalised (or a reason given) |
+| **Maps and design** | 40% | has at least two maps with a suitable type, projection and extent; deliberate scales and colours; full labels and captions; a clear theme; at least one annotation or highlight; colour-blind safe palettes and alt text |
+| **Critical reflection** | 20% | discusses specifically what's missing from the data, the borders, and how its own choices shape what the reader sees |
+| **Code and writing** | 10% | knits from the .zip; readable, commented code; clear writing within the word count; sources cited |
+
+Each criterion is marked out of 10, and the grade is the weighted average. You need 5.5 overall to pass.
+
+As with every assignment on this course, the use of chatbots is not allowed (see the [front page](index.qmd#use-of-chatbots-for-assignments)), and you may be asked to explain your code line by line.
+
+## Before you submit
+
+Go through the [checklist for finishing a map](48_points-map.qmd#checklist-finishing-a-map) for each of your maps, and then:
+
+-   [ ] The question is stated near the start, and location matters to it
+-   [ ] The sources of the data **and** the map are described, with the year of the borders
+-   [ ] Every join has been checked, and missing values are reported
+-   [ ] Choropleth data is normalised, or you've explained why not
+-   [ ] Each map has a chosen projection, a chosen colour scale, a title, a legend title, a caption and a theme
+-   [ ] There is at least one annotation or highlight
+-   [ ] Every figure has `fig.alt`, and its palette is colour-blind safe
+-   [ ] There's a discussion of limitations and ethics
+-   [ ] The .Rmd knits from the files in your .zip, on its own
+-   [ ] Word count: around 1,200-1,500 (not counting code)
+-   [ ] The .zip contains the .Rmd, the .html, and all data and map files
