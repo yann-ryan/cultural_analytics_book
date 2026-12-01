@@ -11,6 +11,7 @@ project:
     - "images/22_data-visualisation-1/*.png"
     - "images/27_gestalt/*.png"
     - "images/week5-tue/*"
+    - "images/week6-tue/*"
     - "images/week5-thu/*"
 
 book:

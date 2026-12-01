@@ -587,7 +587,7 @@
   // Document level settings ----
 
   // Determine if we need to install R packages
-  globalThis.qwebrInstallRPackagesList = ['dplyr', 'tidyr', 'readr', 'stringr', 'ggplot2', 'sf', 'rnaturalearth', 'rnaturalearthdata'];
+  globalThis.qwebrInstallRPackagesList = ['dplyr', 'tidyr', 'readr', 'ggplot2', 'sf', 'rnaturalearth', 'rnaturalearthdata'];
 
   // Specify possible locations to search for the repository
   globalThis.qwebrPackageRepoURLS = ['https://repo.r-wasm.org/'];
@@ -609,7 +609,7 @@
   };
 
   // Store cell data
-  globalThis.qwebrCellDetails = [{"id":1,"code":"library(dplyr)\nlibrary(tidyr)\nlibrary(readr)\nlibrary(stringr)\nlibrary(ggplot2)\nlibrary(sf)\nlibrary(rnaturalearth)\noptions(width = 80, pillar.print_min = 5, pillar.print_max = 5)\ntheme_set(theme_grey(base_size = 16))\n\nbase <- \"https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/\"\ndownload.file(paste0(base, \"whc_sites.csv\"), \"whc_sites.csv\")\ndownload.file(paste0(base, \"nl_provinces_2023.geojson\"), \"nl_provinces_2023.geojson\")\ndownload.file(paste0(base, \"nl_municipalities_2025.geojson\"), \"nl_municipalities_2025.geojson\")\ndownload.file(paste0(base, \"nl_monuments_2024.csv\"), \"nl_monuments_2024.csv\")\n\nwhc_sites <- read_csv(\"whc_sites.csv\", na = \"\", show_col_types = FALSE)\nmonuments <- read_csv(\"nl_monuments_2024.csv\", show_col_types = FALSE)\nworldmap <- ne_countries(scale = 'medium', returnclass = 'sf') |>\n  filter(continent != 'Antarctica')","options":{"read-only":"false","fig-height":"4.5","out-height":"","results":"markup","fig-width":"11","autorun":"true","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"setup","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-1","comment":""}},{"id":2,"code":"whc_sites |>\n  select(name, category, date_inscribed, danger, iso_codes)","options":{"read-only":"false","fig-height":"4.5","out-height":"","results":"markup","fig-width":"11","autorun":"false","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"interactive","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-2","comment":""}},{"id":3,"code":"whc_sites |>\n  filter(transboundary == TRUE) |>\n  select(name, iso_codes)","options":{"read-only":"false","fig-height":"4.5","out-height":"","results":"markup","fig-width":"11","autorun":"false","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"interactive","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-3","comment":""}},{"id":4,"code":"whc_sites |>\n  filter(transboundary == TRUE) |>\n  select(name, iso_codes) |>\n  separate_rows(iso_codes, sep = ', ')","options":{"read-only":"false","fig-height":"4.5","out-height":"","results":"markup","fig-width":"11","autorun":"false","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"interactive","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-4","comment":""}},{"id":5,"code":"site_counts <- whc_sites |>\n  separate_rows(iso_codes, sep = ', ') |>\n  count(iso_codes, name = 'sites')\n\nsite_counts |>\n  arrange(desc(sites))","options":{"read-only":"false","fig-height":"4.5","out-height":"","results":"markup","fig-width":"11","autorun":"false","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"interactive","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-5","comment":""}},{"id":6,"code":"worldmap |>\n  filter(name %in% c('Netherlands', 'France', 'Norway')) |>\n  select(name, iso_a2, iso_a2_eh)","options":{"read-only":"false","fig-height":"4.5","out-height":"","results":"markup","fig-width":"11","autorun":"false","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"interactive","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-6","comment":""}},{"id":7,"code":"whc_map <- worldmap |>\n  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes'))\n\nwhc_map |>\n  filter(is.na(sites)) |>\n  select(name, type)","options":{"read-only":"false","fig-height":"4.5","out-height":"","results":"markup","fig-width":"11","autorun":"false","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"interactive","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-7","comment":""}},{"id":8,"code":"whc_map |>\n  group_by(iso_a2_eh) |>\n  filter(n() > 1) |>\n  select(name, iso_a2_eh, type, sites)","options":{"read-only":"false","fig-height":"4.5","out-height":"","results":"markup","fig-width":"11","autorun":"false","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"interactive","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-8","comment":""}},{"id":9,"code":"whc_map <- worldmap |>\n  filter(type != 'Dependency') |>\n  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes')) |>\n  mutate(sites = replace_na(sites, 0))","options":{"read-only":"false","fig-height":"4.5","out-height":"","results":"markup","fig-width":"11","autorun":"false","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"interactive","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-9","comment":""}},{"id":10,"code":"ggplot() +\n  geom_sf(data = whc_map, aes(fill = sites), colour = 'white', linewidth = 0.1) +\n  coord_sf(crs = '+proj=eqearth') +\n  scale_fill_viridis_c() +\n  theme_void()","options":{"read-only":"false","fig-height":"4.5","out-height":"","results":"markup","fig-width":"11","autorun":"false","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"interactive","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-10","comment":""}},{"id":11,"code":"ggplot() +\n  geom_sf(data = whc_map, aes(fill = sites), colour = 'white', linewidth = 0.1) +\n  coord_sf(crs = '+proj=eqearth') +\n  scale_fill_viridis_b(breaks = c(1, 5, 10, 20, 40), direction = -1) +\n  labs(fill = 'Sites') +\n  theme_void()","options":{"read-only":"false","fig-height":"4.5","out-height":"","results":"markup","fig-width":"11","autorun":"false","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"interactive","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-11","comment":""}},{"id":12,"code":"whc_map <- whc_map |>\n  mutate(per_million = sites / pop_est * 1000000,\n         per_million = if_else(pop_est >= 1000000, per_million, NA))\n\nggplot() +\n  geom_sf(data = whc_map, aes(fill = per_million), colour = 'white', linewidth = 0.1) +\n  coord_sf(crs = '+proj=eqearth') +\n  scale_fill_viridis_b(breaks = c(0.1, 0.25, 0.5, 1, 2), direction = -1, na.value = 'grey80') +\n  theme_void()","options":{"read-only":"false","fig-height":"4.5","out-height":"","results":"markup","fig-width":"11","autorun":"false","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"interactive","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-12","comment":""}},{"id":13,"code":"provinces <- st_read(\"nl_provinces_2023.geojson\")\n\nggplot() +\n  geom_sf(data = provinces) +\n  theme_void()","options":{"read-only":"false","fig-height":"4.5","out-height":"","results":"markup","fig-width":"11","autorun":"false","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"interactive","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-13","comment":""}},{"id":14,"code":"monuments_provinces <- monuments |>\n  filter(str_detect(region_code, 'PV'), type_of_monument == 'Listed monuments total')\n\nprovinces |>\n  left_join(monuments_provinces, by = c('statnaam' = 'region')) |>\n  select(statnaam, monuments)","options":{"read-only":"false","fig-height":"4.5","out-height":"","results":"markup","fig-width":"11","autorun":"false","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"interactive","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-14","comment":""}},{"id":15,"code":"municipalities <- st_read(\"nl_municipalities_2025.geojson\", quiet = TRUE)\nmonuments_municipalities <- monuments |>\n  filter(str_detect(region_code, 'GM'), type_of_monument == 'Listed monuments total')\n\nmunicipalities |>\n  left_join(monuments_municipalities, by = c('statcode' = 'region_code')) |>\n  ggplot() +\n  geom_sf(aes(fill = monuments), colour = 'white', linewidth = 0.1) +\n  scale_fill_viridis_b(breaks = c(50, 100, 250, 500, 1000, 2500), direction = -1) +\n  theme_void()","options":{"read-only":"false","fig-height":"3.6","out-height":"","results":"markup","fig-width":"11","autorun":"false","warning":"true","fig-cap":"","classes":"","editor-max-height":"","message":"true","output":"true","editor-word-wrap":"true","context":"interactive","dpi":72,"out-width":"700px","editor-quick-suggestions":"false","editor-font-scale":"0.8","label":"unnamed-chunk-15","comment":""}}];
+  globalThis.qwebrCellDetails = [{"code":"library(dplyr)\nlibrary(tidyr)\nlibrary(readr)\nlibrary(ggplot2)\nlibrary(sf)\nlibrary(rnaturalearth)\noptions(width = 80, pillar.print_min = 5, pillar.print_max = 5)\ntheme_set(theme_grey(base_size = 16))\n\ndownload.file(\"https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/whc_sites.csv\", \"whc_sites.csv\")\nwhc_sites <- read_csv(\"whc_sites.csv\", na = \"\", show_col_types = FALSE)\nworldmap <- ne_countries(scale = 'medium', returnclass = 'sf') |>\n  filter(continent != 'Antarctica')","id":1,"options":{"classes":"","results":"markup","output":"true","fig-width":"11","comment":"","dpi":72,"message":"true","editor-quick-suggestions":"false","warning":"true","editor-font-scale":"0.8","autorun":"true","fig-cap":"","out-width":"700px","label":"unnamed-chunk-1","editor-word-wrap":"true","editor-max-height":"","out-height":"","context":"setup","fig-height":"4.2","read-only":"false"}},{"code":"site_counts <- whc_sites |>                                     # your data\n  separate_rows(iso_codes, sep = ', ') |>                       # split cross-border sites\n  count(iso_codes, name = 'sites')                              # SUMMARISE: one row per place\n\nwhc_map <- worldmap |>                                          # the map, on the left\n  filter(type != 'Dependency') |>\n  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes')) |>  # JOIN on the KEY\n  mutate(sites = replace_na(sites, 0))\n\nggplot() +\n  geom_sf(data = whc_map, aes(fill = sites)) +                  # DRAW\n  coord_sf(crs = '+proj=eqearth')","id":2,"options":{"classes":"","results":"markup","output":"true","fig-width":"11","comment":"","dpi":72,"message":"true","editor-quick-suggestions":"false","warning":"true","editor-font-scale":"0.8","autorun":"false","fig-cap":"","out-width":"700px","label":"unnamed-chunk-2","editor-word-wrap":"true","editor-max-height":"","out-height":"","context":"interactive","fig-height":"4.2","read-only":"false"}}];
 
   </script>
   <script type="module">
@@ -2108,17 +2108,16 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <div id="qwebr-insertion-location-1"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <ol type="1">
-<li>Your data on a map: six steps</li>
-<li>Count, so there’s one row per place</li>
-<li>Join, and check the join</li>
-<li>Binned scales and normalising</li>
+<li>The big idea: <strong>summarise</strong>, find the <strong>key</strong>, <strong>join</strong></li>
+<li>When the key doesn’t fit</li>
+<li>Choices on the map: bins and normalising</li>
 <li>Practice: World Heritage</li>
-<li>Map files: reading your own map</li>
+<li>Map files: the same idea, other shapes</li>
 <li>Practice: the Netherlands</li>
 <li>Your data, on a map</li>
 </ol>
 <aside class="notes">
-<p>Open the deck a few minutes before class: the setup downloads four files and the Natural Earth map. Answers to each Try it yourself are in these notes. Rough timing for two hours: six steps 5 min, counting 10, joining 20, scales and normalising 15, practice 1-3 15, map files 15, practice 7-11 20, your data 10-15. The practice exercises (chapter 64) are harder than before and mostly start with an empty box: that’s deliberate, it’s what Report 2 is like. Chapter 64 has three options: the .Rmd for R Studio (the main one), the same exercises in the browser with automatic checking (a backup), and an open problem for the strongest students. Nobody will finish all eleven in class; 4-6 are the end-of-chapter exercises from chapter 62.</p>
+<p>The one thing to get across today: a choropleth is a join. Your data, summarised to one row per place, is joined to a map, which also has one row per place, using a column that identifies the places in the same way in both: the key. Everything else (separate_rows, replace_na, st_read, iso_a2_eh) is detail serving that idea, and it’s in the chapters and exercises. The deck uses tables and pictures; there’s one live cell (the whole recipe in R). Rough timing for two hours: big idea 20 min, when the key doesn’t fit 15, choices 15, practice 1-3 15, map files 15, practice 7-11 20, your data 10-15. Open the deck a few minutes before class: the setup downloads the World Heritage data and the world map.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2132,27 +2131,101 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
       }</style></aside>
 </section>
 <section>
-<section id="your-data-on-a-map" class="title-slide slide level1 section-break center">
-<h1>Your data on a map</h1>
-<p>Chapters 62-64</p>
+<section id="the-big-idea" class="title-slide slide level1 section-break center">
+<h1>The big idea</h1>
+<p>A choropleth map is a <strong>join</strong></p>
 </section>
-<section id="the-six-steps" class="slide level2">
-<h2>The six steps</h2>
-<div style="font-size: 0.9em;">
-<ol type="1">
-<li><strong>Get to know your data</strong>: what’s the <em>geographic unit</em>? Countries? Provinces? Municipalities?</li>
-<li><strong>Find a map</strong> with shapes for that unit</li>
-<li><strong>Find a common field</strong>: a column in both that identifies places the same way</li>
-<li><strong>Summarise</strong>: one row per place</li>
-<li><strong>Join</strong> with <code>left_join()</code>, map on the left, and <strong>check the join</strong></li>
-<li><strong>Draw the map</strong>, and think about what it shows</li>
-</ol>
+<section id="two-tables" class="slide level2">
+<h2>Two tables</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><strong>Your data</strong>: one row per <em>site</em></p>
+<div class="datatable">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>name</th>
+<th>iso_codes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mill Network at Kinderdijk-Elshout</td>
+<td>NL</td>
+</tr>
+<tr class="even">
+<td>Historic Centre of Brugge</td>
+<td>BE</td>
+</tr>
+<tr class="odd">
+<td>Rietveld Schröder House</td>
+<td>NL</td>
+</tr>
+<tr class="even">
+<td>La Grand-Place, Brussels</td>
+<td>BE</td>
+</tr>
+<tr class="odd">
+<td>Colonies of Benevolence</td>
+<td>BE, NL</td>
+</tr>
+<tr class="even">
+<td>City of Luxembourg</td>
+<td>LU</td>
+</tr>
+<tr class="odd">
+<td><em>… 1,267 more</em></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 </div>
+</div><div class="column" style="width:45%;">
+<p><strong>A map</strong>: one row per <em>shape</em></p>
+<div class="datatable">
+<table class="caption-top">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 16%">
+<col style="width: 63%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>name</th>
+<th>iso_a2_eh</th>
+<th>geometry</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Belgium</td>
+<td>BE</td>
+<td><img data-src="../images/week6-tue/shape-BE.png" alt="The outline of Belgium."></td>
+</tr>
+<tr class="even">
+<td>Luxembourg</td>
+<td>LU</td>
+<td><img data-src="../images/week6-tue/shape-LU.png" alt="The outline of Luxembourg."></td>
+</tr>
+<tr class="odd">
+<td>Netherlands</td>
+<td>NL</td>
+<td><img data-src="../images/week6-tue/shape-NL.png" alt="The outline of the Netherlands."></td>
+</tr>
+<tr class="even">
+<td><em>… 238 more</em></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
 <div class="predict">
-<p>Most of the work is steps 3-5. The map itself is the code you already know from Thursday</p>
+<p><strong>How do we get the number of sites onto each shape?</strong> What has to happen first?</p>
 </div>
 <aside class="notes">
-<p>The running example: the UNESCO World Heritage List, 1,273 sites. The question: where in the world are the World Heritage sites? Keep coming back to the steps: when a map looks wrong, it’s almost always step 3, 4 or 5.</p>
+<p>Left: the UNESCO World Heritage List, 1,273 sites. Right: the Natural Earth world map from Thursday, which is just a dataframe with a geometry column: one row, one shape. Let them answer: the two tables don’t line up yet. The data has many rows per country (and one row with two countries), the map has one per country. So: first make the data look like the map.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2165,15 +2238,414 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
           display:block!important;
       }</style></aside>
 </section>
-<section id="the-world-heritage-list" class="slide level2">
-<h2>The World Heritage List</h2>
+<section id="step-1-summarise-to-one-row-per-place" class="slide level2">
+<h2>Step 1: summarise, to one row per place</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="datatable">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>name</th>
+<th>iso_codes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mill Network at Kinderdijk-Elshout</td>
+<td>NL</td>
+</tr>
+<tr class="even">
+<td>Historic Centre of Brugge</td>
+<td>BE</td>
+</tr>
+<tr class="odd">
+<td>Rietveld Schröder House</td>
+<td>NL</td>
+</tr>
+<tr class="even">
+<td>La Grand-Place, Brussels</td>
+<td>BE</td>
+</tr>
+<tr class="odd">
+<td>Colonies of Benevolence</td>
+<td><span class="key">BE</span></td>
+</tr>
+<tr class="even">
+<td>Colonies of Benevolence</td>
+<td><span class="key">NL</span></td>
+</tr>
+<tr class="odd">
+<td>City of Luxembourg</td>
+<td>LU</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><div class="column" style="width:10%;">
+<div style="font-size: 2em; text-align: center; margin-top: 2em; color: #888;">
+<p>→</p>
+</div>
+</div><div class="column" style="width:40%;">
+<div class="datatable">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>iso_codes</th>
+<th>sites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>LU</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>NL</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td><em>… 171 more</em></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="small">
+<p><strong>count</strong> the sites per country</p>
+</div>
+</div></div>
+<div class="predict">
+<p>A site in two countries: split it, and count it <strong>for each</strong> country. Fair? What else could you do?</p>
+</div>
+<aside class="notes">
+<p>The geographic unit of the data is the country, but the data has one row per site: we count. In R that’s count(); in other data it might be sum(), mean() or n_distinct() after group_by(): whatever makes one row per place. The cross-border sites: separate_rows() splits ‘BE, NL’ into two rows (51 sites cross borders; the Beech Forests are in 18 countries). Counting them for each country is a choice; you could leave them out, or give each country a fraction. Say which in the caption. Note Willemstad in Curaçao is listed under NL, not Curaçao: UNESCO counts by State Party, the Kingdom of the Netherlands.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="step-2-find-the-key" class="slide level2">
+<h2>Step 2: find the key</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><strong>Summarised data</strong></p>
+<div class="datatable">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>iso_codes</th>
+<th>sites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="key">BE</span></td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td><span class="key">LU</span></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><span class="key">NL</span></td>
+<td>13</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><div class="column" style="width:55%;">
+<p><strong>Map</strong></p>
+<div class="datatable">
+<table class="caption-top">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 34%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>name</th>
+<th>iso_a2_eh</th>
+<th>geometry</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Belgium</td>
+<td><span class="key">BE</span></td>
+<td><img data-src="../images/week6-tue/shape-BE.png" alt="The outline of Belgium."></td>
+</tr>
+<tr class="even">
+<td>Luxembourg</td>
+<td><span class="key">LU</span></td>
+<td><img data-src="../images/week6-tue/shape-LU.png" alt="The outline of Luxembourg."></td>
+</tr>
+<tr class="odd">
+<td>Netherlands</td>
+<td><span class="key">NL</span></td>
+<td><img data-src="../images/week6-tue/shape-NL.png" alt="The outline of the Netherlands."></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
+<div class="predict">
+<p>The <strong>key</strong>: a column in each table that identifies the <strong>same place in the same way</strong>. The column names don’t have to match, the <strong>values</strong> do</p>
+</div>
+<aside class="notes">
+<p>Here it’s the two-letter ISO country code. The data calls it iso_codes, the map iso_a2_eh: in left_join() that’s by = c(‘iso_a2_eh’ = ‘iso_codes’), map column first. Codes are better than names because they’re standardised (next section). For Dutch regions the key is a CBS code (PV20, GM0363); for EU regions a NUTS code.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="step-3-join" class="slide level2">
+<h2>Step 3: join</h2>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div class="datatable">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 28%">
+<col style="width: 23%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>name</th>
+<th>iso_a2_eh</th>
+<th>geometry</th>
+<th>sites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Belgium</td>
+<td><span class="key">BE</span></td>
+<td><img data-src="../images/week6-tue/shape-BE.png" alt="The outline of Belgium."></td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>Luxembourg</td>
+<td><span class="key">LU</span></td>
+<td><img data-src="../images/week6-tue/shape-LU.png" alt="The outline of Luxembourg."></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Netherlands</td>
+<td><span class="key">NL</span></td>
+<td><img data-src="../images/week6-tue/shape-NL.png" alt="The outline of the Netherlands."></td>
+<td>13</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="font-size: 0.7em;">
+<p><strong>The map goes on the left:</strong> every shape is kept, and the result is still a map</p>
+</div>
+</div><div class="column" style="width:42%;">
+<p><img data-src="../images/week6-tue/benelux.png" alt="A map of Belgium, the Netherlands and Luxembourg, each country coloured and labelled with its number of World Heritage sites: Belgium 16, the Netherlands 13, Luxembourg 1." height="430"></p>
+</div></div>
+<aside class="notes">
+<p>Each row of the map gets the matching row of the data: now every shape has a number, and fill = sites does the rest. The map on the left, because left_join() keeps every row of the left table, and keeps its type: put the data on the left and the countries with no sites vanish, and the result is an ordinary table that geom_sf() can’t draw (exercise 11 is this bug).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-recipe" class="slide level2">
+<h2>The recipe</h2>
+<div class="flow">
+<p><span class="box"><strong>Your data</strong><br>one row per site, person, event…</span> <span class="arrow">→</span> <span class="box"><strong>Summarise</strong><br>one row per place</span> <span class="arrow">→</span> <span class="box keybox"><strong>Key</strong><br>the same place, the same way</span> <span class="arrow">←</span> <span class="box"><strong>A map</strong><br>one row per shape</span></p>
+</div>
+<div class="flow">
+<p><span class="arrow">↓</span></p>
+</div>
+<div class="flow">
+<p><span class="box"><strong>Join</strong>, map on the left · <strong>check</strong> the join</span> <span class="arrow">→</span> <span class="box"><strong>Draw</strong> it</span></p>
+</div>
+<div class="predict">
+<p>Every choropleth on this course, and in Report 2, is this recipe. When a map looks wrong, it’s almost always the summary, the key or the join</p>
+</div>
+<aside class="notes">
+<p>This is the six steps from chapter 62, compressed: (1) know your data and its geographic unit, (2) find a map for that unit, (3) find the key, (4) summarise, (5) join and check, (6) draw. Ask them to say it back: what are the three things you need before you can draw? One row per place, a map with the same places, a key they share.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="when-the-key-doesnt-fit" class="title-slide slide level1 section-break center">
+<h1>When the key doesn’t fit</h1>
+
+</section>
+<section id="names-make-bad-keys" class="slide level2">
+<h2>Names make bad keys</h2>
+<div class="datatable">
+<table class="caption-top">
+<colgroup>
+<col style="width: 72%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>UNESCO (data)</th>
+<th>Natural Earth (map)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="nomatch">Viet Nam</span></td>
+<td><span class="nomatch">Vietnam</span></td>
+</tr>
+<tr class="even">
+<td><span class="nomatch">Türkiye</span></td>
+<td><span class="nomatch">Turkey</span></td>
+</tr>
+<tr class="odd">
+<td><span class="nomatch">Netherlands (Kingdom of the)</span></td>
+<td><span class="nomatch">Netherlands</span></td>
+</tr>
+<tr class="even">
+<td><span class="nomatch">United Kingdom of Great Britain and Northern Ireland</span></td>
+<td><span class="nomatch">United Kingdom</span></td>
+</tr>
+<tr class="odd">
+<td><span class="nomatch">Iran (Islamic Republic of)</span></td>
+<td><span class="nomatch">Iran</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="predict">
+<p>Join on country names, and <strong>27 countries</strong> with <strong>200 sites</strong>, one in six, find no match. <strong>No error message</strong>: they’re just grey</p>
+</div>
+<aside class="notes">
+<p>Names vary in spelling, language, official vs common form, and over time. A standard code (ISO for countries, CBS codes for Dutch regions, NUTS for EU regions) is the same in both tables, if both use it. If you only have names, you’ll have to clean them until they match, and check every one.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="codes-can-go-wrong-too" class="slide level2">
+<h2>Codes can go wrong too</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><img data-src="../images/week6-tue/europe-broken-join.png" alt="A map of Europe coloured by number of World Heritage sites, with France, Norway and Kosovo in red, meaning no data." height="500"></p>
+</div><div class="column" style="width:45%;">
+<p>Joined on the map’s <code>iso_a2</code> column instead of <code>iso_a2_eh</code></p>
+<ul>
+<li>France and Norway are coded <strong><code>-99</code></strong>, ‘missing’, in <code>iso_a2</code></li>
+<li><strong>64 sites</strong> vanish, with no error</li>
+</ul>
+<div class="predict">
+<p>Would you have noticed Norway?</p>
+</div>
+</div></div>
+<aside class="notes">
+<p>In red: no match (NA). France and Norway get -99 in iso_a2 because of their overseas territories; the _eh (‘edited’) column fixes it. Kosovo has no ISO code at all; it isn’t a UNESCO member either. The point: a map that looks fine is not a check. Look at what didn’t match.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="check-every-join" class="slide level2">
+<h2>Check every join</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Who didn’t match?</strong></p>
+<p>Look at the rows with no value (<code>NA</code>)</p>
+<div style="font-size: 0.75em;">
+<ul>
+<li>countries with no sites: really <strong>0</strong></li>
+<li>Taiwan: not a UNESCO member, so it <strong>can’t</strong> have any</li>
+<li>Greenland: its sites are listed under <strong>Denmark</strong></li>
+</ul>
+</div>
+</div><div class="column" style="width:50%;">
+<p><strong>Who matched twice?</strong></p>
+<p>Look for the same key on more than one row</p>
+<div style="font-size: 0.75em;">
+<ul>
+<li>Ashmore and Cartier Islands, <strong>uninhabited</strong>, share Australia’s code <code>AU</code>, so they get all <strong>21</strong> of Australia’s sites</li>
+<li>fix: leave out the dependencies</li>
+</ul>
+</div>
+</div></div>
+<div class="predict">
+<p><code>NA</code> or <code>0</code>? Zero means ‘none’. <code>NA</code> means ‘we don’t know’. Which is true for each?</p>
+</div>
+<aside class="notes">
+<p>In R: filter(is.na(sites)) for the first; group_by(key) |&gt; filter(n() &gt; 1) for the second; filter(type != ‘Dependency’) to fix this one; replace_na(sites, 0) where 0 really is the answer. Taiwan’s 0 is a different kind of 0 from Malta’s: a good report says so. This is half of the ‘Data and method’ criterion in Report 2: joins checked, missing values reported.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-recipe-in-r" class="slide level2 try-it">
+<h2>The recipe in R</h2>
 <div id="qwebr-insertion-location-2"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <div class="predict">
-<p><strong>Predict:</strong> what’s the geographic unit? Is there one row per country?</p>
+<p><strong>Try:</strong> map only the sites <strong>in danger</strong>. Which one line do you add, and where?</p>
 </div>
 <aside class="notes">
-<p>The unit is the country (UNESCO’s ‘State Party’), but one row per site. So we can’t join yet: step 4. Point out na = “” in read_csv in the setup: Namibia’s code is NA, which read_csv would read as missing. Always look at your data after reading it in.</p>
+<p>filter(danger == TRUE) right after whc_sites |&gt; (it changes the summary, not the join or the map). This is the only live code in the deck: each line maps to a box in the recipe. Syria (6), Libya, Yemen, DR Congo, Palestine and Ukraine (4 each) stand out.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2187,19 +2659,15 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
       }</style></aside>
 </section></section>
 <section>
-<section id="count-one-row-per-place" class="title-slide slide level1 section-break center">
-<h1>Count: one row per place</h1>
-
+<section id="choices-on-the-map" class="title-slide slide level1 section-break center">
+<h1>Choices on the map</h1>
+<p>The join is done. Now: what does the map say?</p>
 </section>
-<section id="sites-that-cross-borders" class="slide level2">
-<h2>Sites that cross borders</h2>
-<div id="qwebr-insertion-location-3"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p><code>separate_rows()</code> splits a column with several values into several rows</p>
-<div id="qwebr-insertion-location-4"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<section id="how-many-sites-does-brazil-have" class="slide level2">
+<h2>How many sites does Brazil have?</h2>
+<p><img data-src="../images/week6-tue/world-continuous.png" alt="A world map of the number of World Heritage sites per country on a continuous colour scale from yellow to dark purple. Most countries are yellow or green; Italy, China, France, Germany and Spain are dark." height="480"></p>
 <aside class="notes">
-<p>51 sites cross borders. The record is the Beech Forests of the Carpathians, in 18 countries; the Struve Geodetic Arc is in 10. After separate_rows() a cross-border site counts once for each country: a choice, which you’d say in a caption. The alternative (count it for nobody, or split it 1/18 each) is defensible too.</p>
+<p>Brazil has 26. With a continuous scale nobody can read that off better than ‘about a third of the way’. Readers compare colours badly: a few groups (bins) are easier to read.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2212,44 +2680,31 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
           display:block!important;
       }</style></aside>
 </section>
-<section id="count-per-country" class="slide level2 try-it">
-<h2>Count per country</h2>
-<div id="qwebr-insertion-location-5"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<section id="bins-a-few-groups" class="slide level2">
+<h2>Bins: a few groups</h2>
+<p><img data-src="../images/week6-tue/world-binned.png" alt="The same world map with a binned colour scale with breaks at 1, 5, 10, 20 and 40 sites. Many more differences between countries are visible." height="480"></p>
+<aside class="notes">
+<p>scale_fill_viridis_b(breaks = c(1, 5, 10, 20, 40), direction = -1). Now Brazil is clearly in the 20-40 group. Bins that get wider as the numbers grow suit skewed data like this.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-same-data-other-breaks" class="slide level2 try-it">
+<h2>The same data, other breaks</h2>
+<p><img data-src="../images/week6-tue/world-binned-10.png" alt="The same world map with breaks at 10, 20, 30, 40 and 50 sites. Most of Africa, Central Asia and South America are now in the same lowest group as countries with no sites." height="480"></p>
 <div class="predict">
-<p><strong>Try:</strong> count only the sites that are <strong>in danger</strong>. Where do you add the line?</p>
+<p>Breaks at 10, 20, 30, 40, 50. <strong>What story does this map tell?</strong> Is it true?</p>
 </div>
 <aside class="notes">
-<p>Add filter(danger == TRUE) before count() (before or after separate_rows(), it doesn’t matter). Top overall: Italy 62, China 61, France 56, Germany 55, Spain 50, India 45. 1,273 sites become 1,379 rows after separate_rows(), and 174 country codes.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section></section>
-<section>
-<section id="join-and-check-the-join" class="title-slide slide level1 section-break center">
-<h1>Join, and check the join</h1>
-
-</section>
-<section id="the-common-field" class="slide level2">
-<h2>The common field</h2>
-<div id="qwebr-insertion-location-6"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div style="font-size: 0.85em;">
-<ul>
-<li><strong>Codes, not names</strong>: ‘United Kingdom of Great Britain and Northern Ireland’, ‘Viet Nam’, ‘Türkiye’</li>
-<li>Which code? <code>-99</code> means <strong>missing</strong>. <code>iso_a2_eh</code> fixes France and Norway</li>
-</ul>
-</div>
-<aside class="notes">
-<p>If you join on names, 27 countries and 200 sites (one in six) don’t match, silently. iso_a2 is -99 for France and Norway because of their overseas territories.</p>
+<p>Most of Africa, Central Asia and South America are now in the same group as countries with none: the map says ‘only a handful of countries have heritage’. Choosing breaks is choosing the story. Look at the distribution first (summary(), a histogram), and say what you chose.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2262,106 +2717,53 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
           display:block!important;
       }</style></aside>
 </section>
-<section id="join-map-on-the-left" class="slide level2 try-it">
-<h2>Join: map on the left</h2>
-<div id="qwebr-insertion-location-7"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="predict">
-<p><strong>Predict:</strong> join on <code>iso_a2</code> instead of <code>iso_a2_eh</code>. What happens to France? Would you notice on the map?</p>
-</div>
-<aside class="notes">
-<p>With iso_a2_eh, 66 places are NA: mostly countries with no sites, dependencies like Jersey and Aruba, Taiwan (not a UNESCO member: ‘can’t have any’, not ‘has none’), and Greenland (its sites are listed under Denmark). With iso_a2, 70: France and Norway go grey, losing 63 sites, and no error. On a world map you might not notice Norway. This is why you check, rather than look.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="check-for-duplicates" class="slide level2">
-<h2>Check for duplicates</h2>
-<div id="qwebr-insertion-location-8"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div style="font-size: 0.85em;">
-<p>Ashmore and Cartier Islands, uninhabited, now has Australia’s sites. Fix: remove the dependencies, and make <code>NA</code> zero</p>
-</div>
-<div id="qwebr-insertion-location-9"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<aside class="notes">
-<p>Two checks after every join: what didn’t match (is.na), and what matched too much (n() &gt; 1). Replacing NA with 0 is a decision: right here, because ‘not on the list’ does mean zero sites; wrong for missing data (Report 2 checklist). Why must the map be on the left? left_join keeps every row of the left side and its class: with the data on the left, countries without sites disappear and the result isn’t an sf object any more, so geom_sf() fails.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section></section>
-<section>
-<section id="binned-scales-and-normalising" class="title-slide slide level1 section-break center">
-<h1>Binned scales and normalising</h1>
-
-</section>
-<section id="a-continuous-scale" class="slide level2">
-<h2>A continuous scale</h2>
-<div id="qwebr-insertion-location-10"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="predict">
-<p><strong>Predict:</strong> how many sites does Brazil have? Can you tell from the colour?</p>
-</div>
-<aside class="notes">
-<p>Brazil has 26. With a continuous scale nobody can read that off to better than ‘about a third of the way’. Hence bins.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="a-binned-scale" class="slide level2 try-it">
-<h2>A binned scale</h2>
-<div id="qwebr-insertion-location-11"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="predict">
-<p><strong>Try:</strong> change the breaks to <code>c(10, 20, 30, 40, 50)</code>. Same data: what story does it tell now?</p>
-</div>
-<aside class="notes">
-<p>With bins starting at 10, most of Africa, Central Asia and South America fall in the same lowest bin as countries with none: the map now says ‘only a handful of countries have heritage’. Choosing breaks is choosing the story; look at the distribution (summary(), a histogram) first, and say what you chose. direction = -1: more is darker, as readers expect.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="normalising-per-million-people" class="slide level2 try-it">
+<section id="normalising-per-million-people" class="slide level2">
 <h2>Normalising: per million people</h2>
-<div id="qwebr-insertion-location-12"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p><img data-src="../images/week6-tue/world-per-million.png" alt="A world map of World Heritage sites per million people. Europe is darkest, along with a few countries with small populations such as Mongolia; China and India are in the lowest group. Countries with under one million people are grey." height="440"></p>
 <div class="predict">
 <p><strong>Which map is right</strong>: sites, or sites per million? What else could you divide by?</p>
 </div>
 <aside class="notes">
-<p>The Vatican has 2 sites and about 800 people, which would stretch the scale, so under 1 million is NA, drawn grey with na.value. Europe stands out even more, and so do small-population countries such as Mongolia; China and India fall to the bottom. Neither map is ‘right’: per person, per km², or as a share of the world’s sites are different questions. And the list doesn’t measure heritage: it records nominations made by governments and accepted by a committee. Nominations cost money and expertise, and the criteria long favoured European kinds of heritage (UNESCO’s own 1994 Global Strategy). Who made this data, and for what?</p>
+<p>Under one million people in grey (the Vatican has 2 sites and about 800 people). Europe stands out more, and so does Mongolia; China and India drop to the bottom. Neither is ‘right’: per person, per km², or share of the world’s sites are different questions. And the list doesn’t measure heritage: it records nominations by governments accepted by a committee, and the criteria long favoured European kinds of heritage (UNESCO’s 1994 Global Strategy). Who made this data, and why?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="practice" class="title-slide slide level1 section-break center">
+<h1>Practice</h1>
+
+</section>
+<section id="practice-exercises-three-ways" class="slide level2 your-turn">
+<h2>Practice exercises: three ways</h2>
+<p><strong>Chapter 64</strong> in the course book. Pick one:</p>
+<div class="columns">
+<div class="column" style="width:34%;">
+<p><strong>1. In R Studio</strong></p>
+<p>Download the .Rmd: it downloads the data for you, with a task and an empty chunk for each exercise</p>
+<p><em>The main version: like Report 2</em></p>
+</div><div class="column" style="width:33%;">
+<p><strong>2. In the browser</strong></p>
+<p>The same exercises, <strong>checked</strong> automatically</p>
+<p><em>A backup, or to check your answers</em></p>
+</div><div class="column" style="width:33%;">
+<p><strong>3. An open problem</strong></p>
+<p>A question and the data, nothing else. You work out how</p>
+<p><em>For a challenge</em></p>
+</div></div>
+<div class="small">
+<p>Harder than before: you write most of the code yourself. Where you need a function you’ve hardly used, the code is in the task</p>
+</div>
+<aside class="notes">
+<p>The R Studio version is the one to push: it’s how they’ll work for Report 2, and the .Rmd knits as it is. The browser version is for anyone whose R Studio isn’t working (or who wants feedback); it checks the result, not the code, so any correct answer passes. The open problems: A, what kind of monument is typical of each part of the Netherlands (more common there than in the country as a whole); B, has the World Heritage List become more global since 1978. Model solutions in _scripts/dm2-challenge-solutions.R. Anyone choosing the open problem does it instead of the numbered exercises, today and at home.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2376,19 +2778,19 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="practice-world-heritage" class="slide level2 your-turn">
 <h2>Practice: World Heritage</h2>
-<p><strong>Chapter 64, Practice exercises: exercises 1-3</strong></p>
+<p><strong>Chapter 64: exercises 1-3</strong></p>
 <div style="font-size: 0.85em;">
 <ol type="1">
-<li>Count the <strong>natural</strong> sites per country</li>
-<li>Join, and fix the join</li>
-<li>A finished map, with a binned scale</li>
+<li>Count the <strong>natural</strong> sites per country: <em>summarise</em></li>
+<li>Join the counts to the map, and fix the join: <em>key and join</em></li>
+<li>A finished map, with a binned scale: <em>draw</em></li>
 </ol>
 </div>
 <div class="small">
-<p>In <strong>R Studio</strong>: download the .Rmd from chapter 64, which downloads the data for you. In the browser, with checking, if R Studio won’t cooperate. Want a challenge? Try the open problem instead. 4-6 are for later: Europe, sites in danger, Nobel laureates</p>
+<p>Later: 4, cultural sites in Europe · 5, sites in danger · 6, Nobel laureates per million people</p>
 </div>
 <aside class="notes">
-<p>About 15 minutes. In the browser version, exercise 2 fails with a specific message if the map isn’t on the left, the dependencies are still there, or NAs remain, and exercise 3 is checked for: fill by natural_sites, a binned scale, Equal Earth, title, legend title, caption, theme_void(). The open problems (what kind of monument is typical where; has the World Heritage List become more global) have model solutions in _scripts/dm2-challenge-solutions.R.</p>
+<p>About 15 minutes. Exercise 2 is the whole ‘check the join’ slide: map on the left, dependencies out, NA to 0. Exercise 3: fill by natural_sites, a binned scale, Equal Earth, title, legend title, caption, theme_void().</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2404,7 +2806,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <section>
 <section id="map-files" class="title-slide slide level1 section-break center">
 <h1>Map files</h1>
-<p>Data about provinces, municipalities, regions, the past</p>
+<p>The same idea, other shapes</p>
 </section>
 <section id="where-to-find-map-files" class="slide level2">
 <h2>Where to find map files</h2>
@@ -2426,10 +2828,10 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </ul>
 </div></div>
 <div class="predict">
-<p>All three are read with the same function: <code>st_read()</code></p>
+<p>All three are read with one function, and the result is a map table, like Natural Earth: <code>st_read("nl_provinces_2023.geojson")</code></p>
 </div>
 <aside class="notes">
-<p>The shapefile is the one that trips people up: they copy only the .shp into their project and get an error, or forget the other files in the Report 2 zip. If they have a choice, GeoPackage or GeoJSON. For a GeoPackage: st_layers() lists the layers, st_read(file, layer = ‘…’) picks one.</p>
+<p>The shapefile is the one that trips people up: they copy only the .shp into their project, or leave the other files out of the Report 2 zip. If they have a choice, GeoPackage or GeoJSON. Natural Earth is just a map file that a package downloads for you.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2442,33 +2844,74 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
           display:block!important;
       }</style></aside>
 </section>
-<section id="st_read" class="slide level2">
-<h2><code>st_read()</code></h2>
-<div id="qwebr-insertion-location-13"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<aside class="notes">
-<p>The summary: 12 features, multipolygons, WGS 84 (longitude and latitude). In R Studio the file just has to be in the project folder: st_read(“nl_provinces_2023.geojson”), a relative path, as in the Report 2 reproducibility requirement. Look at the columns: statnaam (the name) and statcode (the CBS code, PV20 to PV31).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="monuments-by-province" class="slide level2 try-it">
-<h2>Monuments by province</h2>
-<div id="qwebr-insertion-location-14"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<section id="the-same-recipe-dutch-provinces" class="slide level2 try-it">
+<h2>The same recipe: Dutch provinces</h2>
+<div class="columns">
+<div class="column" style="width:30%;">
+<p><img data-src="../images/week6-tue/nl-provinces.png" alt="An outline map of the 12 Dutch provinces." height="380"></p>
+</div><div class="column" style="width:70%;">
+<div class="datatable">
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 3%">
+<col style="width: 31%">
+<col style="width: 16%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Map</strong>: statnaam</th>
+<th>statcode</th>
+<th></th>
+<th><strong>CBS data</strong>: region</th>
+<th>region_code</th>
+<th>monuments</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="nomatch">Groningen</span></td>
+<td><span class="key">PV20</span></td>
+<td></td>
+<td><span class="nomatch">Groningen (PV)</span></td>
+<td><span class="key">PV20</span></td>
+<td>2,761</td>
+</tr>
+<tr class="even">
+<td><span class="nomatch">Fryslân</span></td>
+<td><span class="key">PV21</span></td>
+<td></td>
+<td><span class="nomatch">Fryslân (PV)</span></td>
+<td><span class="key">PV21</span></td>
+<td>4,311</td>
+</tr>
+<tr class="odd">
+<td><span class="nomatch">Drenthe</span></td>
+<td><span class="key">PV22</span></td>
+<td></td>
+<td><span class="nomatch">Drenthe (PV)</span></td>
+<td><span class="key">PV22</span></td>
+<td>1,366</td>
+</tr>
+<tr class="even">
+<td><em>… 9 more</em></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
 <div class="predict">
-<p><strong>Every value is <code>NA</code>.</strong> Why? Fix it two ways: with the codes, and with the names</p>
+<p><strong>Join on the names, and every value is <code>NA</code>.</strong> Why? What’s the better key?</p>
 </div>
+</div></div>
 <aside class="notes">
-<p>The CBS names are ‘Groningen (PV)’, etc. Fix 1: by = c(‘statcode’ = ‘region_code’). Fix 2: mutate(region = str_remove(region, ’ \(PV\)‘)) before the join. The brackets are special in a regular expression, so’ (PV)’ doesn’t work: you need the backslashes, or fixed(’ (PV)’). Fix 1 is better. Practice exercise 8 is exactly this.</p>
+<p>Already summarised: CBS publishes one row per province per type of monument, so the ‘summarise’ step is a filter to the total. The names don’t match because CBS adds ’ (PV)’ (provincie). Better key: the CBS code, statcode = region_code. You could fix the names with str_remove(), but brackets are special in a pattern (‘\(PV\)’): practice exercise 8.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2483,13 +2926,19 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="municipalities-and-the-year" class="slide level2">
 <h2>Municipalities, and the year</h2>
-<div id="qwebr-insertion-location-15"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="small">
-<p>Municipalities merge almost every year: use a map from the <strong>same year</strong> as the data (here <em>indeling 2025</em>)</p>
-</div>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><img data-src="../images/week6-tue/nl-municipalities.png" alt="A map of the 342 Dutch municipalities coloured by number of national monuments, in bins from under 50 to over 2,500. The big cities and many municipalities in the north are darkest." height="520"></p>
+</div><div class="column" style="width:45%;">
+<p>The key has to match <strong>this year’s</strong> places</p>
+<ul>
+<li>municipalities merge almost every year: 393 in 2015, <strong>342</strong> in 2025</li>
+<li>use a map from the <strong>same year</strong> as your data (CBS says which: <em>indeling 2025</em>)</li>
+<li>the same for history: a map of 1850 for data from 1850</li>
+</ul>
+</div></div>
 <aside class="notes">
-<p>342 municipalities in 2025. Joining 2015 data to a 2025 map: dozens wouldn’t match. Ask: what do you notice in the north? Friesland and Groningen have many monuments in small villages (churches, farms), which per-area or per-person maps show even more. Wide bins that get wider as numbers grow, because Amsterdam has thousands.</p>
+<p>Join 2015 data to a 2025 map and every merged municipality fails to match: the key exists in one table but not the other. What do you notice in the north? Friesland and Groningen have many monuments in small villages (churches, farms), which per-area maps show even more. Wide bins that grow, because Amsterdam has thousands.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2504,21 +2953,21 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="practice-the-netherlands" class="slide level2 your-turn">
 <h2>Practice: the Netherlands</h2>
-<p><strong>Chapter 64, Practice exercises: exercises 7-11</strong></p>
+<p><strong>Chapter 64: exercises 7-11</strong></p>
 <div style="font-size: 0.85em;">
 <ol start="7" type="1">
-<li>Read a map file with <code>st_read()</code>, and join on codes</li>
-<li>Make the name join work with <code>str_remove()</code></li>
+<li>Read a map file with <code>st_read()</code>, and join on the codes</li>
+<li>Make the join on names work</li>
 <li>Farms and mills per km²</li>
 <li>Map them, with breaks you choose</li>
 <li>Find the three bugs</li>
 </ol>
 </div>
 <div class="small">
-<p>Finished? Go back to 4-6: cultural sites in Europe (EPSG 3035), sites in danger, Nobel laureates per million people</p>
+<p>Finished? Go back to 4-6, or try one of the open problems</p>
 </div>
 <aside class="notes">
-<p>About 20 minutes. Exercise 11’s bugs: the data is on the left of the join (not a map any more), the join is on names (The Hague, Groningen and Utrecht are ‘… (municipality)’ in the CBS data, so three grey cities), and scale_colour_ instead of scale_fill_. Exercise 9’s area: st_area(st_transform(geometry, 28992)), measured in the Dutch national projection. Top of the list: small old municipalities like Blaricum and Vaals; Flevoland has 19 in the whole province.</p>
+<p>About 20 minutes. Exercise 11’s bugs, all from today: the data is on the left of the join (not a map any more), the join is on names (The Hague, Groningen and Utrecht are ‘… (municipality)’ in the CBS data, so three grey cities), and scale_colour_ instead of scale_fill_. Exercise 9’s area comes from st_area() in the Dutch national projection; the code is given. Top: small old municipalities like Blaricum and Vaals; Flevoland has 19 farms and mills in the whole province.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2532,25 +2981,25 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
       }</style></aside>
 </section></section>
 <section>
-<section id="your-data-on-a-map-1" class="title-slide slide level1 section-break center">
+<section id="your-data-on-a-map" class="title-slide slide level1 section-break center">
 <h1>Your data, on a map</h1>
 
 </section>
-<section id="your-data-on-a-map-2" class="slide level2 your-turn">
+<section id="your-data-on-a-map-1" class="slide level2 your-turn">
 <h2>Your data, on a map</h2>
-<p>Take the dataset for your Report 2, and go through steps 1-3:</p>
+<p>Take the dataset for your Report 2, and find the three ingredients:</p>
 <div style="font-size: 0.85em;">
 <ol type="1">
-<li>What’s the <strong>geographic unit</strong>? Is there one row per place, or do you need to count?</li>
-<li>Which <strong>map</strong>? Natural Earth for countries; a map file for anything else. Which <strong>year</strong>?</li>
-<li>What’s the <strong>common field</strong>? Is there a code, or only names? Run the join and <strong>check it</strong>: how many don’t match?</li>
+<li><strong>One row per place</strong>: what’s your geographic unit? What do you need to count or summarise?</li>
+<li><strong>A map</strong> with the same places, from the <strong>same year</strong>: Natural Earth, or a map file?</li>
+<li><strong>A key</strong>: a code, or only names? Join, and <strong>check</strong>: how many don’t match, and why?</li>
 </ol>
 </div>
 <div class="predict">
 <p>No place column? A points map from coordinates is Thursday’s topic. Bring your question</p>
 </div>
 <aside class="notes">
-<p>10-15 minutes, walking round. Common problems: historical place names (Prussia, Bombay), cities in a country-level dataset, several countries in one cell (separate_rows), names in another language. Anyone without data: the Data sources page.</p>
+<p>10-15 minutes, walking round. Common problems: historical place names (Prussia, Bombay), cities in a country-level dataset, several countries in one cell (separate_rows()), names in another language. Anyone without data: the Data sources page.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2565,7 +3014,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="before-thursday" class="slide level2">
 <h2>Before Thursday</h2>
-<p><strong>Practice exercises</strong> (chapter 64): finish the ones you didn’t do in class, including 4-6, or try the open problem</p>
+<p><strong>Practice exercises</strong> (chapter 64): finish exercises 1-11 in R Studio, or the open problem</p>
 <p><strong>Read</strong> chapter 65, Points maps, and chapter 66, Finding coordinates</p>
 <p><strong>Report 2</strong>: due Monday 14 December. Get your data joined to a map this week</p>
 <p><strong>Thursday</strong>: points maps, and the exam briefing</p>
