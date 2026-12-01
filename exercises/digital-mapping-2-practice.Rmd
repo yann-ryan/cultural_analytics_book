@@ -1,0 +1,207 @@
+---
+title: "Digital Mapping 2: practice exercises"
+output: html_document
+---
+
+These exercises practise the chapters *Choropleth maps* and *Finding and reading map files* in the course book. Write your code in the empty chunks. Run the first two chunks first: they load the packages and download the data into your project folder.
+
+```{r setup, message = FALSE}
+library(tidyverse)
+library(sf)
+library(rnaturalearth)
+```
+
+```{r data, message = FALSE}
+# Download the data into your project folder
+base <- "https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/"
+download.file(paste0(base, "whc_sites.csv"), "whc_sites.csv")
+download.file(paste0(base, "nl_monuments_2024.csv"), "nl_monuments_2024.csv")
+download.file(paste0(base, "nl_provinces_2023.geojson"), "nl_provinces_2023.geojson")
+download.file(paste0(base, "nl_municipalities_2025.geojson"), "nl_municipalities_2025.geojson")
+download.file("https://raw.githubusercontent.com/yann-ryan/infovis_data/main/nobel/laureates_df.csv", "laureates_df.csv")
+
+# Read it in (the provinces are read in exercise 7)
+whc_sites <- read_csv("whc_sites.csv", na = "")   # na = "": Namibia's code is NA
+laureates <- read_csv("laureates_df.csv")
+monuments <- read_csv("nl_monuments_2024.csv")
+municipalities <- st_read("nl_municipalities_2025.geojson")
+
+worldmap <- ne_countries(scale = 'medium', returnclass = 'sf') |>
+  filter(continent != 'Antarctica')
+```
+
+# World Heritage sites
+
+
+## Exercise 1: Count the natural sites
+
+Make a table with **one row per country code**, and the number of **Natural** sites (`category == 'Natural'`) in each, in a column called `natural_sites`.
+
+Sites that cross borders have several codes in one cell, such as `'BY, PL'`. To count them for each country they're in, split them into one row per country with:
+
+``` r
+separate_rows(iso_codes, sep = ', ')
+```
+
+```{r ex1}
+
+
+```
+
+## Exercise 2: Join, and fix the join
+
+Join your table from exercise 1, saved as `natural_counts`, to the world map, so that:
+
+-   the result is still a **map**, with every country in it
+-   the 'Dependency' territories are removed, because they share their country's code and would get its sites: `filter(type != 'Dependency')`
+-   countries without natural sites have `0`, not `NA`. Inside `mutate()`, `replace_na(natural_sites, 0)` replaces the `NA` values in a column with 0
+
+Save the result as `natural_map`.
+
+```{r ex2}
+
+
+```
+
+## Exercise 3: Map the natural sites
+
+Make a finished map of `natural_map`, with:
+
+-   each country filled by `natural_sites`, with thin borders
+-   a **binned** colour scale, with breaks you choose: `scale_fill_viridis_b(breaks = c(...))`. Add `direction = -1` to make the highest values the darkest
+-   the Equal Earth projection
+-   a title, a clear legend title, and a caption with the source (UNESCO)
+-   `theme_void()`
+
+```{r ex3}
+
+
+```
+
+## Exercise 4: Cultural sites in Europe
+
+Now all the steps on your own. Make a map of the number of **Cultural** sites (`category == 'Cultural'`) in each country of Europe:
+
+-   count, join, and fix the join, as in exercises 1 and 2
+-   use the projection with the EPSG code 3035, zoomed in on Europe. To give the limits in longitude and latitude while drawing the map in EPSG 3035, add `default_crs = 4326`: `coord_sf(crs = 3035, default_crs = 4326, xlim = c(-25, 45), ylim = c(34, 72))`
+-   fill by the number of sites, with any colour scale you like
+
+Which countries stand out? Does that surprise you?
+
+```{r ex4}
+
+
+```
+
+## Exercise 5: Sites in danger
+
+58 sites are on UNESCO's List of World Heritage in Danger (`danger == TRUE`). Make a table with one row per country code, and these columns:
+
+-   `sites`: the total number of sites in that country
+-   `in_danger`: how many of them are in danger. `sum()` of a TRUE/FALSE column counts the TRUEs: `sum(danger)`
+-   `pct_danger`: the percentage of its sites that are in danger
+
+Count cross-border sites for each of their countries.
+
+Then think: a map of `in_danger` and a map of `pct_danger` would tell different stories. Which would you use, and what's misleading about a country with 100%?
+
+```{r ex5}
+
+
+```
+
+## Exercise 6: Nobel laureates per million people
+
+`laureates` is the Nobel Prize data from earlier in the course: one row per prize. The column `iso_birth_country_now` has the *three-letter* ISO code of the country where each laureate was born (as it is now), and the matching column in the map is `iso_a3_eh`.
+
+Make a map of the number of laureates born in each country **per million people** (`pop_est`):
+
+-   countries with no laureates should have 0
+-   leave out countries with under one million people. Inside `mutate()`, `if_else(pop_est >= 1000000, per_million, NA)` sets them to `NA`. Draw them in light grey by adding `na.value = 'grey85'` to the colour scale
+-   a binned colour scale
+
+Is per million people the right thing to divide by? What else could you use?
+
+```{r ex6}
+
+
+```
+
+# The Netherlands: map files
+
+
+## Exercise 7: Read a map file
+
+The file `nl_provinces_2023.geojson` is a map of the 12 Dutch provinces. It's already downloaded into your working directory.
+
+1.  Read it into R with `st_read('nl_provinces_2023.geojson')`, and save it as `provinces`. Look at it: which column has the codes?
+2.  Make a map of the provinces, filled by the **total** number of national monuments in each (`monuments`, with `type_of_monument == 'Listed monuments total'`), joining on the **codes**. The province codes in `monuments` start with `'PV'`: keep them with `filter(str_detect(region_code, 'PV'))`.
+
+```{r ex7}
+
+
+```
+
+## Exercise 8: Make the name join work
+
+This code tries to join the total number of national monuments to the Dutch provinces **by name**, but every value is `NA`.
+
+**Without using the codes**, make the join work, by changing the `region` column of `monuments_provinces` so that the names match the map.
+
+`str_remove(region, pattern)` removes the text that matches a pattern. Careful: brackets are special characters in a pattern, so write them as `\(` and `\)`.
+
+```{r ex8}
+provinces <- st_read('nl_provinces_2023.geojson')
+
+monuments_provinces <- monuments |>
+  filter(str_detect(region_code, 'PV'), type_of_monument == 'Listed monuments total')
+
+provinces |>
+  left_join(monuments_provinces, by = c('statnaam' = 'region'))
+
+```
+
+## Exercise 9: Farms and mills per square kilometre
+
+Make a map dataset of the Dutch municipalities with a column `farms_per_km2`: the number of national monuments of the type `'Farms, mills and businesses'` per square kilometre. Save it as `farms_map`.
+
+To measure the area of each municipality in km², use this inside `mutate()`:
+
+``` r
+area_km2 = as.numeric(st_area(st_transform(geometry, 28992))) / 1000000
+```
+
+The monuments data uses the municipal boundaries of 2025 (*indeling 2025*), so `municipalities` is the map of 2025. What would happen if you joined it to a map from 2020?
+
+```{r ex9}
+
+
+```
+
+## Exercise 10: Map the farms and mills
+
+Make a finished map of `farms_map` from exercise 9, with a **binned** colour scale with breaks you choose, a title, legend title and caption (the data is from CBS), and `theme_void()`.
+
+A few municipalities have far more than the rest. Look at `summary(farms_map$farms_per_km2)` before you choose your breaks, so that the differences between ordinary municipalities show up. Where are the farms and mills, and why might some small municipalities come out on top?
+
+```{r ex10}
+
+
+```
+
+## Exercise 11: Find the bugs
+
+This code should draw the total number of national monuments in each Dutch municipality, with a binned colour scale. It has **three** bugs. Run it, read the error, fix one bug, and run it again.
+
+```{r ex11, error = TRUE}
+monuments_total <- monuments |>
+  filter(str_detect(region_code, 'GM'), type_of_monument == 'Listed monuments total')
+
+monuments_total |>
+  left_join(municipalities, by = c('region' = 'statnaam')) |>
+  ggplot() +
+  geom_sf(aes(fill = monuments), colour = 'white', linewidth = 0.1) +
+  scale_colour_viridis_b(breaks = c(50, 100, 250, 500, 1000, 2500), direction = -1) +
+  theme_void()
+
+```

@@ -6,6 +6,7 @@ project:
   resources:
     - "slides/*.html"
     - "slides/*_files/**"
+    - "exercises/*.Rmd"
     # images used only by the slide decks (../images/...)
     - "images/22_data-visualisation-1/*.png"
     - "images/27_gestalt/*.png"

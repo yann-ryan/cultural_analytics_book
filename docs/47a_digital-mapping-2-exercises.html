@@ -20,6 +20,40 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -707,8 +741,24 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#option-1-in-r-studio" id="toc-option-1-in-r-studio" class="nav-link active" data-scroll-target="#option-1-in-r-studio">Option 1: in R Studio</a>
+  <ul class="collapse">
+  <li><a href="#world-heritage-sites" id="toc-world-heritage-sites" class="nav-link" data-scroll-target="#world-heritage-sites">World Heritage sites</a></li>
+  <li><a href="#the-netherlands-map-files" id="toc-the-netherlands-map-files" class="nav-link" data-scroll-target="#the-netherlands-map-files">The Netherlands: map files</a></li>
+  </ul></li>
+  <li><a href="#option-2-in-the-browser" id="toc-option-2-in-the-browser" class="nav-link" data-scroll-target="#option-2-in-the-browser">Option 2: in the browser</a></li>
+  <li><a href="#option-3-an-open-problem" id="toc-option-3-an-open-problem" class="nav-link" data-scroll-target="#option-3-an-open-problem">Option 3: an open problem</a>
+  <ul class="collapse">
+  <li><a href="#problem-a-whats-typical-where" id="toc-problem-a-whats-typical-where" class="nav-link" data-scroll-target="#problem-a-whats-typical-where">Problem A: what’s typical where?</a></li>
+  <li><a href="#problem-b-has-the-world-heritage-list-become-more-global" id="toc-problem-b-has-the-world-heritage-list-become-more-global" class="nav-link" data-scroll-target="#problem-b-has-the-world-heritage-list-become-more-global">Problem B: has the World Heritage List become more global?</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -732,11 +782,362 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>The exercises below run in your browser and check your answers automatically. They practise everything from <a href="./46_choropleth.html">Choropleth maps</a> and <a href="./47_map-files.html">Finding and reading map files</a>: counting and summarising your data, joining it to a map, checking and fixing the join, binned colour scales, normalising, and reading a map file with <code>st_read()</code>.</p>
-<p>They’re <strong>harder</strong> than the earlier practice exercises, and most start with an empty box: you write the code yourself, as you will for Report 2. Because there’s more than one way to write each answer, they’re checked by looking at your <strong>result</strong> (the table you make, or what your map draws), not by comparing your code to a model answer. The data takes a few seconds to load the first time.</p>
+<p>There are three ways to practise what you’ve learned in <a href="./46_choropleth.html">Choropleth maps</a> and <a href="./47_map-files.html">Finding and reading map files</a>:</p>
+<ol type="1">
+<li><strong><a href="#option-1-in-r-studio">In R Studio</a></strong>: the main version. The same tasks as below, in a .Rmd file which downloads the data for you.</li>
+<li><strong><a href="#option-2-in-the-browser">In the browser</a></strong>, with automatic checking: a backup, if R Studio isn’t working for you, or if you’d like to check your answers.</li>
+<li><strong><a href="#option-3-an-open-problem">An open problem</a></strong>, for students who’d like a challenge: just a question and the data.</li>
+</ol>
+<p>These exercises are harder than the earlier ones, and you’ll write most of the code yourself, as you will for Report 2. Where you need a function you’ve hardly used, the code is given in the task.</p>
+<section id="option-1-in-r-studio" class="level2">
+<h2 class="anchored" data-anchor-id="option-1-in-r-studio">Option 1: in R Studio</h2>
+<p>Download <strong><a href="exercises/digital-mapping-2-practice.Rmd" download="digital-mapping-2-practice.Rmd">digital-mapping-2-practice.Rmd</a></strong>, save it in your <code>cultural_analytics</code> project folder, and open it in R Studio. Run the first two chunks, which load the packages and download the data, then write your code in the empty chunks.</p>
+<p>Or make your own .Rmd file (File -&gt; New File -&gt; R Markdown), and start with this code:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rnaturalearth)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Download the data into your project folder</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>base <span class="ot">&lt;-</span> <span class="st">"https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/"</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="fu">paste0</span>(base, <span class="st">"whc_sites.csv"</span>), <span class="st">"whc_sites.csv"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="fu">paste0</span>(base, <span class="st">"nl_monuments_2024.csv"</span>), <span class="st">"nl_monuments_2024.csv"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="fu">paste0</span>(base, <span class="st">"nl_provinces_2023.geojson"</span>), <span class="st">"nl_provinces_2023.geojson"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="fu">paste0</span>(base, <span class="st">"nl_municipalities_2025.geojson"</span>), <span class="st">"nl_municipalities_2025.geojson"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="st">"https://raw.githubusercontent.com/yann-ryan/infovis_data/main/nobel/laureates_df.csv"</span>, <span class="st">"laureates_df.csv"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Read it in (the provinces are read in exercise 7)</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>whc_sites <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"whc_sites.csv"</span>, <span class="at">na =</span> <span class="st">""</span>)   <span class="co"># na = "": Namibia's code is NA</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>laureates <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"laureates_df.csv"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>monuments <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"nl_monuments_2024.csv"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>municipalities <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"nl_municipalities_2025.geojson"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>worldmap <span class="ot">&lt;-</span> <span class="fu">ne_countries</span>(<span class="at">scale =</span> <span class="st">'medium'</span>, <span class="at">returnclass =</span> <span class="st">'sf'</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(continent <span class="sc">!=</span> <span class="st">'Antarctica'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<section id="world-heritage-sites" class="level3">
+<h3 class="anchored" data-anchor-id="world-heritage-sites">World Heritage sites</h3>
+<section id="exercise-1-count-the-natural-sites" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-1-count-the-natural-sites">Exercise 1: Count the natural sites</h4>
+<p>Make a table with <strong>one row per country code</strong>, and the number of <strong>Natural</strong> sites (<code>category == 'Natural'</code>) in each, in a column called <code>natural_sites</code>.</p>
+<p>Sites that cross borders have several codes in one cell, such as <code>'BY, PL'</code>. To count them for each country they’re in, split them into one row per country with:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">separate_rows</span>(iso_codes, <span class="at">sep =</span> <span class="st">', '</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Filter, then split, then count.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2-join-and-fix-the-join" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-2-join-and-fix-the-join">Exercise 2: Join, and fix the join</h4>
+<p>Join your table from exercise 1, saved as <code>natural_counts</code>, to the world map, so that:</p>
+<ul>
+<li>the result is still a <strong>map</strong>, with every country in it</li>
+<li>the ‘Dependency’ territories are removed, because they share their country’s code and would get its sites: <code>filter(type != 'Dependency')</code></li>
+<li>countries without natural sites have <code>0</code>, not <code>NA</code>. Inside <code>mutate()</code>, <code>replace_na(natural_sites, 0)</code> replaces the <code>NA</code> values in a column with 0</li>
+</ul>
+<p>Save the result as <code>natural_map</code>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Which side of <code>left_join()</code> should the map be on?</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-3-map-the-natural-sites" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-3-map-the-natural-sites">Exercise 3: Map the natural sites</h4>
+<p>Make a finished map of <code>natural_map</code>, with:</p>
+<ul>
+<li>each country filled by <code>natural_sites</code>, with thin borders</li>
+<li>a <strong>binned</strong> colour scale, with breaks you choose: <code>scale_fill_viridis_b(breaks = c(...))</code>. Add <code>direction = -1</code> to make the highest values the darkest</li>
+<li>the Equal Earth projection</li>
+<li>a title, a clear legend title, and a caption with the source (UNESCO)</li>
+<li><code>theme_void()</code></li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Look at the range of <code>natural_sites</code> before you choose the breaks.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-4-cultural-sites-in-europe" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-4-cultural-sites-in-europe">Exercise 4: Cultural sites in Europe</h4>
+<p>Now all the steps on your own. Make a map of the number of <strong>Cultural</strong> sites (<code>category == 'Cultural'</code>) in each country of Europe:</p>
+<ul>
+<li>count, join, and fix the join, as in exercises 1 and 2</li>
+<li>use the projection with the EPSG code 3035, zoomed in on Europe. To give the limits in longitude and latitude while drawing the map in EPSG 3035, add <code>default_crs = 4326</code>: <code>coord_sf(crs = 3035, default_crs = 4326, xlim = c(-25, 45), ylim = c(34, 72))</code></li>
+<li>fill by the number of sites, with any colour scale you like</li>
+</ul>
+<p>Which countries stand out? Does that surprise you?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Exercises 1 and 2, with a different filter.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-5-sites-in-danger" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-5-sites-in-danger">Exercise 5: Sites in danger</h4>
+<p>58 sites are on UNESCO’s List of World Heritage in Danger (<code>danger == TRUE</code>). Make a table with one row per country code, and these columns:</p>
+<ul>
+<li><code>sites</code>: the total number of sites in that country</li>
+<li><code>in_danger</code>: how many of them are in danger. <code>sum()</code> of a TRUE/FALSE column counts the TRUEs: <code>sum(danger)</code></li>
+<li><code>pct_danger</code>: the percentage of its sites that are in danger</li>
+</ul>
+<p>Count cross-border sites for each of their countries.</p>
+<p>Then think: a map of <code>in_danger</code> and a map of <code>pct_danger</code> would tell different stories. Which would you use, and what’s misleading about a country with 100%?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>group_by()</code> the code, then <code>summarise()</code>, then <code>mutate()</code>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-6-nobel-laureates-per-million-people" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-6-nobel-laureates-per-million-people">Exercise 6: Nobel laureates per million people</h4>
+<p><code>laureates</code> is the Nobel Prize data from earlier in the course: one row per prize. The column <code>iso_birth_country_now</code> has the <em>three-letter</em> ISO code of the country where each laureate was born (as it is now), and the matching column in the map is <code>iso_a3_eh</code>.</p>
+<p>Make a map of the number of laureates born in each country <strong>per million people</strong> (<code>pop_est</code>):</p>
+<ul>
+<li>countries with no laureates should have 0</li>
+<li>leave out countries with under one million people. Inside <code>mutate()</code>, <code>if_else(pop_est &gt;= 1000000, per_million, NA)</code> sets them to <code>NA</code>. Draw them in light grey by adding <code>na.value = 'grey85'</code> to the colour scale</li>
+<li>a binned colour scale</li>
+</ul>
+<p>Is per million people the right thing to divide by? What else could you use?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The same steps as exercises 1 and 2, but joining on three-letter codes.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="the-netherlands-map-files" class="level3">
+<h3 class="anchored" data-anchor-id="the-netherlands-map-files">The Netherlands: map files</h3>
+<section id="exercise-7-read-a-map-file" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-7-read-a-map-file">Exercise 7: Read a map file</h4>
+<p>The file <code>nl_provinces_2023.geojson</code> is a map of the 12 Dutch provinces. It’s already downloaded into your working directory.</p>
+<ol type="1">
+<li>Read it into R with <code>st_read('nl_provinces_2023.geojson')</code>, and save it as <code>provinces</code>. Look at it: which column has the codes?</li>
+<li>Make a map of the provinces, filled by the <strong>total</strong> number of national monuments in each (<code>monuments</code>, with <code>type_of_monument == 'Listed monuments total'</code>), joining on the <strong>codes</strong>. The province codes in <code>monuments</code> start with <code>'PV'</code>: keep them with <code>filter(str_detect(region_code, 'PV'))</code>.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The codes are <code>statcode</code> in the map and <code>region_code</code> in the data.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-8-make-the-name-join-work" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-8-make-the-name-join-work">Exercise 8: Make the name join work</h4>
+<p>This code tries to join the total number of national monuments to the Dutch provinces <strong>by name</strong>, but every value is <code>NA</code>.</p>
+<p><strong>Without using the codes</strong>, make the join work, by changing the <code>region</code> column of <code>monuments_provinces</code> so that the names match the map.</p>
+<p><code>str_remove(region, pattern)</code> removes the text that matches a pattern. Careful: brackets are special characters in a pattern, so write them as <code>\(</code> and <code>\)</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>monuments_provinces <span class="ot">&lt;-</span> monuments <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(region_code, <span class="st">'PV'</span>), type_of_monument <span class="sc">==</span> <span class="st">'Listed monuments total'</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>provinces <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(monuments_provinces, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">'statnaam'</span> <span class="ot">=</span> <span class="st">'region'</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Use <code>mutate()</code> before the join.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-9-farms-and-mills-per-square-kilometre" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-9-farms-and-mills-per-square-kilometre">Exercise 9: Farms and mills per square kilometre</h4>
+<p>Make a map dataset of the Dutch municipalities with a column <code>farms_per_km2</code>: the number of national monuments of the type <code>'Farms, mills and businesses'</code> per square kilometre. Save it as <code>farms_map</code>.</p>
+<p>To measure the area of each municipality in km², use this inside <code>mutate()</code>:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>area_km2 <span class="ot">=</span> <span class="fu">as.numeric</span>(<span class="fu">st_area</span>(<span class="fu">st_transform</span>(geometry, <span class="dv">28992</span>))) <span class="sc">/</span> <span class="dv">1000000</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The monuments data uses the municipal boundaries of 2025 (<em>indeling 2025</em>), so <code>municipalities</code> is the map of 2025. What would happen if you joined it to a map from 2020?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Municipality codes start with <code>'GM'</code>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-10-map-the-farms-and-mills" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-10-map-the-farms-and-mills">Exercise 10: Map the farms and mills</h4>
+<p>Make a finished map of <code>farms_map</code> from exercise 9, with a <strong>binned</strong> colour scale with breaks you choose, a title, legend title and caption (the data is from CBS), and <code>theme_void()</code>.</p>
+<p>A few municipalities have far more than the rest. Look at <code>summary(farms_map$farms_per_km2)</code> before you choose your breaks, so that the differences between ordinary municipalities show up. Where are the farms and mills, and why might some small municipalities come out on top?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Bins that get wider as the numbers grow.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-11-find-the-bugs" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-11-find-the-bugs">Exercise 11: Find the bugs</h4>
+<p>This code should draw the total number of national monuments in each Dutch municipality, with a binned colour scale. It has <strong>three</strong> bugs. Run it, read the error, fix one bug, and run it again.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>monuments_total <span class="ot">&lt;-</span> monuments <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(region_code, <span class="st">'GM'</span>), type_of_monument <span class="sc">==</span> <span class="st">'Listed monuments total'</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>monuments_total <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(municipalities, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">'region'</span> <span class="ot">=</span> <span class="st">'statnaam'</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> monuments), <span class="at">colour =</span> <span class="st">'white'</span>, <span class="at">linewidth =</span> <span class="fl">0.1</span>) <span class="sc">+</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_viridis_b</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">250</span>, <span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">2500</span>), <span class="at">direction =</span> <span class="sc">-</span><span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Fix one bug at a time, and read the error message each time.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="option-2-in-the-browser" class="level2">
+<h2 class="anchored" data-anchor-id="option-2-in-the-browser">Option 2: in the browser</h2>
+<p>The same exercises, which run in your browser and check your answers. Because there’s more than one right way to write each answer, they’re checked by looking at your <strong>result</strong> (the table you make, or what your map draws), not by comparing your code to a model answer. The data takes a few seconds to load the first time.</p>
 <iframe class="exercise-frame" src="https://yann-ryan.github.io/cultural-analytics-exercises/digital-mapping-2.html" width="100%" height="800" style="border: 1px solid #ddd; border-radius: 6px;" loading="lazy"></iframe>
+</section>
+<section id="option-3-an-open-problem" class="level2">
+<h2 class="anchored" data-anchor-id="option-3-an-open-problem">Option 3: an open problem</h2>
+<p>For students who’d like to work something out entirely on their own. You get a question and the data, and that’s all: no starter code and no hints. Deciding how to answer the question is the problem. Pick one.</p>
+<p>For either one, make a knitted .Rmd with one or more finished maps, and a paragraph saying what they show, and what choices you made along the way (and why). It’s good practice for Report 2.</p>
+<section id="problem-a-whats-typical-where" class="level3">
+<h3 class="anchored" data-anchor-id="problem-a-whats-typical-where">Problem A: what’s typical where?</h3>
+<p>Every Dutch municipality has its own mix of national monuments: houses, farms and mills, churches, castles, fortifications, and more. Half of all the national monuments in the country are houses, so houses are the most common type almost everywhere, which doesn’t tell us much.</p>
+<p><strong>What kind of monument is typical of each part of the Netherlands: more common there than in the country as a whole?</strong></p>
+<p>The data: the number of national monuments of each type in each municipality in 2024, from CBS, and a map of the municipalities in 2025.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>base <span class="ot">&lt;-</span> <span class="st">"https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/"</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="fu">paste0</span>(base, <span class="st">"nl_monuments_2024.csv"</span>), <span class="st">"nl_monuments_2024.csv"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="fu">paste0</span>(base, <span class="st">"nl_municipalities_2025.geojson"</span>), <span class="st">"nl_municipalities_2025.geojson"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="problem-b-has-the-world-heritage-list-become-more-global" class="level3">
+<h3 class="anchored" data-anchor-id="problem-b-has-the-world-heritage-list-become-more-global">Problem B: has the World Heritage List become more global?</h3>
+<p>The first twelve World Heritage sites were listed in 1978. Since 1994, UNESCO has tried to make the list more representative of the whole world.</p>
+<p><strong>Has the geography of the World Heritage List changed since 1978? Where have the new sites been listed?</strong></p>
+<p>The data: the World Heritage List (the column <code>date_inscribed</code> is the year each site was added), and the Natural Earth world map, from <code>ne_countries()</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>base <span class="ot">&lt;-</span> <span class="st">"https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/"</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="fu">paste0</span>(base, <span class="st">"whc_sites.csv"</span>), <span class="st">"whc_sites.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script>

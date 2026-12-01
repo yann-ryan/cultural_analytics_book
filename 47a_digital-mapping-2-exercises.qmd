@@ -2,10 +2,283 @@
 title: "Practice exercises: choropleths and map files"
 ---
 
-The exercises below run in your browser and check your answers automatically. They practise everything from [Choropleth maps](46_choropleth.qmd) and [Finding and reading map files](47_map-files.qmd): counting and summarising your data, joining it to a map, checking and fixing the join, binned colour scales, normalising, and reading a map file with `st_read()`.
+There are three ways to practise what you've learned in [Choropleth maps](46_choropleth.qmd) and [Finding and reading map files](47_map-files.qmd):
 
-They're **harder** than the earlier practice exercises, and most start with an empty box: you write the code yourself, as you will for Report 2. Because there's more than one way to write each answer, they're checked by looking at your **result** (the table you make, or what your map draws), not by comparing your code to a model answer. The data takes a few seconds to load the first time.
+1.  **[In R Studio](#option-1-in-r-studio)**: the main version. The same tasks as below, in a .Rmd file which downloads the data for you.
+2.  **[In the browser](#option-2-in-the-browser)**, with automatic checking: a backup, if R Studio isn't working for you, or if you'd like to check your answers.
+3.  **[An open problem](#option-3-an-open-problem)**, for students who'd like a challenge: just a question and the data.
+
+These exercises are harder than the earlier ones, and you'll write most of the code yourself, as you will for Report 2. Where you need a function you've hardly used, the code is given in the task.
+
+## Option 1: in R Studio
+
+Download **[digital-mapping-2-practice.Rmd](exercises/digital-mapping-2-practice.Rmd){download="digital-mapping-2-practice.Rmd"}**, save it in your `cultural_analytics` project folder, and open it in R Studio. Run the first two chunks, which load the packages and download the data, then write your code in the empty chunks.
+
+Or make your own .Rmd file (File -\> New File -\> R Markdown), and start with this code:
+
+```{r}
+#| eval: false
+
+library(tidyverse)
+library(sf)
+library(rnaturalearth)
+
+# Download the data into your project folder
+base <- "https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/"
+download.file(paste0(base, "whc_sites.csv"), "whc_sites.csv")
+download.file(paste0(base, "nl_monuments_2024.csv"), "nl_monuments_2024.csv")
+download.file(paste0(base, "nl_provinces_2023.geojson"), "nl_provinces_2023.geojson")
+download.file(paste0(base, "nl_municipalities_2025.geojson"), "nl_municipalities_2025.geojson")
+download.file("https://raw.githubusercontent.com/yann-ryan/infovis_data/main/nobel/laureates_df.csv", "laureates_df.csv")
+
+# Read it in (the provinces are read in exercise 7)
+whc_sites <- read_csv("whc_sites.csv", na = "")   # na = "": Namibia's code is NA
+laureates <- read_csv("laureates_df.csv")
+monuments <- read_csv("nl_monuments_2024.csv")
+municipalities <- st_read("nl_municipalities_2025.geojson")
+
+worldmap <- ne_countries(scale = 'medium', returnclass = 'sf') |>
+  filter(continent != 'Antarctica')
+```
+
+### World Heritage sites
+
+
+#### Exercise 1: Count the natural sites
+
+Make a table with **one row per country code**, and the number of **Natural** sites (`category == 'Natural'`) in each, in a column called `natural_sites`.
+
+Sites that cross borders have several codes in one cell, such as `'BY, PL'`. To count them for each country they're in, split them into one row per country with:
+
+``` r
+separate_rows(iso_codes, sep = ', ')
+```
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+Filter, then split, then count.
+:::
+
+#### Exercise 2: Join, and fix the join
+
+Join your table from exercise 1, saved as `natural_counts`, to the world map, so that:
+
+-   the result is still a **map**, with every country in it
+-   the 'Dependency' territories are removed, because they share their country's code and would get its sites: `filter(type != 'Dependency')`
+-   countries without natural sites have `0`, not `NA`. Inside `mutate()`, `replace_na(natural_sites, 0)` replaces the `NA` values in a column with 0
+
+Save the result as `natural_map`.
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+Which side of `left_join()` should the map be on?
+:::
+
+#### Exercise 3: Map the natural sites
+
+Make a finished map of `natural_map`, with:
+
+-   each country filled by `natural_sites`, with thin borders
+-   a **binned** colour scale, with breaks you choose: `scale_fill_viridis_b(breaks = c(...))`. Add `direction = -1` to make the highest values the darkest
+-   the Equal Earth projection
+-   a title, a clear legend title, and a caption with the source (UNESCO)
+-   `theme_void()`
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+Look at the range of `natural_sites` before you choose the breaks.
+:::
+
+#### Exercise 4: Cultural sites in Europe
+
+Now all the steps on your own. Make a map of the number of **Cultural** sites (`category == 'Cultural'`) in each country of Europe:
+
+-   count, join, and fix the join, as in exercises 1 and 2
+-   use the projection with the EPSG code 3035, zoomed in on Europe. To give the limits in longitude and latitude while drawing the map in EPSG 3035, add `default_crs = 4326`: `coord_sf(crs = 3035, default_crs = 4326, xlim = c(-25, 45), ylim = c(34, 72))`
+-   fill by the number of sites, with any colour scale you like
+
+Which countries stand out? Does that surprise you?
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+Exercises 1 and 2, with a different filter.
+:::
+
+#### Exercise 5: Sites in danger
+
+58 sites are on UNESCO's List of World Heritage in Danger (`danger == TRUE`). Make a table with one row per country code, and these columns:
+
+-   `sites`: the total number of sites in that country
+-   `in_danger`: how many of them are in danger. `sum()` of a TRUE/FALSE column counts the TRUEs: `sum(danger)`
+-   `pct_danger`: the percentage of its sites that are in danger
+
+Count cross-border sites for each of their countries.
+
+Then think: a map of `in_danger` and a map of `pct_danger` would tell different stories. Which would you use, and what's misleading about a country with 100%?
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+`group_by()` the code, then `summarise()`, then `mutate()`.
+:::
+
+#### Exercise 6: Nobel laureates per million people
+
+`laureates` is the Nobel Prize data from earlier in the course: one row per prize. The column `iso_birth_country_now` has the *three-letter* ISO code of the country where each laureate was born (as it is now), and the matching column in the map is `iso_a3_eh`.
+
+Make a map of the number of laureates born in each country **per million people** (`pop_est`):
+
+-   countries with no laureates should have 0
+-   leave out countries with under one million people. Inside `mutate()`, `if_else(pop_est >= 1000000, per_million, NA)` sets them to `NA`. Draw them in light grey by adding `na.value = 'grey85'` to the colour scale
+-   a binned colour scale
+
+Is per million people the right thing to divide by? What else could you use?
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+The same steps as exercises 1 and 2, but joining on three-letter codes.
+:::
+
+### The Netherlands: map files
+
+
+#### Exercise 7: Read a map file
+
+The file `nl_provinces_2023.geojson` is a map of the 12 Dutch provinces. It's already downloaded into your working directory.
+
+1.  Read it into R with `st_read('nl_provinces_2023.geojson')`, and save it as `provinces`. Look at it: which column has the codes?
+2.  Make a map of the provinces, filled by the **total** number of national monuments in each (`monuments`, with `type_of_monument == 'Listed monuments total'`), joining on the **codes**. The province codes in `monuments` start with `'PV'`: keep them with `filter(str_detect(region_code, 'PV'))`.
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+The codes are `statcode` in the map and `region_code` in the data.
+:::
+
+#### Exercise 8: Make the name join work
+
+This code tries to join the total number of national monuments to the Dutch provinces **by name**, but every value is `NA`.
+
+**Without using the codes**, make the join work, by changing the `region` column of `monuments_provinces` so that the names match the map.
+
+`str_remove(region, pattern)` removes the text that matches a pattern. Careful: brackets are special characters in a pattern, so write them as `\(` and `\)`.
+
+```{r}
+#| eval: false
+
+monuments_provinces <- monuments |>
+  filter(str_detect(region_code, 'PV'), type_of_monument == 'Listed monuments total')
+
+provinces |>
+  left_join(monuments_provinces, by = c('statnaam' = 'region'))
+```
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+Use `mutate()` before the join.
+:::
+
+#### Exercise 9: Farms and mills per square kilometre
+
+Make a map dataset of the Dutch municipalities with a column `farms_per_km2`: the number of national monuments of the type `'Farms, mills and businesses'` per square kilometre. Save it as `farms_map`.
+
+To measure the area of each municipality in km², use this inside `mutate()`:
+
+``` r
+area_km2 = as.numeric(st_area(st_transform(geometry, 28992))) / 1000000
+```
+
+The monuments data uses the municipal boundaries of 2025 (*indeling 2025*), so `municipalities` is the map of 2025. What would happen if you joined it to a map from 2020?
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+Municipality codes start with `'GM'`.
+:::
+
+#### Exercise 10: Map the farms and mills
+
+Make a finished map of `farms_map` from exercise 9, with a **binned** colour scale with breaks you choose, a title, legend title and caption (the data is from CBS), and `theme_void()`.
+
+A few municipalities have far more than the rest. Look at `summary(farms_map$farms_per_km2)` before you choose your breaks, so that the differences between ordinary municipalities show up. Where are the farms and mills, and why might some small municipalities come out on top?
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+Bins that get wider as the numbers grow.
+:::
+
+#### Exercise 11: Find the bugs
+
+This code should draw the total number of national monuments in each Dutch municipality, with a binned colour scale. It has **three** bugs. Run it, read the error, fix one bug, and run it again.
+
+```{r}
+#| eval: false
+
+monuments_total <- monuments |>
+  filter(str_detect(region_code, 'GM'), type_of_monument == 'Listed monuments total')
+
+monuments_total |>
+  left_join(municipalities, by = c('region' = 'statnaam')) |>
+  ggplot() +
+  geom_sf(aes(fill = monuments), colour = 'white', linewidth = 0.1) +
+  scale_colour_viridis_b(breaks = c(50, 100, 250, 500, 1000, 2500), direction = -1) +
+  theme_void()
+```
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+Fix one bug at a time, and read the error message each time.
+:::
+
+## Option 2: in the browser
+
+The same exercises, which run in your browser and check your answers. Because there's more than one right way to write each answer, they're checked by looking at your **result** (the table you make, or what your map draws), not by comparing your code to a model answer. The data takes a few seconds to load the first time.
 
 ```{=html}
 <iframe class="exercise-frame" src="https://yann-ryan.github.io/cultural-analytics-exercises/digital-mapping-2.html" width="100%" height="800" style="border: 1px solid #ddd; border-radius: 6px;" loading="lazy"></iframe>
+```
+
+## Option 3: an open problem
+
+For students who'd like to work something out entirely on their own. You get a question and the data, and that's all: no starter code and no hints. Deciding how to answer the question is the problem. Pick one.
+
+For either one, make a knitted .Rmd with one or more finished maps, and a paragraph saying what they show, and what choices you made along the way (and why). It's good practice for Report 2.
+
+### Problem A: what's typical where?
+
+Every Dutch municipality has its own mix of national monuments: houses, farms and mills, churches, castles, fortifications, and more. Half of all the national monuments in the country are houses, so houses are the most common type almost everywhere, which doesn't tell us much.
+
+**What kind of monument is typical of each part of the Netherlands: more common there than in the country as a whole?**
+
+The data: the number of national monuments of each type in each municipality in 2024, from CBS, and a map of the municipalities in 2025.
+
+```{r}
+#| eval: false
+
+base <- "https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/"
+download.file(paste0(base, "nl_monuments_2024.csv"), "nl_monuments_2024.csv")
+download.file(paste0(base, "nl_municipalities_2025.geojson"), "nl_municipalities_2025.geojson")
+```
+
+### Problem B: has the World Heritage List become more global?
+
+The first twelve World Heritage sites were listed in 1978. Since 1994, UNESCO has tried to make the list more representative of the whole world.
+
+**Has the geography of the World Heritage List changed since 1978? Where have the new sites been listed?**
+
+The data: the World Heritage List (the column `date_inscribed` is the year each site was added), and the Natural Earth world map, from `ne_countries()`.
+
+```{r}
+#| eval: false
+
+base <- "https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/"
+download.file(paste0(base, "whc_sites.csv"), "whc_sites.csv")
 ```
