@@ -52,7 +52,9 @@ $code-block-font-size: 0.8em;
 .reveal .muted { color: #999; }
 
 /* the recipe: boxes joined by arrows */
-.reveal .flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; font-size: 0.6em; margin: 0.6em 0; flex-wrap: wrap; }
-.reveal .flow .box { border: 2px solid #2780e3; border-radius: 8px; padding: 0.4em 0.6em; background: #f0f6fd; text-align: center; min-width: 5em; }
+.reveal .flow { font-size: 0.6em; margin: 0.5em 0; }
+/* pandoc wraps the boxes in a <p>: make that the flex container */
+.reveal .flow p { display: flex; align-items: center; justify-content: center; gap: 0.5em; margin: 0; }
+.reveal .flow .box { display: inline-block; border: 2px solid #2780e3; border-radius: 8px; padding: 0.4em 0.7em; background: #f0f6fd; text-align: center; width: 9em; line-height: 1.3; }
 .reveal .flow .box.keybox { border-color: #f0ad4e; background: #fdf6ec; }
 .reveal .flow .arrow { font-size: 1.6em; color: #888; }

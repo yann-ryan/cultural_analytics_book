@@ -6,7 +6,7 @@ webr:
   cell-options:
     editor-font-scale: 0.8
     fig-width: 11
-    fig-height: 4.2
+    fig-height: 4.5
 ---
 
 
@@ -32,14 +32,15 @@ worldmap <- ne_countries(scale = 'medium', returnclass = 'sf') |>
 
 1.  The big idea: **summarise**, find the **key**, **join**
 2.  When the key doesn't fit
-3.  Choices on the map: bins and normalising
-4.  Practice: World Heritage
-5.  Map files: the same idea, other shapes
-6.  Practice: the Netherlands
-7.  Your data, on a map
+3.  The recipe in R
+4.  Choices on the map: bins and normalising
+5.  Practice: World Heritage
+6.  Map files: the same idea, other shapes
+7.  Practice: the Netherlands
+8.  Your data, on a map
 
 ::: notes
-The one thing to get across today: a choropleth is a join. Your data, summarised to one row per place, is joined to a map, which also has one row per place, using a column that identifies the places in the same way in both: the key. Everything else (separate_rows, replace_na, st_read, iso_a2_eh) is detail serving that idea, and it's in the chapters and exercises. The deck uses tables and pictures; there's one live cell (the whole recipe in R). Rough timing for two hours: big idea 20 min, when the key doesn't fit 15, choices 15, practice 1-3 15, map files 15, practice 7-11 20, your data 10-15. Open the deck a few minutes before class: the setup downloads the World Heritage data and the world map.
+The one thing to get across today: a choropleth is a join. Your data, summarised to one row per place, is joined to a map, which also has one row per place, using a column that identifies the places in the same way in both: the key. Everything else (separate_rows, replace_na, st_read, iso_a2_eh) is detail serving that idea, and it's in the chapters and exercises. The big idea is told with tables and pictures first; then the same steps in R, one slide each. Rough timing for two hours: big idea 15 min, when the key doesn't fit 10, the recipe in R 15, choices 15, practice 1-3 15, map files 15, practice 7-11 20, your data 10-15. Open the deck a few minutes before class: the setup downloads the World Heritage data and the world map.
 :::
 
 # The big idea {.section-break}
@@ -306,73 +307,168 @@ Look for the same key on more than one row
 In R: filter(is.na(sites)) for the first; group_by(key) |> filter(n() > 1) for the second; filter(type != 'Dependency') to fix this one; replace_na(sites, 0) where 0 really is the answer. Taiwan's 0 is a different kind of 0 from Malta's: a good report says so. This is half of the 'Data and method' criterion in Report 2: joins checked, missing values reported.
 :::
 
-## The recipe in R {.try-it}
+# The recipe in R {.section-break}
+
+## Sites that cross borders
 
 ```{webr-r}
-site_counts <- whc_sites |>                                     # your data
-  separate_rows(iso_codes, sep = ', ') |>                       # split cross-border sites
-  count(iso_codes, name = 'sites')                              # SUMMARISE: one row per place
+whc_sites |>
+  filter(transboundary == TRUE) |>
+  select(name, iso_codes)
+```
 
-whc_map <- worldmap |>                                          # the map, on the left
-  filter(type != 'Dependency') |>
-  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes')) |>  # JOIN on the KEY
-  mutate(sites = replace_na(sites, 0))
+`separate_rows()` splits a column with several values into several rows
 
-ggplot() +
-  geom_sf(data = whc_map, aes(fill = sites)) +                  # DRAW
-  coord_sf(crs = '+proj=eqearth')
+```{webr-r}
+whc_sites |>
+  filter(transboundary == TRUE) |>
+  select(name, iso_codes) |>
+  separate_rows(iso_codes, sep = ', ')
+```
+
+::: notes
+51 sites cross borders. The record is the Beech Forests of the Carpathians, in 18 countries; the Struve Geodetic Arc is in 10. After separate_rows() a cross-border site counts once for each country: a choice, which you'd say in a caption.
+:::
+
+## Summarise: count per country {.try-it}
+
+```{webr-r}
+site_counts <- whc_sites |>
+  separate_rows(iso_codes, sep = ', ') |>
+  count(iso_codes, name = 'sites')
+
+site_counts |>
+  arrange(desc(sites))
 ```
 
 ::: predict
-**Try:** map only the sites **in danger**. Which one line do you add, and where?
+**Try:** count only the sites that are **in danger**. Where do you add the line?
 :::
 
 ::: notes
-filter(danger == TRUE) right after whc_sites |> (it changes the summary, not the join or the map). This is the only live code in the deck: each line maps to a box in the recipe. Syria (6), Libya, Yemen, DR Congo, Palestine and Ukraine (4 each) stand out.
+Add filter(danger == TRUE) before count() (before or after separate_rows(), it doesn't matter). Top overall: Italy 62, China 61, France 56, Germany 55, Spain 50, India 45. 1,273 sites become 1,379 rows after separate_rows(), and 174 country codes. In danger: Syria 6; Libya, Yemen, DR Congo, Palestine and Ukraine 4 each.
+:::
+
+## The key
+
+```{webr-r}
+worldmap |>
+  filter(name %in% c('Netherlands', 'France', 'Norway')) |>
+  select(name, iso_a2, iso_a2_eh)
+```
+
+::: small
+The map's key is `iso_a2_eh`; the data's is `iso_codes`. `-99` means **missing**
+:::
+
+::: notes
+This is the France and Norway problem from the broken-join map: iso_a2 is -99 for both, iso_a2_eh fixes it.
+:::
+
+## Join: map on the left {.try-it}
+
+```{webr-r}
+whc_map <- worldmap |>
+  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes'))
+
+whc_map |>
+  filter(is.na(sites)) |>
+  select(name, type)
+```
+
+::: predict
+**Predict:** join on `iso_a2` instead of `iso_a2_eh`. What happens to France?
+:::
+
+::: notes
+by = c('map column' = 'data column'). With iso_a2_eh, 66 places are NA: mostly countries with no sites, dependencies like Jersey and Aruba, Taiwan, and Greenland. With iso_a2, 70: France and Norway go grey, losing 64 sites, with no error.
+:::
+
+## Check for duplicates
+
+```{webr-r}
+whc_map |>
+  group_by(iso_a2_eh) |>
+  filter(n() > 1) |>
+  select(name, iso_a2_eh, type, sites)
+```
+
+::: {style="font-size: 0.85em;"}
+Fix: remove the dependencies, and make `NA` zero
+:::
+
+```{webr-r}
+whc_map <- worldmap |>
+  filter(type != 'Dependency') |>
+  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes')) |>
+  mutate(sites = replace_na(sites, 0))
+```
+
+::: notes
+Two checks after every join: what didn't match (is.na), and what matched too much (n() > 1). Ashmore and Cartier Islands and the Indian Ocean Territories each get Australia's 21 sites. replace_na(sites, 0) is right here, because 'not on the list' does mean zero; wrong for missing data.
 :::
 
 # Choices on the map {.section-break}
 
 The join is done. Now: what does the map say?
 
-## How many sites does Brazil have?
+## A continuous scale
 
-![](../images/week6-tue/world-continuous.png){height="480px" fig-alt="A world map of the number of World Heritage sites per country on a continuous colour scale from yellow to dark purple. Most countries are yellow or green; Italy, China, France, Germany and Spain are dark."}
-
-::: notes
-Brazil has 26. With a continuous scale nobody can read that off better than 'about a third of the way'. Readers compare colours badly: a few groups (bins) are easier to read.
-:::
-
-## Bins: a few groups
-
-![](../images/week6-tue/world-binned.png){height="480px" fig-alt="The same world map with a binned colour scale with breaks at 1, 5, 10, 20 and 40 sites. Many more differences between countries are visible."}
-
-::: notes
-scale_fill_viridis_b(breaks = c(1, 5, 10, 20, 40), direction = -1). Now Brazil is clearly in the 20-40 group. Bins that get wider as the numbers grow suit skewed data like this.
-:::
-
-## The same data, other breaks {.try-it}
-
-![](../images/week6-tue/world-binned-10.png){height="480px" fig-alt="The same world map with breaks at 10, 20, 30, 40 and 50 sites. Most of Africa, Central Asia and South America are now in the same lowest group as countries with no sites."}
+```{webr-r}
+ggplot() +
+  geom_sf(data = whc_map, aes(fill = sites), colour = 'white', linewidth = 0.1) +
+  coord_sf(crs = '+proj=eqearth') +
+  scale_fill_viridis_c() +
+  theme_void()
+```
 
 ::: predict
-Breaks at 10, 20, 30, 40, 50. **What story does this map tell?** Is it true?
+**Predict:** how many sites does Brazil have? Can you tell from the colour?
 :::
 
 ::: notes
-Most of Africa, Central Asia and South America are now in the same group as countries with none: the map says 'only a handful of countries have heritage'. Choosing breaks is choosing the story. Look at the distribution first (summary(), a histogram), and say what you chose.
+Brazil has 26. With a continuous scale nobody can read that off to better than 'about a third of the way'. Hence bins.
 :::
 
-## Normalising: per million people
+## A binned scale {.try-it}
 
-![](../images/week6-tue/world-per-million.png){height="440px" fig-alt="A world map of World Heritage sites per million people. Europe is darkest, along with a few countries with small populations such as Mongolia; China and India are in the lowest group. Countries with under one million people are grey."}
+```{webr-r}
+ggplot() +
+  geom_sf(data = whc_map, aes(fill = sites), colour = 'white', linewidth = 0.1) +
+  coord_sf(crs = '+proj=eqearth') +
+  scale_fill_viridis_b(breaks = c(1, 5, 10, 20, 40), direction = -1) +
+  labs(fill = 'Sites') +
+  theme_void()
+```
+
+::: predict
+**Try:** change the breaks to `c(10, 20, 30, 40, 50)`. Same data: what story does it tell now?
+:::
+
+::: notes
+With bins starting at 10, most of Africa, Central Asia and South America fall in the same lowest bin as countries with none: the map now says 'only a handful of countries have heritage'. Choosing breaks is choosing the story; look at the distribution (summary(), a histogram) first, and say what you chose. direction = -1: more is darker, as readers expect.
+:::
+
+## Normalising: per million people {.try-it}
+
+```{webr-r}
+whc_map <- whc_map |>
+  mutate(per_million = sites / pop_est * 1000000,
+         per_million = if_else(pop_est >= 1000000, per_million, NA))
+
+ggplot() +
+  geom_sf(data = whc_map, aes(fill = per_million), colour = 'white', linewidth = 0.1) +
+  coord_sf(crs = '+proj=eqearth') +
+  scale_fill_viridis_b(breaks = c(0.1, 0.25, 0.5, 1, 2), direction = -1, na.value = 'grey80') +
+  theme_void()
+```
 
 ::: predict
 **Which map is right**: sites, or sites per million? What else could you divide by?
 :::
 
 ::: notes
-Under one million people in grey (the Vatican has 2 sites and about 800 people). Europe stands out more, and so does Mongolia; China and India drop to the bottom. Neither is 'right': per person, per km², or share of the world's sites are different questions. And the list doesn't measure heritage: it records nominations by governments accepted by a committee, and the criteria long favoured European kinds of heritage (UNESCO's 1994 Global Strategy). Who made this data, and why?
+The Vatican has 2 sites and about 800 people, which would stretch the scale, so under 1 million is NA, drawn grey with na.value. Europe stands out even more, and so do small-population countries such as Mongolia; China and India fall to the bottom. Neither map is 'right': per person, per km², or as a share of the world's sites are different questions. And the list doesn't measure heritage: it records nominations made by governments and accepted by a committee, and the criteria long favoured European kinds of heritage (UNESCO's 1994 Global Strategy). Who made this data, and for what?
 :::
 
 # Practice {.section-break}

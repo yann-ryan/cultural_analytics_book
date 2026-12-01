@@ -23,23 +23,13 @@ p <- ggplot(benelux) + geom_sf(aes(fill = sites), colour = 'white', linewidth = 
   scale_fill_viridis_c(direction = -1, begin = 0.3, end = 0.9, guide = 'none') + theme_void()
 ggsave(file.path(out, 'benelux.png'), p, width = 4, height = 4.4, dpi = 150, bg = 'white')
 
-# world maps
+# world map data (for the broken-join map)
 whc_map <- worldmap |> filter(type != 'Dependency') |>
   left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes')) |>
   mutate(sites = replace_na(sites, 0),
          per_million = if_else(pop_est >= 1000000, sites / pop_est * 1000000, NA))
 base <- list(coord_sf(crs = '+proj=eqearth'), theme_void(base_size = 16), theme(legend.position = 'right'))
 save_map <- function(p, f, width = 11, height = 5) ggsave(file.path(out, f), p, width = width, height = height, dpi = 150, bg = "white")
-
-save_map(ggplot(whc_map) + geom_sf(aes(fill = sites), colour = 'white', linewidth = 0.1) +
-  scale_fill_viridis_c(direction = -1) + labs(fill = 'Sites') + base, 'world-continuous.png')
-save_map(ggplot(whc_map) + geom_sf(aes(fill = sites), colour = 'white', linewidth = 0.1) +
-  scale_fill_viridis_b(breaks = c(1, 5, 10, 20, 40), direction = -1) + labs(fill = 'Sites') + base, 'world-binned.png')
-save_map(ggplot(whc_map) + geom_sf(aes(fill = sites), colour = 'white', linewidth = 0.1) +
-  scale_fill_viridis_b(breaks = c(10, 20, 30, 40, 50), direction = -1) + labs(fill = 'Sites') + base, 'world-binned-10.png')
-save_map(ggplot(whc_map) + geom_sf(aes(fill = per_million), colour = 'white', linewidth = 0.1) +
-  scale_fill_viridis_b(breaks = c(0.1, 0.25, 0.5, 1, 2), direction = -1, na.value = 'grey80') +
-  labs(fill = 'Sites per\nmillion people') + base, 'world-per-million.png')
 
 # a broken join: iso_a2 instead of iso_a2_eh, NA in red
 broken <- worldmap |> filter(type != 'Dependency') |> left_join(site_counts, by = c('iso_a2' = 'iso_codes'))

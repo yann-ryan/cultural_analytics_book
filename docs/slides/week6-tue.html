@@ -609,7 +609,7 @@
   };
 
   // Store cell data
-  globalThis.qwebrCellDetails = [{"code":"library(dplyr)\nlibrary(tidyr)\nlibrary(readr)\nlibrary(ggplot2)\nlibrary(sf)\nlibrary(rnaturalearth)\noptions(width = 80, pillar.print_min = 5, pillar.print_max = 5)\ntheme_set(theme_grey(base_size = 16))\n\ndownload.file(\"https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/whc_sites.csv\", \"whc_sites.csv\")\nwhc_sites <- read_csv(\"whc_sites.csv\", na = \"\", show_col_types = FALSE)\nworldmap <- ne_countries(scale = 'medium', returnclass = 'sf') |>\n  filter(continent != 'Antarctica')","id":1,"options":{"classes":"","results":"markup","output":"true","fig-width":"11","comment":"","dpi":72,"message":"true","editor-quick-suggestions":"false","warning":"true","editor-font-scale":"0.8","autorun":"true","fig-cap":"","out-width":"700px","label":"unnamed-chunk-1","editor-word-wrap":"true","editor-max-height":"","out-height":"","context":"setup","fig-height":"4.2","read-only":"false"}},{"code":"site_counts <- whc_sites |>                                     # your data\n  separate_rows(iso_codes, sep = ', ') |>                       # split cross-border sites\n  count(iso_codes, name = 'sites')                              # SUMMARISE: one row per place\n\nwhc_map <- worldmap |>                                          # the map, on the left\n  filter(type != 'Dependency') |>\n  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes')) |>  # JOIN on the KEY\n  mutate(sites = replace_na(sites, 0))\n\nggplot() +\n  geom_sf(data = whc_map, aes(fill = sites)) +                  # DRAW\n  coord_sf(crs = '+proj=eqearth')","id":2,"options":{"classes":"","results":"markup","output":"true","fig-width":"11","comment":"","dpi":72,"message":"true","editor-quick-suggestions":"false","warning":"true","editor-font-scale":"0.8","autorun":"false","fig-cap":"","out-width":"700px","label":"unnamed-chunk-2","editor-word-wrap":"true","editor-max-height":"","out-height":"","context":"interactive","fig-height":"4.2","read-only":"false"}}];
+  globalThis.qwebrCellDetails = [{"code":"library(dplyr)\nlibrary(tidyr)\nlibrary(readr)\nlibrary(ggplot2)\nlibrary(sf)\nlibrary(rnaturalearth)\noptions(width = 80, pillar.print_min = 5, pillar.print_max = 5)\ntheme_set(theme_grey(base_size = 16))\n\ndownload.file(\"https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/whc_sites.csv\", \"whc_sites.csv\")\nwhc_sites <- read_csv(\"whc_sites.csv\", na = \"\", show_col_types = FALSE)\nworldmap <- ne_countries(scale = 'medium', returnclass = 'sf') |>\n  filter(continent != 'Antarctica')","id":1,"options":{"fig-cap":"","label":"unnamed-chunk-1","dpi":72,"context":"setup","out-width":"700px","fig-width":"11","comment":"","editor-max-height":"","editor-word-wrap":"true","editor-font-scale":"0.8","results":"markup","autorun":"true","read-only":"false","output":"true","out-height":"","editor-quick-suggestions":"false","message":"true","classes":"","warning":"true","fig-height":"4.5"}},{"code":"whc_sites |>\n  filter(transboundary == TRUE) |>\n  select(name, iso_codes)","id":2,"options":{"fig-cap":"","label":"unnamed-chunk-2","dpi":72,"context":"interactive","out-width":"700px","fig-width":"11","comment":"","editor-max-height":"","editor-word-wrap":"true","editor-font-scale":"0.8","results":"markup","autorun":"false","read-only":"false","output":"true","out-height":"","editor-quick-suggestions":"false","message":"true","classes":"","warning":"true","fig-height":"4.5"}},{"code":"whc_sites |>\n  filter(transboundary == TRUE) |>\n  select(name, iso_codes) |>\n  separate_rows(iso_codes, sep = ', ')","id":3,"options":{"fig-cap":"","label":"unnamed-chunk-3","dpi":72,"context":"interactive","out-width":"700px","fig-width":"11","comment":"","editor-max-height":"","editor-word-wrap":"true","editor-font-scale":"0.8","results":"markup","autorun":"false","read-only":"false","output":"true","out-height":"","editor-quick-suggestions":"false","message":"true","classes":"","warning":"true","fig-height":"4.5"}},{"code":"site_counts <- whc_sites |>\n  separate_rows(iso_codes, sep = ', ') |>\n  count(iso_codes, name = 'sites')\n\nsite_counts |>\n  arrange(desc(sites))","id":4,"options":{"fig-cap":"","label":"unnamed-chunk-4","dpi":72,"context":"interactive","out-width":"700px","fig-width":"11","comment":"","editor-max-height":"","editor-word-wrap":"true","editor-font-scale":"0.8","results":"markup","autorun":"false","read-only":"false","output":"true","out-height":"","editor-quick-suggestions":"false","message":"true","classes":"","warning":"true","fig-height":"4.5"}},{"code":"worldmap |>\n  filter(name %in% c('Netherlands', 'France', 'Norway')) |>\n  select(name, iso_a2, iso_a2_eh)","id":5,"options":{"fig-cap":"","label":"unnamed-chunk-5","dpi":72,"context":"interactive","out-width":"700px","fig-width":"11","comment":"","editor-max-height":"","editor-word-wrap":"true","editor-font-scale":"0.8","results":"markup","autorun":"false","read-only":"false","output":"true","out-height":"","editor-quick-suggestions":"false","message":"true","classes":"","warning":"true","fig-height":"4.5"}},{"code":"whc_map <- worldmap |>\n  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes'))\n\nwhc_map |>\n  filter(is.na(sites)) |>\n  select(name, type)","id":6,"options":{"fig-cap":"","label":"unnamed-chunk-6","dpi":72,"context":"interactive","out-width":"700px","fig-width":"11","comment":"","editor-max-height":"","editor-word-wrap":"true","editor-font-scale":"0.8","results":"markup","autorun":"false","read-only":"false","output":"true","out-height":"","editor-quick-suggestions":"false","message":"true","classes":"","warning":"true","fig-height":"4.5"}},{"code":"whc_map |>\n  group_by(iso_a2_eh) |>\n  filter(n() > 1) |>\n  select(name, iso_a2_eh, type, sites)","id":7,"options":{"fig-cap":"","label":"unnamed-chunk-7","dpi":72,"context":"interactive","out-width":"700px","fig-width":"11","comment":"","editor-max-height":"","editor-word-wrap":"true","editor-font-scale":"0.8","results":"markup","autorun":"false","read-only":"false","output":"true","out-height":"","editor-quick-suggestions":"false","message":"true","classes":"","warning":"true","fig-height":"4.5"}},{"code":"whc_map <- worldmap |>\n  filter(type != 'Dependency') |>\n  left_join(site_counts, by = c('iso_a2_eh' = 'iso_codes')) |>\n  mutate(sites = replace_na(sites, 0))","id":8,"options":{"fig-cap":"","label":"unnamed-chunk-8","dpi":72,"context":"interactive","out-width":"700px","fig-width":"11","comment":"","editor-max-height":"","editor-word-wrap":"true","editor-font-scale":"0.8","results":"markup","autorun":"false","read-only":"false","output":"true","out-height":"","editor-quick-suggestions":"false","message":"true","classes":"","warning":"true","fig-height":"4.5"}},{"code":"ggplot() +\n  geom_sf(data = whc_map, aes(fill = sites), colour = 'white', linewidth = 0.1) +\n  coord_sf(crs = '+proj=eqearth') +\n  scale_fill_viridis_c() +\n  theme_void()","id":9,"options":{"fig-cap":"","label":"unnamed-chunk-9","dpi":72,"context":"interactive","out-width":"700px","fig-width":"11","comment":"","editor-max-height":"","editor-word-wrap":"true","editor-font-scale":"0.8","results":"markup","autorun":"false","read-only":"false","output":"true","out-height":"","editor-quick-suggestions":"false","message":"true","classes":"","warning":"true","fig-height":"4.5"}},{"code":"ggplot() +\n  geom_sf(data = whc_map, aes(fill = sites), colour = 'white', linewidth = 0.1) +\n  coord_sf(crs = '+proj=eqearth') +\n  scale_fill_viridis_b(breaks = c(1, 5, 10, 20, 40), direction = -1) +\n  labs(fill = 'Sites') +\n  theme_void()","id":10,"options":{"fig-cap":"","label":"unnamed-chunk-10","dpi":72,"context":"interactive","out-width":"700px","fig-width":"11","comment":"","editor-max-height":"","editor-word-wrap":"true","editor-font-scale":"0.8","results":"markup","autorun":"false","read-only":"false","output":"true","out-height":"","editor-quick-suggestions":"false","message":"true","classes":"","warning":"true","fig-height":"4.5"}},{"code":"whc_map <- whc_map |>\n  mutate(per_million = sites / pop_est * 1000000,\n         per_million = if_else(pop_est >= 1000000, per_million, NA))\n\nggplot() +\n  geom_sf(data = whc_map, aes(fill = per_million), colour = 'white', linewidth = 0.1) +\n  coord_sf(crs = '+proj=eqearth') +\n  scale_fill_viridis_b(breaks = c(0.1, 0.25, 0.5, 1, 2), direction = -1, na.value = 'grey80') +\n  theme_void()","id":11,"options":{"fig-cap":"","label":"unnamed-chunk-11","dpi":72,"context":"interactive","out-width":"700px","fig-width":"11","comment":"","editor-max-height":"","editor-word-wrap":"true","editor-font-scale":"0.8","results":"markup","autorun":"false","read-only":"false","output":"true","out-height":"","editor-quick-suggestions":"false","message":"true","classes":"","warning":"true","fig-height":"4.5"}}];
 
   </script>
   <script type="module">
@@ -2110,6 +2110,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <ol type="1">
 <li>The big idea: <strong>summarise</strong>, find the <strong>key</strong>, <strong>join</strong></li>
 <li>When the key doesn’t fit</li>
+<li>The recipe in R</li>
 <li>Choices on the map: bins and normalising</li>
 <li>Practice: World Heritage</li>
 <li>Map files: the same idea, other shapes</li>
@@ -2117,7 +2118,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <li>Your data, on a map</li>
 </ol>
 <aside class="notes">
-<p>The one thing to get across today: a choropleth is a join. Your data, summarised to one row per place, is joined to a map, which also has one row per place, using a column that identifies the places in the same way in both: the key. Everything else (separate_rows, replace_na, st_read, iso_a2_eh) is detail serving that idea, and it’s in the chapters and exercises. The deck uses tables and pictures; there’s one live cell (the whole recipe in R). Rough timing for two hours: big idea 20 min, when the key doesn’t fit 15, choices 15, practice 1-3 15, map files 15, practice 7-11 20, your data 10-15. Open the deck a few minutes before class: the setup downloads the World Heritage data and the world map.</p>
+<p>The one thing to get across today: a choropleth is a join. Your data, summarised to one row per place, is joined to a map, which also has one row per place, using a column that identifies the places in the same way in both: the key. Everything else (separate_rows, replace_na, st_read, iso_a2_eh) is detail serving that idea, and it’s in the chapters and exercises. The big idea is told with tables and pictures first; then the same steps in R, one slide each. Rough timing for two hours: big idea 15 min, when the key doesn’t fit 10, the recipe in R 15, choices 15, practice 1-3 15, map files 15, practice 7-11 20, your data 10-15. Open the deck a few minutes before class: the setup downloads the World Heritage data and the world map.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2636,16 +2637,107 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section></section>
+<section>
+<section id="the-recipe-in-r" class="title-slide slide level1 section-break center">
+<h1>The recipe in R</h1>
+
 </section>
-<section id="the-recipe-in-r" class="slide level2 try-it">
-<h2>The recipe in R</h2>
+<section id="sites-that-cross-borders" class="slide level2">
+<h2>Sites that cross borders</h2>
 <div id="qwebr-insertion-location-2"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<p><code>separate_rows()</code> splits a column with several values into several rows</p>
+<div id="qwebr-insertion-location-3"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<aside class="notes">
+<p>51 sites cross borders. The record is the Beech Forests of the Carpathians, in 18 countries; the Struve Geodetic Arc is in 10. After separate_rows() a cross-border site counts once for each country: a choice, which you’d say in a caption.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="summarise-count-per-country" class="slide level2 try-it">
+<h2>Summarise: count per country</h2>
+<div id="qwebr-insertion-location-4"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <div class="predict">
-<p><strong>Try:</strong> map only the sites <strong>in danger</strong>. Which one line do you add, and where?</p>
+<p><strong>Try:</strong> count only the sites that are <strong>in danger</strong>. Where do you add the line?</p>
 </div>
 <aside class="notes">
-<p>filter(danger == TRUE) right after whc_sites |&gt; (it changes the summary, not the join or the map). This is the only live code in the deck: each line maps to a box in the recipe. Syria (6), Libya, Yemen, DR Congo, Palestine and Ukraine (4 each) stand out.</p>
+<p>Add filter(danger == TRUE) before count() (before or after separate_rows(), it doesn’t matter). Top overall: Italy 62, China 61, France 56, Germany 55, Spain 50, India 45. 1,273 sites become 1,379 rows after separate_rows(), and 174 country codes. In danger: Syria 6; Libya, Yemen, DR Congo, Palestine and Ukraine 4 each.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-key" class="slide level2">
+<h2>The key</h2>
+<div id="qwebr-insertion-location-5"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div class="small">
+<p>The map’s key is <code>iso_a2_eh</code>; the data’s is <code>iso_codes</code>. <code>-99</code> means <strong>missing</strong></p>
+</div>
+<aside class="notes">
+<p>This is the France and Norway problem from the broken-join map: iso_a2 is -99 for both, iso_a2_eh fixes it.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="join-map-on-the-left" class="slide level2 try-it">
+<h2>Join: map on the left</h2>
+<div id="qwebr-insertion-location-6"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div class="predict">
+<p><strong>Predict:</strong> join on <code>iso_a2</code> instead of <code>iso_a2_eh</code>. What happens to France?</p>
+</div>
+<aside class="notes">
+<p>by = c(‘map column’ = ‘data column’). With iso_a2_eh, 66 places are NA: mostly countries with no sites, dependencies like Jersey and Aruba, Taiwan, and Greenland. With iso_a2, 70: France and Norway go grey, losing 64 sites, with no error.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="check-for-duplicates" class="slide level2">
+<h2>Check for duplicates</h2>
+<div id="qwebr-insertion-location-7"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div style="font-size: 0.85em;">
+<p>Fix: remove the dependencies, and make <code>NA</code> zero</p>
+</div>
+<div id="qwebr-insertion-location-8"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<aside class="notes">
+<p>Two checks after every join: what didn’t match (is.na), and what matched too much (n() &gt; 1). Ashmore and Cartier Islands and the Indian Ocean Territories each get Australia’s 21 sites. replace_na(sites, 0) is right here, because ‘not on the list’ does mean zero; wrong for missing data.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2663,48 +2755,15 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <h1>Choices on the map</h1>
 <p>The join is done. Now: what does the map say?</p>
 </section>
-<section id="how-many-sites-does-brazil-have" class="slide level2">
-<h2>How many sites does Brazil have?</h2>
-<p><img data-src="../images/week6-tue/world-continuous.png" alt="A world map of the number of World Heritage sites per country on a continuous colour scale from yellow to dark purple. Most countries are yellow or green; Italy, China, France, Germany and Spain are dark." height="480"></p>
-<aside class="notes">
-<p>Brazil has 26. With a continuous scale nobody can read that off better than ‘about a third of the way’. Readers compare colours badly: a few groups (bins) are easier to read.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="bins-a-few-groups" class="slide level2">
-<h2>Bins: a few groups</h2>
-<p><img data-src="../images/week6-tue/world-binned.png" alt="The same world map with a binned colour scale with breaks at 1, 5, 10, 20 and 40 sites. Many more differences between countries are visible." height="480"></p>
-<aside class="notes">
-<p>scale_fill_viridis_b(breaks = c(1, 5, 10, 20, 40), direction = -1). Now Brazil is clearly in the 20-40 group. Bins that get wider as the numbers grow suit skewed data like this.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="the-same-data-other-breaks" class="slide level2 try-it">
-<h2>The same data, other breaks</h2>
-<p><img data-src="../images/week6-tue/world-binned-10.png" alt="The same world map with breaks at 10, 20, 30, 40 and 50 sites. Most of Africa, Central Asia and South America are now in the same lowest group as countries with no sites." height="480"></p>
+<section id="a-continuous-scale" class="slide level2">
+<h2>A continuous scale</h2>
+<div id="qwebr-insertion-location-9"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <div class="predict">
-<p>Breaks at 10, 20, 30, 40, 50. <strong>What story does this map tell?</strong> Is it true?</p>
+<p><strong>Predict:</strong> how many sites does Brazil have? Can you tell from the colour?</p>
 </div>
 <aside class="notes">
-<p>Most of Africa, Central Asia and South America are now in the same group as countries with none: the map says ‘only a handful of countries have heritage’. Choosing breaks is choosing the story. Look at the distribution first (summary(), a histogram), and say what you chose.</p>
+<p>Brazil has 26. With a continuous scale nobody can read that off to better than ‘about a third of the way’. Hence bins.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2717,14 +2776,36 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
           display:block!important;
       }</style></aside>
 </section>
-<section id="normalising-per-million-people" class="slide level2">
+<section id="a-binned-scale" class="slide level2 try-it">
+<h2>A binned scale</h2>
+<div id="qwebr-insertion-location-10"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div class="predict">
+<p><strong>Try:</strong> change the breaks to <code>c(10, 20, 30, 40, 50)</code>. Same data: what story does it tell now?</p>
+</div>
+<aside class="notes">
+<p>With bins starting at 10, most of Africa, Central Asia and South America fall in the same lowest bin as countries with none: the map now says ‘only a handful of countries have heritage’. Choosing breaks is choosing the story; look at the distribution (summary(), a histogram) first, and say what you chose. direction = -1: more is darker, as readers expect.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="normalising-per-million-people" class="slide level2 try-it">
 <h2>Normalising: per million people</h2>
-<p><img data-src="../images/week6-tue/world-per-million.png" alt="A world map of World Heritage sites per million people. Europe is darkest, along with a few countries with small populations such as Mongolia; China and India are in the lowest group. Countries with under one million people are grey." height="440"></p>
+<div id="qwebr-insertion-location-11"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <div class="predict">
 <p><strong>Which map is right</strong>: sites, or sites per million? What else could you divide by?</p>
 </div>
 <aside class="notes">
-<p>Under one million people in grey (the Vatican has 2 sites and about 800 people). Europe stands out more, and so does Mongolia; China and India drop to the bottom. Neither is ‘right’: per person, per km², or share of the world’s sites are different questions. And the list doesn’t measure heritage: it records nominations by governments accepted by a committee, and the criteria long favoured European kinds of heritage (UNESCO’s 1994 Global Strategy). Who made this data, and why?</p>
+<p>The Vatican has 2 sites and about 800 people, which would stretch the scale, so under 1 million is NA, drawn grey with na.value. Europe stands out even more, and so do small-population countries such as Mongolia; China and India fall to the bottom. Neither map is ‘right’: per person, per km², or as a share of the world’s sites are different questions. And the list doesn’t measure heritage: it records nominations made by governments and accepted by a committee, and the criteria long favoured European kinds of heritage (UNESCO’s 1994 Global Strategy). Who made this data, and for what?</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
