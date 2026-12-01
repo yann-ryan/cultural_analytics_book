@@ -51,3 +51,14 @@ p <- ggplot(mm) + geom_sf(aes(fill = monuments), colour = 'white', linewidth = 0
   scale_fill_viridis_b(breaks = c(50, 100, 250, 500, 1000, 2500), direction = -1) +
   labs(fill = 'Monuments') + theme_void(base_size = 14)
 ggsave(file.path(out, 'nl-municipalities.png'), p, width = 6, height = 6, dpi = 150, bg = 'white')
+
+# the opening choropleth: World Heritage sites per country, binned
+p <- ggplot(whc_map) + geom_sf(aes(fill = sites), colour = 'white', linewidth = 0.1) +
+  scale_fill_viridis_b(breaks = c(1, 5, 10, 20, 40), direction = -1) +
+  coord_sf(crs = '+proj=eqearth') +
+  labs(title = 'Where are the World Heritage sites?',
+       subtitle = 'Number of UNESCO World Heritage sites in each country, 2026',
+       fill = 'Sites',
+       caption = 'Sites which cross borders are counted for each country. Data: UNESCO (CC BY-SA 4.0), Natural Earth') +
+  theme_void(base_size = 16)
+ggsave(file.path(out, 'choropleth-whc.png'), p, width = 11, height = 6, dpi = 150, bg = 'white')

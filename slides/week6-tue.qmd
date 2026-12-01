@@ -10,7 +10,7 @@ webr:
 ---
 
 
-## Today
+## A choropleth map
 
 ```{webr-r}
 #| context: setup
@@ -30,22 +30,15 @@ worldmap <- ne_countries(scale = 'medium', returnclass = 'sf') |>
   filter(continent != 'Antarctica')
 ```
 
-1.  The big idea: **summarise**, find the **key**, **join**
-2.  When the key doesn't fit
-3.  The recipe in R
-4.  Choices on the map: bins and normalising
-5.  Practice: World Heritage
-6.  Map files: the same idea, other shapes
-7.  Practice: the Netherlands
-8.  Your data, on a map
+![](../images/week6-tue/choropleth-whc.png){height="520px" fig-alt="A world map titled 'Where are the World Heritage sites?', each country filled by its number of UNESCO World Heritage sites, in bins from 1 to over 40. Italy, Germany, France, Spain, China and India are darkest."}
 
-::: notes
-The one thing to get across today: a choropleth is a join. Your data, summarised to one row per place, is joined to a map, which also has one row per place, using a column that identifies the places in the same way in both: the key. Everything else (separate_rows, replace_na, st_read, iso_a2_eh) is detail serving that idea, and it's in the chapters and exercises. The big idea is told with tables and pictures first; then the same steps in R, one slide each. Rough timing for two hours: big idea 15 min, when the key doesn't fit 10, the recipe in R 15, choices 15, practice 1-3 15, map files 15, practice 7-11 20, your data 10-15. Open the deck a few minutes before class: the setup downloads the World Heritage data and the world map.
+::: small
+Each **region** is filled by a **value for that region**: here, the number of World Heritage sites in each country
 :::
 
-# The big idea {.section-break}
-
-A choropleth map is a **join**
+::: notes
+A reminder from Thursday: a choropleth colours each region by a number for that region (as in the election map, chapter 57). Today: how to make one from your own data, which never comes with the map. The one thing to get across today: a choropleth is a join. Your data, summarised to one row per place, is joined to a map, which also has one row per place, using a column that identifies the places in the same way in both: the key. Everything else (separate_rows, replace_na, st_read, iso_a2_eh) is detail serving that idea, and it's in the chapters and exercises. The big idea is told with tables and pictures first; then the same steps in R, one slide each. Rough timing for two hours: big idea 15 min, when the key doesn't fit 10, the recipe in R 15, choices 15, practice 1-3 15, map files 15, practice 7-11 20, your data 10-15. Open the deck a few minutes before class: the setup downloads the World Heritage data and the world map.
+:::
 
 ## Two tables
 
