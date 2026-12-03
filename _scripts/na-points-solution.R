@@ -65,33 +65,33 @@ letters_filtered |> count(place_id, sort = TRUE) |> left_join(places, by = 'plac
 
 # ---------------------------------------------------------------------------
 # Bonus: more sf
-# B1. Spatial join: which (modern) country is each place in?
-#     st_join() matches each point to the polygon it falls inside.
-worldmap_valid <- worldmap |> select(country = name) |> st_make_valid()
-place_countries <- st_join(place_points, worldmap_valid)
-# about 13,700 letters fall in no country: ports (Portsmouth, Lisbon, Plymouth, Harwich, Dover)
-# are on the coast, and on a simplified basemap the coast is in slightly the wrong place
-sum(place_countries$letters[is.na(place_countries$country)])
-place_countries |> st_drop_geometry() |> filter(is.na(country)) |>
-  count(place_name, wt = letters, sort = TRUE) |> head(8)
-# fix: match to any country within 10 km. But now places near a border match two countries,
-# so there are more rows than points: check, as with any join
-place_countries <- st_join(place_points, worldmap_valid, join = st_is_within_distance, dist = 10000)
-c(nrow(place_points), nrow(place_countries))
-sum(place_countries$letters[is.na(place_countries$country)])
-foreign_by_country <- place_countries |> st_drop_geometry() |>
+# B1. Spatial join: which state (in 1650) was each place in?
+#     With longitude/latitude, sf works on the sphere, where one 1650 shape is invalid
+#     ('Loop 0 is not valid: Edge 0 crosses edge 2'), so join in a projected CRS
+points_3035 <- st_transform(place_points, 3035)
+map_1650_3035 <- map_1650 |> select(state = NAME) |> st_transform(3035)
+place_states <- st_join(points_3035, map_1650_3035)
+nrow(place_states)                                              # 4826
+sum(place_states$letters[is.na(place_states$state)])            # 12971 letters in no state
+place_states |> st_drop_geometry() |> filter(is.na(state)) |>
+  count(place_name, wt = letters, sort = TRUE) |> head(8)       # Portsmouth, Lisbon, The Downs, Great Yarmouth...
+# fix: any state within 10 km. Places near a border now match two states: more rows than points
+place_states <- st_join(points_3035, map_1650_3035, join = st_is_within_distance, dist = 10000)
+nrow(place_states)                                              # 4904
+sum(place_states$letters[is.na(place_states$state)])            # 2040: The Downs, Berwick-upon-Tweed...
+
+# B2. Foreign letters by state, as a choropleth on the 1650 map
+foreign_by_state <- place_states |> st_drop_geometry() |>
   filter(series == 'Foreign') |>
-  count(country, wt = letters, name = 'letters', sort = TRUE)
-head(foreign_by_country, 8)   # Portugal, Germany, the Netherlands, Russia (Moscow), ...
-# ... and back onto the map as a choropleth (Tuesday's recipe, with country names as the key)
-foreign_map <- worldmap |> left_join(foreign_by_country, by = c('name' = 'country'))
-pb1 <- ggplot() +
+  count(state, wt = letters, name = 'letters', sort = TRUE)
+head(foreign_by_state, 8)   # Portugal, Holy Roman Empire, Dutch Republic, England and Ireland, Tsardom of Muscovy...
+foreign_map <- map_1650 |> left_join(foreign_by_state, by = c('NAME' = 'state'))
+ggplot() +
   geom_sf(data = foreign_map, aes(fill = letters), colour = 'white', linewidth = 0.1) +
   scale_fill_viridis_b(breaks = c(10, 100, 1000), direction = -1, na.value = 'grey92') +
   coord_sf(crs = 3035, default_crs = 4326, xlim = c(-12, 35), ylim = c(34, 64)) + theme_void()
-ggsave('images/week6-thu/bonus-foreign-choropleth.png', pb1, width = 7, height = 6, dpi = 120, bg = 'white')
 
-# B2. Distance: how far from Whitehall was each letter sent?
+# B3. Distance: how far from Whitehall was each letter sent?
 whitehall <- place_points |> filter(place_id == 'SP8208') |> slice(1)
 place_points <- place_points |>
   mutate(km_from_whitehall = as.numeric(st_distance(geometry, whitehall)) / 1000)
@@ -99,7 +99,7 @@ place_points |> st_drop_geometry() |> group_by(period) |>
   summarise(median_km = median(rep(km_from_whitehall, letters)),
             share_over_500km = sum(letters[km_from_whitehall > 500]) / sum(letters))
 
-# B3. Buffer: letters sent from within 30 km of Whitehall
+# B4. Buffer: letters sent from within 30 km of Whitehall
 london_area <- st_buffer(whitehall, dist = 30000)   # metres
 near <- st_filter(place_points, london_area)
 sum(near$letters) / sum(place_points$letters)

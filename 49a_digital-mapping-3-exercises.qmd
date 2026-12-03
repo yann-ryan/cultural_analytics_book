@@ -122,13 +122,14 @@ Write a short paragraph about what your map shows, and what it doesn't. Some que
 
 For anyone who'd like to go further, sf can do much more than draw maps. It can answer questions about **where things are in relation to each other**. You'll need to look these functions up in the [sf documentation](https://r-spatial.github.io/sf/reference/index.html), or with `?` in R Studio.
 
-**B1. A spatial join.** Every join so far has matched rows on a key column. A **spatial join** matches them on *location*: `st_join()` gives each point the columns of the polygon it falls inside. Use it to add the name of the (modern) country each place is in, from the Natural Earth world map. (If you get an error about invalid geometries, use `st_make_valid()` on the world map first.)
+**B1. A spatial join: which state was each place in?** Every join so far has matched rows on a key column. A **spatial join** matches them on *location*: `st_join()` gives each point the columns of the shape it falls inside. Use it to add the `NAME` of the state each place was in, from your 1650 basemap.
 
--   *What it should look like:* the same 4,826 points, with a new `country` column.
--   *Then check the join.* Around **13,700** letters are in no country at all. Which places are they? Why might Portsmouth, Lisbon and Plymouth fall outside every country? (Look at where the coastline of the basemap is.)
--   *Fix it* by matching each point to any country **within 10 km**: look at the `join` and `dist` arguments of `st_join()`, and the function `st_is_within_distance()`. Only about 100 letters should now have no country. But count the rows: there are now **4,897**, more than there are points. Why? (Think about places near a border.)
+-   *If you get an error* like `Loop 0 is not valid: Edge 0 crosses edge 2`: with longitude and latitude, sf does its calculations on a sphere, where one of the 1650 shapes isn't valid. Transform both the points and the basemap to a flat, projected CRS first, such as EPSG 3035, with `st_transform()`.
+-   *What it should look like:* the same 4,826 points, with a new column for the state.
+-   *Then check the join.* About **13,000** letters are in no state at all. Which places are they? Why might Portsmouth, Lisbon and Great Yarmouth fall outside every state? (Look at where the coastline of the basemap is. And what is The Downs?)
+-   *Fix it* by matching each point to any state **within 10 km**: look at the `join` and `dist` arguments of `st_join()`, and the function `st_is_within_distance()`. About **2,000** letters still have no state. But count the rows: there are now **4,904**, more than there are points. Why? (Think about places near a border.) And why might Berwick-upon-Tweed still be in no state?
 
-**B2. From points to a choropleth.** Use your spatial join to count the **Foreign** letters sent from each country, and join the counts back to the world map to make a choropleth (Tuesday's recipe). Which countries sent the most? Can you explain why Russia, and why the United Kingdom, appear?
+**B2. From points to a choropleth.** Use your spatial join to count the **Foreign** letters sent from each state, and join the counts back to the 1650 basemap, with the state's name as the key, to make a choropleth (Tuesday's recipe). Which states sent the most? Can you explain why the Tsardom of Muscovy, and why England and Ireland, appear?
 
 **B3. Distance.** How far from the centre of government were the letters sent? Use `st_distance()` to add each place's distance from Whitehall, in km. Then work out, for each period, the **share of letters** sent from more than 500 km away. Did the reach of the Stuart state grow? (*Checkpoint:* about 6% under James I, and 19% in the Later Stuart period.)
 
