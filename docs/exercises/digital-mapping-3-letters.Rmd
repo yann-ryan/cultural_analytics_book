@@ -1,0 +1,60 @@
+---
+title: "Letters to the Stuart state"
+output: html_document
+---
+
+The instructions for each stage are in the course book, in the chapter *Practice exercises: points maps*. Write your own code in the empty chunks.
+
+```{r setup, message = FALSE}
+library(tidyverse)
+library(sf)
+library(rnaturalearth)
+```
+
+## Getting the data
+
+Download `na_stuart_letters.csv` and `na_stuart_places.csv` into your project folder, and read them in. Load the Natural Earth world map for the basemap.
+
+```{r data}
+
+```
+
+## Stage 1: filter
+
+```{r stage1}
+
+```
+
+## Stage 2: periods
+
+```{r stage2}
+
+```
+
+## Stage 3: summarise
+
+```{r stage3}
+
+```
+
+## Stage 4: join the coordinates
+
+```{r stage4}
+
+```
+
+## Stage 5: the map
+
+```{r stage5}
+
+```
+
+## Stage 6: what does it show?
+
+Write your paragraph here.
+
+## Bonus: more with the sf package
+
+```{r bonus}
+
+```

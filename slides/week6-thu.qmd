@@ -1,0 +1,407 @@
+---
+title: "Digital Mapping 3"
+subtitle: "Week 6 · Thu 3 Dec · points maps and coordinates"
+webr:
+  packages: ['dplyr', 'readr', 'ggplot2', 'sf', 'rnaturalearth', 'rnaturalearthdata']
+  cell-options:
+    editor-font-scale: 0.8
+    fig-width: 11
+    fig-height: 4.5
+---
+
+
+## A points map
+
+```{webr-r}
+#| context: setup
+
+library(dplyr)
+library(readr)
+library(ggplot2)
+library(sf)
+library(rnaturalearth)
+options(width = 80, pillar.print_min = 5, pillar.print_max = 5)
+theme_set(theme_grey(base_size = 16))
+
+download.file("https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/whc_sites.csv", "whc_sites.csv")
+whc_sites <- read_csv("whc_sites.csv", na = "", show_col_types = FALSE)
+worldmap <- ne_countries(scale = 'medium', returnclass = 'sf') |>
+  filter(continent != 'Antarctica')
+```
+
+![](../images/week6-thu/points-whc.png){height="500px" fig-alt="A world map with a point for every UNESCO World Heritage site, coloured by category: cultural in red, natural in green, mixed in purple. Europe is covered in red points."}
+
+::: small
+Each **point** is one thing, at one **place**: here, every World Heritage site
+:::
+
+::: notes
+The other main kind of data map. Tuesday: regions, coloured by a value (a choropleth). Today: points, at exact locations, with colour, size and transparency for the data. Then the exam briefing (separate deck, exam-briefing.html), about 30 minutes, at the end. Rough timing for two hours: points maps 30 min, summarising first 10, finding coordinates 10, practice 35, exam briefing 30, Report 2 5. Open the deck a few minutes before class: the setup downloads the World Heritage data and the world map.
+:::
+
+## Choropleth or points? {.try-it}
+
+Which kind of map would you make?
+
+::: {style="font-size: 0.85em;"}
+1.  Every museum in the Netherlands, with its address
+2.  The share of the vote for each party, in each municipality
+3.  5,000 letters, each with the town it was sent from
+4.  The number of libraries per 10,000 people, in each EU region
+:::
+
+::: notes
+1: points (exact places). 2: choropleth (the data is about regions). 3: points, but summarised first: count the letters from each town, and size the points by the count (later today). 4: choropleth, already normalised. The rule: is your data about a region, or about a place within it?
+:::
+
+# Points maps {.section-break}
+
+Chapter 65
+
+## Latitude and longitude
+
+::: columns
+::: {.column width="55%"}
+-   **Latitude**: north-south, from -90° to 90°. Like the **y** axis
+-   **Longitude**: east-west, from -180° to 180°. Like the **x** axis
+-   West of Greenwich and south of the equator are **negative**
+-   People usually write latitude **first**: Leiden is at `52.16, 4.49`
+:::
+
+::: {.column width="45%"}
+::: predict
+**Predict:** you mix them up, and put Leiden at longitude 52.16, latitude 4.49. Where does it end up?
+:::
+:::
+:::
+
+::: notes
+In the Indian Ocean, south of the Arabian peninsula. If your points end up in the sea, or the map looks rotated, check the order. Buenos Aires: -34.60, -58.38.
+:::
+
+## From a table to points
+
+::: columns
+::: {.column width="48%"}
+::: datatable
+| name                      | latitude | longitude |
+|---------------------------|----------|-----------|
+| Mill Network at Kinderdijk | 51.88    | 4.65      |
+| Historic Centre of Brugge | 51.21    | 3.23      |
+| Rietveld Schröder House   | 52.09    | 5.15      |
+:::
+:::
+
+::: {.column width="8%"}
+::: {style="font-size: 2em; text-align: center; margin-top: 1.2em; color: #888;"}
+→
+:::
+:::
+
+::: {.column width="44%"}
+::: datatable
+| name                      | geometry            |
+|---------------------------|---------------------|
+| Mill Network at Kinderdijk | POINT (4.65 51.88) |
+| Historic Centre of Brugge | POINT (3.23 51.21) |
+| Rietveld Schröder House   | POINT (5.15 52.09) |
+:::
+:::
+:::
+
+::: predict
+`st_as_sf()` turns two number columns into a **geometry** column: **x first** (longitude), then y, and the CRS: **4326** for ordinary longitude and latitude
+:::
+
+::: notes
+Same as Thursday's world map: a dataframe with a geometry column. The only difference is that each geometry is a point, not a polygon. Note the order inside POINT: x (longitude) then y (latitude), the opposite of how people write coordinates.
+:::
+
+## `st_as_sf()` {.try-it}
+
+```{webr-r}
+whc_points <- whc_sites |>
+  filter(!is.na(latitude), !is.na(longitude)) |>
+  st_as_sf(coords = c('longitude', 'latitude'), crs = 4326)
+
+whc_points |>
+  select(name, category)
+```
+
+::: predict
+**Try:** remove the `filter()` line. What happens, and why?
+:::
+
+::: notes
+An error: st_as_sf() can't make a point from a missing coordinate. A few sites (mostly added in 2026) have no coordinates yet. As always, say how many you left out.
+:::
+
+## Points need a basemap {.try-it}
+
+```{webr-r}
+ggplot() +
+  geom_sf(data = worldmap, fill = 'grey90', colour = 'white', linewidth = 0.1) +
+  geom_sf(data = whc_points, size = 0.5) +
+  theme_void()
+```
+
+::: predict
+**Predict:** swap the two `geom_sf()` lines. What will you see?
+:::
+
+::: notes
+Only the basemap: layers are drawn in order, so the countries are drawn on top of the points and hide them. No error. The basemap is light grey with white borders so that it gives context without competing with the data.
+:::
+
+## Colour, size and transparency {.try-it}
+
+```{webr-r}
+ggplot() +
+  geom_sf(data = worldmap, fill = 'grey90', colour = 'white', linewidth = 0.1) +
+  geom_sf(data = whc_points, aes(colour = category), size = 0.8, alpha = 0.6) +
+  coord_sf(crs = '+proj=eqearth') +
+  theme_void()
+```
+
+::: predict
+**Try:** zoom in on Europe with `coord_sf(crs = 3035, default_crs = 4326, xlim = c(-15, 45), ylim = c(34, 70))`. Is it easier to read?
+:::
+
+::: notes
+Points use colour, not fill. colour = category inside aes() (from the data); size and alpha outside (fixed). One coord_sf() projects every layer, so points and basemap line up. Zoomed in, Italy is still a red blob: overplotting, next slide.
+:::
+
+## Overplotting
+
+When points hide other points:
+
+::: {style="font-size: 0.85em;"}
+-   smaller points, and **transparency** (`alpha`)
+-   **zoom in** on a smaller area
+-   **small multiples**: one map per period or category, with `facet_wrap()`
+-   **summarise**: one point per place, **sized** by the number of things there
+-   or count by region, and make a **choropleth** instead
+:::
+
+::: predict
+A points map shows **exactly where**. A choropleth shows **how many, per region**. Which does your question need?
+:::
+
+::: notes
+The fourth option is the next section, and the main exercise. The last one is Tuesday's map: if the question is 'which countries have most sites', the choropleth answers it better than 1,200 dots.
+:::
+
+# Many rows, one place {.section-break}
+
+Summarise first, then map
+
+## Letters to the Stuart state
+
+::: columns
+::: {.column width="52%"}
+**Letters**: one row per letter
+
+::: datatable
+| author                | year | place_id     |
+|-----------------------|------|--------------|
+| James Pugh            | 1667 | [SP4639]{.key} |
+| Charles Honywood      | 1667 | [SP4639]{.key} |
+| Captain Walter Perry  | 1667 | [SP4639]{.key} |
+| Charles II            | 1667 | [SP8208]{.key} |
+| *... 160,624 more*    |      |              |
+:::
+:::
+
+::: {.column width="48%"}
+**Places**: one row per place
+
+::: datatable
+| place_id       | place_name | latitude | longitude |
+|----------------|------------|----------|-----------|
+| [SP4639]{.key} | Portsmouth | 50.80    | -1.09     |
+| [SP8208]{.key} | Whitehall  | 51.50    | -0.13     |
+| *... 3,588 more* |          |          |           |
+:::
+:::
+:::
+
+::: predict
+**How would you make a map of where the letters were sent from?** Think of Tuesday's recipe
+:::
+
+::: notes
+The Networking Archives data: letters in the State Papers, 1603-1714, from the catalogue of State Papers Online. The letters don't have coordinates; the places do; place_id is the key. The answer: count the letters per place (summarise), join the coordinates on place_id (key and join), make points, size them by the count. Exactly Tuesday's recipe, except that the 'map' being joined is a table of coordinates, and the result is drawn as points.
+:::
+
+## The same recipe
+
+::: flow
+[**Letters**<br>one row per letter]{.box}
+[→]{.arrow}
+[**Summarise**<br>letters per place]{.box}
+[→]{.arrow}
+[**Key**<br>`place_id`]{.box .keybox}
+[←]{.arrow}
+[**Places**<br>one row per place, with coordinates]{.box}
+:::
+
+::: flow
+[↓]{.arrow}
+:::
+
+::: flow
+[**Join**, check, `st_as_sf()`]{.box}
+[→]{.arrow}
+[**Points**, sized by the count]{.box}
+:::
+
+::: datatable
+| place_id       | place_name | letters | geometry           |
+|----------------|------------|---------|--------------------|
+| [SP8208]{.key} | Whitehall  | 15,527  | POINT (-0.13 51.50) |
+| [SP4639]{.key} | Portsmouth | 3,013   | POINT (-1.09 50.80) |
+:::
+
+::: notes
+1603-1714, letters with a place and a series. Size by count with scale_size_area(), so that the area of the point (not its width) is proportional to the number: a point with twice the letters has twice the ink. This is the practice exercise.
+:::
+
+## Small multiples {.try-it}
+
+```{webr-r}
+whc_points <- whc_points |>
+  mutate(period = case_when(date_inscribed < 1990 ~ '1978-1989',
+                            date_inscribed < 2005 ~ '1990-2004',
+                            TRUE ~ '2005-2026'))
+
+ggplot() +
+  geom_sf(data = worldmap, fill = 'grey90', colour = 'white', linewidth = 0.1) +
+  geom_sf(data = whc_points, colour = '#C0392B', size = 0.4, alpha = 0.6) +
+  coord_sf(crs = '+proj=eqearth') +
+  facet_wrap(~ period) +
+  theme_void()
+```
+
+::: predict
+**Try:** colour the points by `category`. Does it help or hinder?
+:::
+
+::: notes
+case_when() makes the periods, facet_wrap() one map per period: the same as with any ggplot chart. With three small maps, colour by category makes them busier; one category per map, or a highlight, often works better. A map plus a few numbers: Europe and North America's share of new sites was 46%, then 54%, then 39%.
+:::
+
+# Finding coordinates {.section-break}
+
+Chapter 66
+
+## Three ways
+
+::: datatable
+| Your data                                    | Best method                                                  |
+|----------------------------------------------|--------------------------------------------------------------|
+| A few well-known, modern places              | **By hand**: Wikipedia, or right-click in Google Maps        |
+| Many historical or ancient places            | A **gazetteer**: GeoNames, Pleiades, World Historical Gazetteer |
+| Many modern places or addresses              | A **geocoding service**: Geoapify, tidygeocoder              |
+:::
+
+::: predict
+A gazetteer is just a table of places and coordinates: matching your places to it is a **join**, with the place name, or better an ID, as the key
+:::
+
+::: notes
+The Networking Archives places were matched by hand and with Wikidata; the place IDs in the letters table are the key to the coordinates. Geocoding services are built for modern addresses and do badly with historical places.
+:::
+
+## Every point is a claim
+
+::: {style="font-size: 0.85em;"}
+-   **One place, many names**: Leiden, *Lugdunum Batavorum*, Leyde
+-   **One name, many places**: dozens of Springfields; Boston, Lincolnshire or Massachusetts?
+-   **How precise?** a city's centre, a building, a whole country? 'Near Sheerness'? A ship at sea?
+-   **Check**: plot your points, and look for the ones in the sea or on the wrong continent
+:::
+
+::: predict
+Say what you did, and what you couldn't find, in your report
+:::
+
+::: notes
+From the Networking Archives data: places like 'Near Sheerness' or 'The camp before Deventer', letters written on board ships, and 'London' vs 'Whitehall' vs 'Westminster' (a few hundred metres apart) are all real problems. The ports in the data (Portsmouth, Plymouth, Dover) fall just outside the coastline of a simplified basemap: the bonus exercise finds this.
+:::
+
+# Practice {.section-break}
+
+Chapter 67
+
+## Practice: two options {.your-turn}
+
+::: columns
+::: {.column width="50%"}
+**1. Letters to the Stuart state**, in R Studio
+
+Six stages, from 160,000 letters to a finished map: **filter**, periods with `case_when()`, **summarise**, **join** the coordinates, **map** with size, colour and facets, and what it shows
+
+No code: a description of what each stage should produce, with numbers to check against
+
+**Bonus:** spatial joins, distances and buffers with sf
+:::
+
+::: {.column width="50%"}
+**2. Nobel laureates**, in the browser
+
+The same steps, simpler, one at a time, **checked** automatically: where were the Nobel laureates born?
+
+*Start here if you're not yet confident*
+:::
+:::
+
+::: notes
+About 35 minutes. Option 1 is the one to push: it's a real research dataset, it's how Report 2 will feel, and it uses every step from both weeks. Checkpoints in the chapter: 74,120 letters after filtering; 5,139 rows after summarising; 313 rows (962 letters) without coordinates; 4,826 points. Model solution in _scripts/na-points-solution.R. For the bonus: st_join() puts about 13,700 letters in no country, because the ports are on the coast and the basemap's coastline is simplified; st_is_within_distance with 10 km fixes that but creates duplicate rows near borders.
+:::
+
+## Where you're heading
+
+![](../images/week6-thu/na-letters-target.png){height="600px" fig-alt="Five small maps of Europe, one for each period from 1603 to 1714, with a point for each place letters were sent from, sized by the number of letters and coloured by series. Domestic letters come from England, Irish letters from Ireland, and Foreign letters from the Continent."}
+
+::: notes
+Things to notice: the series follow the places (Domestic from England, Ireland from Ireland, Foreign from the Continent), with exceptions; the Interregnum is thin; the Later Stuart map spreads across Europe (the wars against France, and many more Foreign letters with places recorded), and Whitehall becomes a huge point. Whitehall, London and Westminster overlap: zoom in, or merge them, and say so. And the archive is the state's incoming post, not 'all letters'.
+:::
+
+# Report 2 and the exam {.section-break}
+
+## Report 2
+
+**Due Monday 14 December**, on Brightspace
+
+::: {style="font-size: 0.85em;"}
+-   At least **two maps**: a choropleth, a points map, or one of each
+-   Go through the **checklist for finishing a map** (chapter 65) for each one
+-   Check every **join**, report missing values, **normalise** choropleths
+-   Make sure it **knits** from the files in your .zip
+:::
+
+::: small
+The full description and rubric: **Report 2: map**, under Useful information in the course book
+:::
+
+::: notes
+No classes next week (hackathon week), so this is the last chance to ask in class. Common problems this week: data that won't join (codes!), points in the sea (swapped coordinates), and maps of raw counts.
+:::
+
+## Exam briefing
+
+Now: the **exam briefing** slides
+
+[Open the exam briefing](exam-briefing.html){.button}
+
+::: notes
+Switch to exam-briefing.html (in the same folder).
+:::
+
+## Before Report 2
+
+**Practice exercises** (chapter 67): finish the letters project, or the Nobel exercises
+
+**Report 2**: due Monday 14 December
+
+**Exam**: Tuesday 5 January. The practice exam is in *Preparing for the Exam*

@@ -12,6 +12,7 @@ project:
     - "images/27_gestalt/*.png"
     - "images/week5-tue/*"
     - "images/week6-tue/*"
+    - "images/week6-thu/*"
     - "images/week5-thu/*"
 
 book:
@@ -115,6 +116,7 @@ book:
       chapters:
         - 48_points-map.qmd
         - 49_coordinates.qmd
+        - 49a_digital-mapping-3-exercises.qmd
     - part: "Useful information"
       chapters:
         - 41_data-sources.qmd
