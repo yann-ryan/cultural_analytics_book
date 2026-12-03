@@ -38,9 +38,15 @@ place_points <- place_points |>
   st_as_sf(coords = c('longitude', 'latitude'), crs = 4326)
 nrow(place_points)
 
-# Stage 5: the map
+# Stage 5: a historical basemap (historical-basemaps, A. Ourednik, GPL-3.0)
+hb <- "https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/"
+download.file(paste0(hb, "world_1650.geojson"), file.path(tempdir(), "world_1650.geojson"))
+map_1650 <- st_read(file.path(tempdir(), "world_1650.geojson"))
+nrow(map_1650)                       # 778 shapes
+
+# Stage 6: the map
 p <- ggplot() +
-  geom_sf(data = worldmap, fill = 'grey92', colour = 'white', linewidth = 0.2) +
+  geom_sf(data = map_1650, fill = 'grey92', colour = 'white', linewidth = 0.2) +
   geom_sf(data = place_points, aes(size = letters, colour = series), alpha = 0.6) +
   scale_size_area(max_size = 8, breaks = c(10, 100, 1000, 5000)) +
   scale_colour_brewer(palette = 'Dark2') +
@@ -49,7 +55,7 @@ p <- ggplot() +
   labs(title = 'Where were letters to the Stuart state sent from?',
        subtitle = 'Letters in the State Papers, by place of sending, period and series, 1603-1714',
        size = 'Letters', colour = 'Series',
-       caption = 'Data: Networking Archives (CC BY-NC-SA 4.0). Basemap: Natural Earth') +
+       caption = 'Data: Networking Archives (CC BY-NC-SA 4.0). Basemap: borders in 1650, historical-basemaps (A. Ourednik)') +
   theme_void(base_size = 13)
 dir.create('images/week6-thu', showWarnings = FALSE)
 ggsave('images/week6-thu/na-letters-target.png', p, width = 11, height = 7.5, dpi = 150, bg = 'white')
@@ -97,3 +103,4 @@ place_points |> st_drop_geometry() |> group_by(period) |>
 london_area <- st_buffer(whitehall, dist = 30000)   # metres
 near <- st_filter(place_points, london_area)
 sum(near$letters) / sum(place_points$letters)
+

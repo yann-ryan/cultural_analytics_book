@@ -13,7 +13,7 @@ library(rnaturalearth)
 
 ## Getting the data
 
-Download `na_stuart_letters.csv` and `na_stuart_places.csv` into your project folder, and read them in. Load the Natural Earth world map for the basemap.
+Download `na_stuart_letters.csv` and `na_stuart_places.csv` into your project folder, and read them in.
 
 ```{r data}
 
@@ -43,13 +43,19 @@ Download `na_stuart_letters.csv` and `na_stuart_places.csv` into your project fo
 
 ```
 
-## Stage 5: the map
+## Stage 5: a historical basemap
 
 ```{r stage5}
 
 ```
 
-## Stage 6: what does it show?
+## Stage 6: the map
+
+```{r stage6}
+
+```
+
+## Stage 7: what does it show?
 
 Write your paragraph here.
 

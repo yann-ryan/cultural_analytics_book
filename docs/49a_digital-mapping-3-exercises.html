@@ -725,8 +725,9 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#stage-2-periods" id="toc-stage-2-periods" class="nav-link" data-scroll-target="#stage-2-periods">Stage 2: periods</a></li>
   <li><a href="#stage-3-summarise" id="toc-stage-3-summarise" class="nav-link" data-scroll-target="#stage-3-summarise">Stage 3: summarise</a></li>
   <li><a href="#stage-4-join-the-coordinates" id="toc-stage-4-join-the-coordinates" class="nav-link" data-scroll-target="#stage-4-join-the-coordinates">Stage 4: join the coordinates</a></li>
-  <li><a href="#stage-5-the-map" id="toc-stage-5-the-map" class="nav-link" data-scroll-target="#stage-5-the-map">Stage 5: the map</a></li>
-  <li><a href="#stage-6-what-does-it-show" id="toc-stage-6-what-does-it-show" class="nav-link" data-scroll-target="#stage-6-what-does-it-show">Stage 6: what does it show?</a></li>
+  <li><a href="#stage-5-a-historical-basemap" id="toc-stage-5-a-historical-basemap" class="nav-link" data-scroll-target="#stage-5-a-historical-basemap">Stage 5: a historical basemap</a></li>
+  <li><a href="#stage-6-the-map" id="toc-stage-6-the-map" class="nav-link" data-scroll-target="#stage-6-the-map">Stage 6: the map</a></li>
+  <li><a href="#stage-7-what-does-it-show" id="toc-stage-7-what-does-it-show" class="nav-link" data-scroll-target="#stage-7-what-does-it-show">Stage 7: what does it show?</a></li>
   <li><a href="#bonus-more-with-the-sf-package" id="toc-bonus-more-with-the-sf-package" class="nav-link" data-scroll-target="#bonus-more-with-the-sf-package">Bonus: more with the sf package</a></li>
   </ul></li>
   <li><a href="#option-2-nobel-laureates-in-the-browser" id="toc-option-2-nobel-laureates-in-the-browser" class="nav-link" data-scroll-target="#option-2-nobel-laureates-in-the-browser">Option 2: Nobel laureates, in the browser</a></li>
@@ -783,7 +784,7 @@ ul.task-list li input[type="checkbox"] {
 <li><code>https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/na_stuart_letters.csv</code></li>
 <li><code>https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/na_stuart_places.csv</code></li>
 </ul>
-<p>For the basemap, use the Natural Earth world map, as in the earlier chapters.</p>
+<p>For the basemap, you’ll import a <strong>historical</strong> map of the world’s borders in 1650 (Stage 5).</p>
 <p>If you’d like a file to start from, download <strong><a href="exercises/digital-mapping-3-letters.Rmd" download="digital-mapping-3-letters.Rmd">digital-mapping-3-letters.Rmd</a></strong>: it has a heading and an empty chunk for each stage.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -850,20 +851,30 @@ About the data
 <p>Join the place names and coordinates to your table, using the key they share. Then check the join: how many rows have no coordinates, and how many letters do they hold? Remove them, and turn the table into an sf object of points (see <a href="./48_points-map.html#turning-coordinates-into-an-sf-object">Points maps</a>).</p>
 <p><em>What it should look like:</em> <strong>313</strong> rows have no coordinates, holding <strong>962</strong> letters. After removing them, there are <strong>4,826</strong> points, each with a <code>POINT</code> geometry. <code>SP8208</code> turns out to be <strong>Whitehall</strong>, the palace in London where the government sat.</p>
 </section>
-<section id="stage-5-the-map" class="level3">
-<h3 class="anchored" data-anchor-id="stage-5-the-map">Stage 5: the map</h3>
+<section id="stage-5-a-historical-basemap" class="level3">
+<h3 class="anchored" data-anchor-id="stage-5-a-historical-basemap">Stage 5: a historical basemap</h3>
+<p>Instead of the modern Natural Earth map, use a map of the borders <strong>of the time</strong>. The <strong>historical-basemaps</strong> project by André Ourednik publishes maps of the world’s countries for particular years. Download the map for <strong>1650</strong>, the middle of the period, into your project folder:</p>
+<ul>
+<li><code>https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/world_1650.geojson</code></li>
+</ul>
+<p>Read it into R with <code>st_read()</code> (see <a href="./47_map-files.html">Finding and reading map files</a>), and draw it on its own, zoomed in on Europe.</p>
+<p><em>What it should look like:</em> an sf object with <strong>778</strong> shapes, and a column <code>NAME</code>: England and Ireland, Scotland, the Dutch Republic, the Holy Roman Empire, and so on.</p>
+<p>The maps are approximate, made for maps of a whole continent, and borders changed a lot between 1603 and 1714: say so in your caption. Credit it as ‘Basemap: historical-basemaps (A. Ourednik)’.</p>
+</section>
+<section id="stage-6-the-map" class="level3">
+<h3 class="anchored" data-anchor-id="stage-6-the-map">Stage 6: the map</h3>
 <p>Make a finished points map:</p>
 <ul>
-<li>the world map as a light <strong>basemap</strong>, underneath the points</li>
+<li>the 1650 map as a light <strong>basemap</strong>, underneath the points</li>
 <li>each point <strong>sized</strong> by the number of letters, and <strong>coloured</strong> by the series</li>
 <li>a separate small map for each <strong>period</strong>, with <code>facet_wrap()</code></li>
 <li>a suitable projection, <strong>zoomed in</strong> on Europe (the letters come from all over the world, but most from Europe)</li>
 <li>enough transparency to see overlapping points</li>
-<li>a title, legend titles, and a caption with the source of the data and the basemap</li>
+<li>a title, legend titles, and a caption with the sources of the data and the basemap</li>
 <li><code>theme_void()</code></li>
 </ul>
 <p><em>What it should look like:</em> something like the map below, but your choices of colours, sizes and zoom can be different.</p>
-<p><img src="images/week6-thu/na-letters-target.png" class="img-fluid" alt="Five small maps of Europe, one for each period from 1603 to 1714, with a point for each place letters were sent from, sized by the number of letters and coloured by series. Domestic letters (green) come from England, Irish letters (purple) from Ireland, and Foreign letters (orange) from the Continent. The points spread across Europe in the last period, when a very large point for Whitehall dominates London."></p>
+<p><img src="images/week6-thu/na-letters-target.png" class="img-fluid" alt="Five small maps of Europe on a basemap of the borders in 1650, one for each period from 1603 to 1714, with a point for each place letters were sent from, sized by the number of letters and coloured by series. Domestic letters (green) come from England, Irish letters (purple) from Ireland, and Foreign letters (orange) from the Continent. The points spread across Europe in the last period, when a very large point for Whitehall dominates London."></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -878,8 +889,8 @@ Sizing points
 </div>
 </div>
 </section>
-<section id="stage-6-what-does-it-show" class="level3">
-<h3 class="anchored" data-anchor-id="stage-6-what-does-it-show">Stage 6: what does it show?</h3>
+<section id="stage-7-what-does-it-show" class="level3">
+<h3 class="anchored" data-anchor-id="stage-7-what-does-it-show">Stage 7: what does it show?</h3>
 <p>Write a short paragraph about what your map shows, and what it doesn’t. Some questions to think about:</p>
 <ul>
 <li>Where do the Domestic, Foreign and Irish letters come from? Do the series match the places?</li>

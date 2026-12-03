@@ -30,7 +30,8 @@ Download them into your project folder from these addresses, and read them in:
 -   `https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/na_stuart_letters.csv`
 -   `https://raw.githubusercontent.com/yann-ryan/cultural_analytics_book/main/data/na_stuart_places.csv`
 
-For the basemap, use the Natural Earth world map, as in the earlier chapters.
+For the basemap, you'll import a **historical** map of the world's borders in 1650 (Stage 5).
+
 
 If you'd like a file to start from, download **[digital-mapping-3-letters.Rmd](exercises/digital-mapping-3-letters.Rmd){download="digital-mapping-3-letters.Rmd"}**: it has a heading and an empty chunk for each stage.
 
@@ -74,21 +75,33 @@ Join the place names and coordinates to your table, using the key they share. Th
 
 *What it should look like:* **313** rows have no coordinates, holding **962** letters. After removing them, there are **4,826** points, each with a `POINT` geometry. `SP8208` turns out to be **Whitehall**, the palace in London where the government sat.
 
-### Stage 5: the map
+### Stage 5: a historical basemap
+
+Instead of the modern Natural Earth map, use a map of the borders **of the time**. The **historical-basemaps** project by André Ourednik publishes maps of the world's countries for particular years. Download the map for **1650**, the middle of the period, into your project folder:
+
+-   `https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/world_1650.geojson`
+
+Read it into R with `st_read()` (see [Finding and reading map files](47_map-files.qmd)), and draw it on its own, zoomed in on Europe.
+
+*What it should look like:* an sf object with **778** shapes, and a column `NAME`: England and Ireland, Scotland, the Dutch Republic, the Holy Roman Empire, and so on.
+
+The maps are approximate, made for maps of a whole continent, and borders changed a lot between 1603 and 1714: say so in your caption. Credit it as 'Basemap: historical-basemaps (A. Ourednik)'.
+
+### Stage 6: the map
 
 Make a finished points map:
 
--   the world map as a light **basemap**, underneath the points
+-   the 1650 map as a light **basemap**, underneath the points
 -   each point **sized** by the number of letters, and **coloured** by the series
 -   a separate small map for each **period**, with `facet_wrap()`
 -   a suitable projection, **zoomed in** on Europe (the letters come from all over the world, but most from Europe)
 -   enough transparency to see overlapping points
--   a title, legend titles, and a caption with the source of the data and the basemap
+-   a title, legend titles, and a caption with the sources of the data and the basemap
 -   `theme_void()`
 
 *What it should look like:* something like the map below, but your choices of colours, sizes and zoom can be different.
 
-![](images/week6-thu/na-letters-target.png){fig-alt="Five small maps of Europe, one for each period from 1603 to 1714, with a point for each place letters were sent from, sized by the number of letters and coloured by series. Domestic letters (green) come from England, Irish letters (purple) from Ireland, and Foreign letters (orange) from the Continent. The points spread across Europe in the last period, when a very large point for Whitehall dominates London."}
+![](images/week6-thu/na-letters-target.png){fig-alt="Five small maps of Europe on a basemap of the borders in 1650, one for each period from 1603 to 1714, with a point for each place letters were sent from, sized by the number of letters and coloured by series. Domestic letters (green) come from England, Irish letters (purple) from Ireland, and Foreign letters (orange) from the Continent. The points spread across Europe in the last period, when a very large point for Whitehall dominates London."}
 
 ::: callout-tip
 ## Sizing points
@@ -96,7 +109,7 @@ Make a finished points map:
 Use a size scale which makes the **area** of each point match the number of letters, so that a place with twice as many letters has a point twice as big: `scale_size_area()`. You'll need to try a few values for its `max_size` argument.
 :::
 
-### Stage 6: what does it show?
+### Stage 7: what does it show?
 
 Write a short paragraph about what your map shows, and what it doesn't. Some questions to think about:
 
